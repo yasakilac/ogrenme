@@ -42,6 +42,21 @@ export interface UserProgressData {
     streakDays: number;
     lastActiveDate: string; // YYYY-MM-DD
   };
+  /** Günlük öğrenme durumu (bkz. src/lib/daily.ts). Eski kayıtlarda yoktur. */
+  daily?: DailyState;
+}
+
+export interface ModuleDailyState {
+  /** Öğrenilmiş DailyItem id'leri, öğrenilme sırasıyla. */
+  learned: string[];
+  /** Bugün (yerel tarih) tamamlanan kart; tarih değişince yeni kart gelir. */
+  last?: { date: string; itemId: string; correct: boolean; review: boolean };
+}
+
+export interface DailyState {
+  modules: Record<string, ModuleDailyState>;
+  /** YYYY-MM-DD (yerel) → o gün tamamlanan kart sayısı. Haftalık şerit için. */
+  history: Record<string, number>;
 }
 
 export interface PracticeWord {

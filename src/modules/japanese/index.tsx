@@ -16,6 +16,7 @@ import {
   saveLastStudied
 } from '../../utils/storage';
 import { JAPANESE_FINAL_TEST } from './data/kanaData';
+import { JAPANESE_DAILY } from './daily';
 
 /** Japonca modülünün tüm ekranları ve kendi iç navigasyon state'i. */
 const JapaneseModule: React.FC<LearningModuleProps> = ({
@@ -143,6 +144,7 @@ const JapaneseModule: React.FC<LearningModuleProps> = ({
 const TOTAL_KANA = 214;
 
 export const japaneseModule: LearningModule = {
+  daily: JAPANESE_DAILY,
   meta: {
     id: 'japanese',
     title: 'Japonca Öğren',

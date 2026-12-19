@@ -26,6 +26,7 @@ import { QuizActivity } from './components/QuizActivity';
 import { ComprehensiveExamActivity, COMPREHENSIVE_QUESTION_POOL } from './components/ComprehensiveExamActivity';
 import { BirdModal } from './components/BirdModal';
 import { getStorageItem, setStorageItem } from '../../utils/storage';
+import { BIRDS_DAILY } from './daily';
 
 const STORAGE_KEY = 'ogrenme_kus-turleri_progress';
 
@@ -189,6 +190,7 @@ const KusTurleriModuleComponent: React.FC<LearningModuleProps> = ({
 };
 
 export const kusTurleriModule: LearningModule = {
+  daily: BIRDS_DAILY,
   meta: {
     id: 'kus-turleri',
     title: "Türkiye'nin Kuşları",

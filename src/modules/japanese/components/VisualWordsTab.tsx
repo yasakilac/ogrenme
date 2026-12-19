@@ -142,7 +142,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                   {mora}
                 </span>
               ) : (
-                <span className="text-[#1F1E1B] font-bold text-4xl sm:text-6xl">
+                <span className="text-[#1C1B19] font-bold text-4xl sm:text-6xl">
                   {mora}
                 </span>
               )}
@@ -274,7 +274,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
           </div>
 
           {/* 1. AÇIKLAMA VE MODLAR */}
-          <div className="bg-white border border-[#E8E4DC] rounded-[24px] p-5 sm:p-6 shadow-2xs space-y-6">
+          <div className="bg-white border border-[#E6E0D6] rounded-[24px] p-5 sm:p-6 shadow-2xs space-y-6">
             <div>
               <p className="text-xs sm:text-sm text-[#5C574F] leading-relaxed max-w-2xl">
                 Tüm harfler ve kelimeler harf tablosundaki gerçek Tokyo yerlisi konuşmacının stüdyo kayıtlarıyla seslendirilir.
@@ -293,7 +293,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                 className={`p-4 rounded-[20px] border text-center transition-all flex flex-col items-center justify-center gap-2.5 ${
                   subMode === 'cards'
                     ? 'bg-[var(--accent-light)]/70 border-[var(--accent)] ring-2 ring-[var(--accent)] text-[var(--accent)] font-bold shadow-2xs'
-                    : 'bg-white border-[#E8E4DC] text-[#5C574F] hover:border-[var(--accent)] hover:text-[#1F1E1B]'
+                    : 'bg-white border-[#E6E0D6] text-[#5C574F] hover:border-[var(--accent)] hover:text-[#1C1B19]'
                 }`}
               >
                 <div className={`w-12 h-12 rounded-[20px] flex items-center justify-center ${
@@ -314,7 +314,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                 className={`p-4 rounded-[20px] border text-center transition-all flex flex-col items-center justify-center gap-2.5 ${
                   subMode === 'quiz'
                     ? 'bg-[var(--accent-light)]/70 border-[var(--accent)] ring-2 ring-[var(--accent)] text-[var(--accent)] font-bold shadow-2xs'
-                    : 'bg-white border-[#E8E4DC] text-[#5C574F] hover:border-[var(--accent)] hover:text-[#1F1E1B]'
+                    : 'bg-white border-[#E6E0D6] text-[#5C574F] hover:border-[var(--accent)] hover:text-[#1C1B19]'
                 }`}
               >
                 <div className={`w-12 h-12 rounded-[20px] flex items-center justify-center ${
@@ -335,7 +335,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                 className={`p-4 rounded-[20px] border text-center transition-all flex flex-col items-center justify-center gap-2.5 ${
                   subMode === 'gallery'
                     ? 'bg-[var(--accent-light)]/70 border-[var(--accent)] ring-2 ring-[var(--accent)] text-[var(--accent)] font-bold shadow-2xs'
-                    : 'bg-white border-[#E8E4DC] text-[#5C574F] hover:border-[var(--accent)] hover:text-[#1F1E1B]'
+                    : 'bg-white border-[#E6E0D6] text-[#5C574F] hover:border-[var(--accent)] hover:text-[#1C1B19]'
                 }`}
               >
                 <div className={`w-12 h-12 rounded-[20px] flex items-center justify-center ${
@@ -348,8 +348,8 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
             </div>
 
             {/* 3. KATEGORİ: TÜMÜ, DOĞA, HAYVANLAR, ŞEHİR, YİYECEK, EŞYALAR, ULAŞIM, İNSANLAR, EV */}
-            <div className="space-y-2 pt-3 border-t border-[#F0ECE4]">
-              <div className="text-xs font-bold text-[#7A756D] uppercase tracking-wider">
+            <div className="space-y-2 pt-3 border-t border-[#F2EEE7]">
+              <div className="text-xs font-bold text-[#6B665E] uppercase tracking-wider">
                 Kategori:
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -365,7 +365,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                     className={`px-3.5 py-1.5 rounded-[16px] text-xs font-semibold transition-all ${
                       selectedCategory === cat.id
                         ? 'bg-[var(--accent)] text-white shadow-2xs'
-                        : 'bg-[#FAF8F5] text-[#5C574F] border border-[#E8E4DC] hover:bg-white hover:border-[var(--accent)]'
+                        : 'bg-[#FAF8F5] text-[#5C574F] border border-[#E6E0D6] hover:bg-white hover:border-[var(--accent)]'
                     }`}
                   >
                     {cat.label}
@@ -375,8 +375,8 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
             </div>
 
             {/* 4. ALFABE: TÜMÜ, HIRAGANA, KATAKANA */}
-            <div className="space-y-2 pt-3 border-t border-[#F0ECE4]">
-              <div className="text-xs font-bold text-[#7A756D] uppercase tracking-wider">
+            <div className="space-y-2 pt-3 border-t border-[#F2EEE7]">
+              <div className="text-xs font-bold text-[#6B665E] uppercase tracking-wider">
                 Alfabe:
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -392,7 +392,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                     className={`px-3.5 py-1.5 rounded-[16px] text-xs font-semibold transition-all ${
                       selectedAlphabet === alp.id
                         ? 'bg-[var(--accent)] text-white shadow-2xs'
-                        : 'bg-[#FAF8F5] text-[#5C574F] border border-[#E8E4DC] hover:bg-white hover:border-[var(--accent)]'
+                        : 'bg-[#FAF8F5] text-[#5C574F] border border-[#E6E0D6] hover:bg-white hover:border-[var(--accent)]'
                     }`}
                   >
                     {alp.label}
@@ -403,7 +403,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
           </div>
 
           {/* 5. KALDIĞIN YERDEN DEVAM ET */}
-          <div className="p-4 sm:p-5 rounded-[20px] bg-white border border-[#E8E4DC] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 rounded-[20px] bg-white border border-[#E6E0D6] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 rounded-[20px] bg-[var(--accent-light)] border border-[var(--accent)]/80 flex items-center justify-center text-center shrink-0 shadow-2xs">
                 <Bookmark className="w-6 h-6 text-[var(--accent)]" />
@@ -412,7 +412,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)] block">
                   Kaldığın Yer
                 </span>
-                <h3 className="text-sm sm:text-base font-bold text-[#1F1E1B] mt-0.5">
+                <h3 className="text-sm sm:text-base font-bold text-[#1C1B19] mt-0.5">
                   {activeCardWord ? `${activeCardWord.kana} (${activeCardWord.romaji}) • ${activeCardWord.meaningTr}` : 'Kelime Çalışması'}
                 </h3>
               </div>
@@ -437,7 +437,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
       ) : (
         <>
           {/* Active Session Return Bar */}
-          <div className="bg-white border border-[#E8E4DC] rounded-[20px] p-3 sm:p-4 shadow-2xs flex items-center justify-between gap-3">
+          <div className="bg-white border border-[#E6E0D6] rounded-[20px] p-3 sm:p-4 shadow-2xs flex items-center justify-between gap-3">
             <button
               type="button"
               id="back-to-setup-screen-btn"
@@ -445,7 +445,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                 soundManager.stopAllAudio();
                 setIsSessionActive(false);
               }}
-              className="px-3.5 py-2 rounded-[16px] bg-[#FAF8F5] border border-[#E8E4DC] hover:bg-white hover:border-[var(--accent)] text-xs sm:text-sm font-bold text-[#1F1E1B] flex items-center gap-2 transition-all shadow-2xs active:scale-95"
+              className="px-3.5 py-2 rounded-[16px] bg-[#FAF8F5] border border-[#E6E0D6] hover:bg-white hover:border-[var(--accent)] text-xs sm:text-sm font-bold text-[#1C1B19] flex items-center gap-2 transition-all shadow-2xs active:scale-95"
             >
               <ArrowLeft className="w-4 h-4 text-[var(--accent)]" />
               <span>Seçim Ekranına Dön</span>
@@ -472,11 +472,11 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
               key={activeCardWord.id}
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-white border border-[#E6E1D8] rounded-[24px] overflow-hidden shadow-2xs hover:shadow-sm transition-all"
+              className="bg-white border border-[#E6E0D6] rounded-[24px] overflow-hidden shadow-2xs hover:shadow-sm transition-all"
             >
               {/* Card Image Container (More compact & elegant) */}
-              <div className="p-3 sm:p-4 bg-[#FAF8F5] border-b border-[#E6E1D8]">
-                <div className="relative w-full max-w-md mx-auto h-44 sm:h-52 bg-[#F2EFE9] rounded-[20px] overflow-hidden group border border-[#E6E1D8]/80 shadow-2xs">
+              <div className="p-3 sm:p-4 bg-[#FAF8F5] border-b border-[#E6E0D6]">
+                <div className="relative w-full max-w-md mx-auto h-44 sm:h-52 bg-[#F2EEE7] rounded-[20px] overflow-hidden group border border-[#E6E0D6]/80 shadow-2xs">
                   <img
                     src={activeCardWord.imageUrl}
                     alt={activeCardWord.meaningTr}
@@ -490,7 +490,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/65 backdrop-blur-md text-white shadow-2xs">
                       {activeCardWord.category}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/90 backdrop-blur-md text-[#1F1E1B] border border-white/40 shadow-2xs">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/90 backdrop-blur-md text-[#1C1B19] border border-white/40 shadow-2xs">
                       {currentIndex + 1} / {filteredWords.length}
                     </span>
                   </div>
@@ -503,8 +503,8 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                       </span>
                     </div>
                     <div className="text-left pr-1">
-                      <span className="text-[9px] uppercase font-bold text-[#7A756D] block">Hedef</span>
-                      <span className="text-xs font-bold text-[#1F1E1B]">
+                      <span className="text-[9px] uppercase font-bold text-[#6B665E] block">Hedef</span>
+                      <span className="text-xs font-bold text-[#1C1B19]">
                         {activeCardWord.targetRomaji || 'hedef'}
                       </span>
                     </div>
@@ -562,7 +562,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowMeaning(!showMeaning)}
-                    className="text-xs font-semibold text-[#7A756D] hover:text-[#1F1E1B] inline-flex items-center gap-1.5 py-1 px-3 rounded-lg hover:bg-[#F2EFE9] transition-colors"
+                    className="text-xs font-semibold text-[#6B665E] hover:text-[#1C1B19] inline-flex items-center gap-1.5 py-1 px-3 rounded-lg hover:bg-[#F2EEE7] transition-colors"
                   >
                     {showMeaning ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     <span>{showMeaning ? 'Türkçe Anlamı Gizle' : 'Türkçe Anlamı Göster'}</span>
@@ -580,7 +580,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                           {activeCardWord.meaningTr}
                         </span>
                         {activeCardWord.hint && (
-                          <span className="text-xs text-[#7A756D] mt-1 block">
+                          <span className="text-xs text-[#6B665E] mt-1 block">
                             💡 {activeCardWord.hint}
                           </span>
                         )}
@@ -590,7 +590,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                 </div>
 
                 {/* Natural Human Voice Playback Buttons (3 Options) */}
-                <div className="pt-3 border-t border-[#E6E1D8]/80 flex flex-wrap items-center justify-center gap-2.5">
+                <div className="pt-3 border-t border-[#E6E0D6]/80 flex flex-wrap items-center justify-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => handlePlayLetter(activeCardWord.targetKana || activeCardWord.kana.slice(0, 1))}
@@ -617,7 +617,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                       activeCardWord.targetKana || activeCardWord.kana.slice(0, 1),
                       activeCardWord.kana
                     )}
-                    className="px-3.5 py-2 rounded-[16px] bg-[#1F1E1B] hover:bg-black text-white text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-2xs"
+                    className="px-3.5 py-2 rounded-[16px] bg-[#1C1B19] hover:bg-black text-white text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-2xs"
                     title="Önce harfi, ardından kelimeyi art arda dinle"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
@@ -627,12 +627,12 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
               </div>
 
               {/* Card Footer Navigation Buttons */}
-              <div className="bg-[#FAF8F5] border-t border-[#E6E1D8] p-3 sm:p-4 flex items-center justify-between">
+              <div className="bg-[#FAF8F5] border-t border-[#E6E0D6] p-3 sm:p-4 flex items-center justify-between">
                 <button
                   type="button"
                   id="prev-word-card"
                   onClick={handlePrevCard}
-                  className="px-4 py-2 rounded-[16px] bg-white border border-[#E6E1D8] text-xs sm:text-sm font-bold text-[#1F1E1B] hover:bg-[#F2EFE9] flex items-center gap-1.5 transition-all shadow-2xs active:scale-95"
+                  className="px-4 py-2 rounded-[16px] bg-white border border-[#E6E0D6] text-xs sm:text-sm font-bold text-[#1C1B19] hover:bg-[#F2EEE7] flex items-center gap-1.5 transition-all shadow-2xs active:scale-95"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Önceki</span>
@@ -641,7 +641,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                 <button
                   type="button"
                   onClick={handleShuffleCards}
-                  className="px-3 py-2 rounded-[16px] text-xs font-semibold text-[#5C574F] hover:text-[#1F1E1B] hover:bg-white transition-all flex items-center gap-1"
+                  className="px-3 py-2 rounded-[16px] text-xs font-semibold text-[#5C574F] hover:text-[#1C1B19] hover:bg-white transition-all flex items-center gap-1"
                   title="Rastgele Karıştır"
                 >
                   <Shuffle className="w-4 h-4" />
@@ -660,7 +660,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
               </div>
             </motion.div>
           ) : (
-            <div className="p-12 text-center bg-white border border-[#E6E1D8] rounded-[20px]">
+            <div className="p-12 text-center bg-white border border-[#E6E0D6] rounded-[20px]">
               <p className="text-[#5C574F] text-sm">Seçilen filtrelere uygun kelime bulunamadı.</p>
             </div>
           )}
@@ -672,19 +672,19 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
       {/* ========================================================= */}
       {subMode === 'quiz' && (
         <div className="space-y-4">
-          <div className="bg-white border border-[#E6E1D8] rounded-[24px] overflow-hidden shadow-2xs p-4 sm:p-6">
+          <div className="bg-white border border-[#E6E0D6] rounded-[24px] overflow-hidden shadow-2xs p-4 sm:p-6">
             {/* Quiz Top Score Bar */}
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E6E1D8]">
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E6E0D6]">
               <div>
                 <span className="text-xs font-bold text-[var(--accent)] uppercase tracking-wide">
                   Kırmızı Harfi Tamamlama
                 </span>
-                <h3 className="text-base sm:text-lg font-black text-[#1F1E1B]">
+                <h3 className="text-base sm:text-lg font-black text-[#1C1B19]">
                   Görseldeki kelimenin ilk harfi hangisidir?
                 </h3>
               </div>
               <div className="text-right">
-                <span className="text-xs text-[#7A756D] block">Doğru / Toplam</span>
+                <span className="text-xs text-[#6B665E] block">Doğru / Toplam</span>
                 <span className="text-base font-black" style={{ color: CORRECT.border }}>
                   {quizScore.correct} / {quizScore.total}
                 </span>
@@ -692,7 +692,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
             </div>
 
             {/* Quiz Image (Görsel Eşleme E8: tam genişlik görsel) */}
-            <div className="h-[200px] sm:h-[220px] rounded-[24px] overflow-hidden border border-[#E6E1D8] relative shadow-inner">
+            <div className="h-[200px] sm:h-[220px] rounded-[24px] overflow-hidden border border-[#E6E0D6] relative shadow-inner">
               <img
                 src={currentQuizWord.imageUrl}
                 alt={currentQuizWord.meaningTr}
@@ -721,26 +721,26 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                     <span className="text-xl font-bold text-[var(--accent)]">?</span>
                   )}
                 </div>
-                <span className="text-3xl font-bold text-[#1F1E1B]">
+                <span className="text-3xl font-bold text-[#1C1B19]">
                   {currentQuizWord.kana.slice((currentQuizWord.targetKana || currentQuizWord.kana.slice(0, 1)).length)}
                 </span>
               </div>
 
-              <p className="text-xs text-[#7A756D]">
-                Romaji İpucu: <strong className="text-sm text-[#1F1E1B]">{currentQuizWord.romaji}</strong>
+              <p className="text-xs text-[#6B665E]">
+                Romaji İpucu: <strong className="text-sm text-[#1C1B19]">{currentQuizWord.romaji}</strong>
               </p>
             </div>
 
             {/* Şık listesi — Görsel Eşleme (E8) dili: harf rozeti + büyük kana + sonuç ikonu */}
-            <div className="mt-4 pt-4 border-t border-[#E6E1D8] flex flex-col gap-2.5">
+            <div className="mt-4 pt-4 border-t border-[#E6E0D6] flex flex-col gap-2.5">
               {quizChoices.map((choice, idx) => {
                 const correctLetter = currentQuizWord.targetKana || currentQuizWord.kana.slice(0, 1);
                 const isSelected = selectedAnswer === choice;
                 const isCorrect = choice === correctLetter;
 
                 let bg = '#FFFFFF';
-                let border = '1px solid #E6E1D8';
-                let fg = '#1F1E1B';
+                let border = '1px solid #E6E0D6';
+                let fg = '#1C1B19';
                 let kbg = '#EDE6DB';
                 let kfg = '#6B665E';
                 if (isAnswerChecked) {
@@ -749,7 +749,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                   } else if (isSelected) {
                     bg = WRONG.bg; border = `3px solid ${WRONG.border}`; fg = WRONG.fg; kbg = WRONG.border; kfg = '#FFFFFF';
                   } else {
-                    bg = '#FFFFFF'; border = '1px solid #E6E1D8'; fg = '#A39C91'; kbg = '#EDE6DB'; kfg = '#A39C91';
+                    bg = '#FFFFFF'; border = '1px solid #E6E0D6'; fg = '#8C857B'; kbg = '#EDE6DB'; kfg = '#8C857B';
                   }
                 }
 
@@ -785,7 +785,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-5 p-4 rounded-[20px] bg-[#FAF8F5] border border-[#E6E1D8] flex flex-col sm:flex-row items-center justify-between gap-3"
+                className="mt-5 p-4 rounded-[20px] bg-[#FAF8F5] border border-[#E6E0D6] flex flex-col sm:flex-row items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-2">
                   {selectedAnswer === (currentQuizWord.targetKana || currentQuizWord.kana.slice(0, 1)) ? (
@@ -838,13 +838,13 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
         <div className="space-y-4">
           {/* Search Bar */}
           <div className="relative">
-            <Search className="w-4 h-4 text-[#7A756D] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#6B665E] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Türkçe anlam veya Japonca kelime ara (örn: kedi, inu, neko)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-[16px] bg-white border border-[#E6E1D8] text-sm text-[#1F1E1B] placeholder-[#A09A8F] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-[16px] bg-white border border-[#E6E0D6] text-sm text-[#1C1B19] placeholder-[#A09A8F] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-[var(--accent)]"
             />
           </div>
 
@@ -852,10 +852,10 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
             {filteredWords.map((item) => (
               <div
                 key={item.id}
-                className="bg-white border border-[#E6E1D8] rounded-[20px] overflow-hidden shadow-2xs hover:shadow-xs transition-all group flex flex-col"
+                className="bg-white border border-[#E6E0D6] rounded-[20px] overflow-hidden shadow-2xs hover:shadow-xs transition-all group flex flex-col"
               >
                 {/* Thumbnail Image (Compact) */}
-                <div className="relative h-24 sm:h-26 w-full bg-[#F2EFE9] overflow-hidden">
+                <div className="relative h-24 sm:h-26 w-full bg-[#F2EEE7] overflow-hidden">
                   <img
                     src={item.imageUrl}
                     alt={item.meaningTr}
@@ -877,7 +877,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                         item.targetKana || item.kana.slice(0, 1)
                       )}
                     </div>
-                    <div className="text-xs text-[#7A756D] ">
+                    <div className="text-xs text-[#6B665E] ">
                       {item.romaji}
                     </div>
                     <div className="text-xs font-bold text-[var(--accent)] mt-1">
@@ -886,7 +886,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                   </div>
 
                   {/* Audio Buttons: All in that same person's voice */}
-                  <div className="pt-2 border-t border-[#E6E1D8]/60 flex items-center justify-center gap-1.5">
+                  <div className="pt-2 border-t border-[#E6E0D6]/60 flex items-center justify-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => handlePlayLetter(item.targetKana || item.kana.slice(0, 1))}
@@ -899,7 +899,7 @@ export const VisualWordsTab: React.FC<VisualWordsTabProps> = ({
                     <button
                       type="button"
                       onClick={() => handlePlayWord(item.kana)}
-                      className="px-2 py-1 rounded-md bg-[#F2EFE9] hover:bg-[#E6E1D8] text-[#1F1E1B] text-[11px] font-semibold flex items-center gap-1 transition-colors"
+                      className="px-2 py-1 rounded-md bg-[#F2EEE7] hover:bg-[#E6E0D6] text-[#1C1B19] text-[11px] font-semibold flex items-center gap-1 transition-colors"
                       title="Kelimeyi aynı doğal sesle dinle"
                     >
                       <Play className="w-2.5 h-2.5 fill-current" />

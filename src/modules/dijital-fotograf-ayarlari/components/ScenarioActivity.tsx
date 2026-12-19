@@ -38,7 +38,7 @@ export const ScenarioActivity: React.FC<ScenarioActivityProps> = ({ onScoreUpdat
     if (!userResult) return IDLE;
     if (opt.isCorrect) return CORRECT;
     if (userResult.optionId === opt.id) return WRONG;
-    return { ...IDLE, bg: '#FAF8F5', fg: '#A39C91' };
+    return { ...IDLE, bg: '#FAF8F5', fg: '#8C857B' };
   };
 
   return (

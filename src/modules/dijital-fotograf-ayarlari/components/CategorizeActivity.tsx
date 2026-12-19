@@ -140,7 +140,7 @@ export const CategorizeActivity: React.FC<CategorizeActivityProps> = ({ onScoreU
         style={{ background: POOL_BG }}
       >
         {poolItems.length === 0 && (
-          <span className="text-xs font-semibold m-auto" style={{ color: '#A39C91' }}>Tüm öğeler yerleştirildi</span>
+          <span className="text-xs font-semibold m-auto" style={{ color: '#8C857B' }}>Tüm öğeler yerleştirildi</span>
         )}
         {poolItems.map((it) => {
           const isSelected = selectedId === it.id;
@@ -163,7 +163,7 @@ export const CategorizeActivity: React.FC<CategorizeActivityProps> = ({ onScoreU
               }}
               className="max-w-[150px] rounded-[16px] px-3 py-2 text-[11px] font-bold leading-snug line-clamp-2 flex items-start gap-1.5 text-left transition-all"
             >
-              <GripVertical className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: isSelected ? '#FFFFFF' : '#A39C91' }} aria-hidden="true" />
+              <GripVertical className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: isSelected ? '#FFFFFF' : '#8C857B' }} aria-hidden="true" />
               <span>{it.text}</span>
             </button>
           );

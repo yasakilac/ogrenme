@@ -39,19 +39,19 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
         className="bg-[#FBF9F5] border border-[#E2DDD3] rounded-[24px] w-full max-w-lg shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-[#EAE5DA] flex items-center justify-between bg-white/60">
+        <div className="px-6 py-4 border-b border-[#E6E0D6] flex items-center justify-between bg-white/60">
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--accent-light)] text-[var(--accent)] uppercase tracking-wider">
               {character.category}
             </span>
-            <span className="text-xs font-medium text-[#7A756D]">
+            <span className="text-xs font-medium text-[#6B665E]">
               {character.strokeCount} Vuruş (Çizgi)
             </span>
           </div>
           <button
             id="btn-close-modal"
             onClick={onClose}
-            className="p-1.5 rounded-full text-[#7A756D] hover:text-[#1F1E1D] hover:bg-[#EFECE6] transition-colors"
+            className="p-1.5 rounded-full text-[#6B665E] hover:text-[#1C1B19] hover:bg-[#EFECE6] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -61,7 +61,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
         <div className="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
           
           {/* Main Character Hero Display */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 rounded-[20px] bg-white border border-[#EAE5DA]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 rounded-[20px] bg-white border border-[#E6E0D6]">
             <div className="flex items-center gap-6">
               {/* Massive Kana with audio click */}
               <button
@@ -70,7 +70,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
                 title="Dinlemek için tıkla"
                 className="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-[20px] bg-[#FAF7F2] border-2 border-[var(--accent)]/30 hover:border-[var(--accent)] flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-xs"
               >
-                <span className="text-6xl sm:text-7xl font-bold text-[#1F1E1D] select-none">
+                <span className="text-6xl sm:text-7xl font-bold text-[#1C1B19] select-none">
                   {currentKana}
                 </span>
                 <div className="absolute -bottom-2 -right-2 p-1.5 rounded-full bg-[var(--accent)] text-white shadow-md group-hover:scale-110 transition-transform">
@@ -81,13 +81,13 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
               {/* Romaji & Alternative */}
               <div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-black text-[#1F1E1D] ">
+                  <span className="text-3xl sm:text-4xl font-black text-[#1C1B19] ">
                     {character.romaji}
                   </span>
                   <span className="text-xs text-[#827D74] font-medium">/ romaji</span>
                 </div>
                 <p className="text-sm text-[#615C53] mt-1">
-                  {alternateLabel}: <strong className="text-base text-[#1F1E1D] font-bold ml-1">{alternateKana}</strong>
+                  {alternateLabel}: <strong className="text-base text-[#1C1B19] font-bold ml-1">{alternateKana}</strong>
                 </p>
                 <div className="mt-2 flex items-center gap-1.5 text-xs text-[var(--accent)] font-semibold">
                   <span>Sesletim:</span>
@@ -103,7 +103,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
                 onOpenDrawing(character);
                 onClose();
               }}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-[16px] bg-[#1F1E1D] hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-[16px] bg-[#1C1B19] hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs"
             >
               <PenTool className="w-4 h-4 text-[var(--accent)]" />
               <span>Çizerek Dene</span>
@@ -135,25 +135,25 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
           {/* Sample Words */}
           {character.sampleWords && character.sampleWords.length > 0 && (
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-[#7A756D] uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-[#6B665E] uppercase tracking-wider">
                 Örnek Kelimeler
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {character.sampleWords.map((sample, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-[16px] bg-white border border-[#EAE5DA] flex items-center justify-between hover:border-[var(--accent)]/30 transition-colors"
+                    className="p-3 rounded-[16px] bg-white border border-[#E6E0D6] flex items-center justify-between hover:border-[var(--accent)]/30 transition-colors"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-lg font-bold text-[#1F1E1D]">
+                        <span className="text-lg font-bold text-[#1C1B19]">
                           {sample.word}
                         </span>
                         <span className="text-xs text-[var(--accent)] font-semibold">
                           ({sample.romaji})
                         </span>
                       </div>
-                      <p className="text-xs text-[#7A756D] mt-0.5">
+                      <p className="text-xs text-[#6B665E] mt-0.5">
                         {sample.meaningTr}
                       </p>
                     </div>
@@ -161,7 +161,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
                       id={`btn-sample-word-${idx}`}
                       onClick={() => soundManager.speak(sample.word)}
                       title="Kelimeyi dinle"
-                      className="p-2 rounded-lg text-[#7A756D] hover:text-[var(--accent)] hover:bg-[var(--accent-light)] transition-colors"
+                      className="p-2 rounded-lg text-[#6B665E] hover:text-[var(--accent)] hover:bg-[var(--accent-light)] transition-colors"
                     >
                       <Volume2 className="w-4 h-4" />
                     </button>
@@ -172,9 +172,9 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
           )}
 
           {/* Manual Mastery Control */}
-          <div className="pt-2 border-t border-[#EAE5DA]">
+          <div className="pt-2 border-t border-[#E6E0D6]">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-[#7A756D] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#6B665E] uppercase tracking-wider">
                 Öğrenme Durumun:
               </span>
               {progress && (
@@ -196,7 +196,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
                   onClick={() => onSetMastery(item.level)}
                   className={`px-2 py-2 rounded-[16px] text-xs font-semibold border transition-all text-center flex flex-col items-center justify-center gap-1 ${
                     masteryLevel === item.level
-                      ? 'bg-[#1F1E1D] text-white border-[#1F1E1D] shadow-xs'
+                      ? 'bg-[#1C1B19] text-white border-[#1C1B19] shadow-xs'
                       : `bg-white ${item.color}`
                   }`}
                 >

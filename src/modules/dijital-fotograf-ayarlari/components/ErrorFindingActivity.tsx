@@ -41,7 +41,7 @@ export const ErrorFindingActivity: React.FC<ErrorFindingActivityProps> = ({ onSc
     if (!userResult) return IDLE;
     if (idx === item.correctOptionIndex) return { bg: CORRECT.bg, fg: CORRECT.fg, border: `3px solid ${CORRECT.border}` };
     if (userResult.selectedIndex === idx) return { bg: WRONG.bg, fg: WRONG.fg, border: `3px solid ${WRONG.border}` };
-    return { ...IDLE, fg: '#A39C91' };
+    return { ...IDLE, fg: '#8C857B' };
   };
 
   return (

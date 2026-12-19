@@ -2,6 +2,7 @@ import { LearningModule } from './types';
 import { japaneseModule } from './japanese';
 import { kusTurleriModule } from './kus-turleri';
 import { myModule as fotografModule } from './dijital-fotograf-ayarlari';
+import { koreanModule } from './korece-hangul';
 
 /**
  * Yeni öğrenme modülü eklemek için:
@@ -11,6 +12,7 @@ import { myModule as fotografModule } from './dijital-fotograf-ayarlari';
  */
 export const MODULE_REGISTRY: LearningModule[] = [
   japaneseModule,
+  koreanModule,
   kusTurleriModule,
   fotografModule,
 
@@ -26,20 +28,6 @@ export const MODULE_REGISTRY: LearningModule[] = [
       description:
         'En çok kullanılan temel 100 Kanji, birleşme mantığı ve JLPT N5 sınavına hazırlık kelime dağarcığı.',
       features: ['100 Temel Kanji', 'On-yomi & Kun-yomi', 'Örnek Cümleler', 'Yazım Sırası Animasyonları'],
-      status: 'planned'
-    }
-  },
-  {
-    meta: {
-      id: 'korean',
-      title: 'Korece Hangul Alfabesi',
-      subtitle: 'Bilimsel Alfabe Mimarisi',
-      shortTitle: 'Korece',
-      category: 'Dil',
-      tag: 'Planlanan • Dil Modülü',
-      description:
-        'Kral Sejong tarafından tasarlanan Hangul harf blokları, ünlü ve ünsüz seslerin telaffuzu ve basit cümleler.',
-      features: ['Hangul Blokları', 'Sesli Karşılaştırma', 'Yazım Kuralları', 'Hızlı Ezber Kartları'],
       status: 'planned'
     }
   },

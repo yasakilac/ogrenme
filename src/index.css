@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-@theme {
+@theme static {
   --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  /* Ana sayfa karo adları için daha zarif, ince serif. */
+  --font-elegant: 'Fraunces', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
   /* Tailwind preflight'ın body'ye uyguladığı gerçek varsayılan — tek satırda tüm uygulamayı Figtree'ye taşır. */
   --default-font-family: 'Figtree', system-ui, -apple-system, sans-serif;
@@ -9,7 +11,7 @@
   --color-app-bg: #F7F4EE;
   --color-app-text: #1C1B19;
   --color-app-muted: #6B665E;
-  --color-app-muted-2: #77716A;
+  --color-app-muted-2: #6B665E;
   --color-app-card: #FFFFFF;
   --color-app-border: #E6E0D6;
   --color-app-surface: #EFEBE4;
@@ -21,9 +23,88 @@
   --color-photo: #B45309;
   --color-photo-light: #FBEFE2;
 
+  /* "Yakında" modül karoları için pastel zeminler (metin rengiyle en az 6:1). */
+  --color-soon-kanji: #9F1239;
+  --color-soon-kanji-light: #FCEDEF;
+  --color-soon-korean: #1D4ED8;
+  --color-soon-korean-light: #E8F1FB;
+  --color-soon-python: #854D0E;
+  --color-soon-python-light: #FBF5DC;
+  --color-soon-culture: #3F6212;
+  --color-soon-culture-light: #EAF3E6;
+
   --color-quiz-bg: #1F2A44;
   --color-quiz-surface: #2E3D5F;
   --color-quiz-accent: #FCD34D;
+}
+
+/* ---------- Ana sayfa teması (açık / koyu) ----------
+ * App, hub açıkken <html data-theme="light|dark"> koyar. Modül sayfaları şimdilik açık kalır;
+ * onaylanınca aynı değişkenler oralara da taşınacak. */
+:root,
+[data-theme='light'] {
+  --hub-bg: #F2EEE7;
+  --hub-bg-glow: #FBF6EC;
+  --hub-fg: #1C1B19;
+  --hub-muted: #5F5A52;
+  --cap-top: #FFFFFF;
+  --cap-bottom: #F3EEE6;
+  --cap-border: #E2DACD;
+  --cap-edge: #D6CDBE;
+  --cap-highlight: rgba(255, 255, 255, 0.95);
+  --cap-shade: rgba(60, 44, 20, 0.07);
+  --cap-shadow: rgba(70, 50, 20, 0.16);
+  --chip-bg: #FFFFFF;
+  --chip-border: #E2DACD;
+  --tint-mix: #FFFFFF;
+  --tint-amount: 14%;
+  --tint-soft: 7%;
+  --icon-mix: #000000;
+  --icon-keep: 100%;
+  --daily-top: #F3EEFF;
+  --daily-bottom: #E6DDFF;
+  --daily-edge: #C9BBF5;
+  --daily-fg: #2E2560;
+  --daily-accent: #5B3FD0;
+  --daily-accent-strong: #4C35B5;
+  --quiz-top: #2B3A5E;
+  --quiz-bottom: #1A2540;
+  --quiz-edge: #0E1528;
+}
+
+[data-theme='dark'] {
+  --hub-bg: #111215;
+  --hub-bg-glow: #1B1A22;
+  --hub-fg: #F3F0EA;
+  --hub-muted: #ABA59B;
+  --cap-top: #2C2E34;
+  --cap-bottom: #1D1F23;
+  --cap-border: #383B42;
+  --cap-edge: #08090A;
+  --cap-highlight: rgba(255, 255, 255, 0.08);
+  --cap-shade: rgba(0, 0, 0, 0.35);
+  --cap-shadow: rgba(0, 0, 0, 0.55);
+  --chip-bg: #24262B;
+  --chip-border: #383B42;
+  --tint-mix: #1D1F23;
+  --tint-amount: 28%;
+  --tint-soft: 16%;
+  --icon-mix: #FFFFFF;
+  --icon-keep: 58%;
+  --daily-top: #2E2752;
+  --daily-bottom: #1E1940;
+  --daily-edge: #0D0A1F;
+  --daily-fg: #ECE7FF;
+  --daily-accent: #A996FF;
+  --daily-accent-strong: #7B63F0;
+  --quiz-top: #2B3A5E;
+  --quiz-bottom: #172038;
+  --quiz-edge: #05080F;
+}
+
+html[data-hub] body {
+  background: var(--hub-bg);
+  color: var(--hub-fg);
 }
 
 @layer base {
@@ -40,6 +121,81 @@
   }
   .font-display {
     font-family: var(--font-display);
+  }
+  .font-elegant {
+    font-family: var(--font-elegant);
+    font-optical-sizing: auto;
+  }
+  .hub-surface {
+    background: radial-gradient(120% 60% at 50% 0%, var(--hub-bg-glow) 0%, var(--hub-bg) 60%);
+    color: var(--hub-fg);
+  }
+  /* Tuş (keycap) görünümü: üstten alta hafif gradyan, üstte ışık çizgisi, altta kalın kenar ve yumuşak gölge. */
+  .keycap {
+    position: relative;
+    background: linear-gradient(180deg, var(--cap-top) 0%, var(--cap-bottom) 100%);
+    border: 1px solid var(--cap-border);
+    box-shadow:
+      inset 0 1.5px 0 var(--cap-highlight),
+      inset 0 -3px 0 var(--cap-shade),
+      0 5px 0 var(--cap-edge),
+      0 12px 22px -6px var(--cap-shadow);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  button.keycap:active,
+  .keycap-press:active {
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 1.5px 0 var(--cap-highlight),
+      inset 0 -2px 0 var(--cap-shade),
+      0 1px 0 var(--cap-edge),
+      0 4px 10px -4px var(--cap-shadow);
+  }
+  .keycap-daily {
+    background: linear-gradient(180deg, var(--daily-top) 0%, var(--daily-bottom) 100%);
+    border-color: transparent;
+    box-shadow:
+      inset 0 1.5px 0 var(--cap-highlight),
+      inset 0 -3px 0 var(--cap-shade),
+      0 6px 0 var(--daily-edge),
+      0 14px 26px -8px var(--cap-shadow);
+    color: var(--daily-fg);
+  }
+  .keycap-quiz {
+    background: linear-gradient(180deg, var(--quiz-top) 0%, var(--quiz-bottom) 100%);
+    border-color: transparent;
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.25),
+      0 5px 0 var(--quiz-edge),
+      0 12px 22px -6px var(--cap-shadow);
+    color: #FFFFFF;
+  }
+  /* Modül rengi --a ile verilir; ikon zemini ve ikon rengi temaya göre karışır. */
+  .tile-icon {
+    color: color-mix(in oklab, var(--a) var(--icon-keep), var(--icon-mix));
+    background: radial-gradient(
+      circle at 35% 30%,
+      color-mix(in oklab, var(--a) var(--tint-soft), var(--tint-mix)) 0%,
+      color-mix(in oklab, var(--a) var(--tint-amount), var(--tint-mix)) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 var(--cap-highlight),
+      inset 0 -2px 4px color-mix(in oklab, var(--a) 18%, transparent);
+  }
+  .tile-accent-text {
+    color: color-mix(in oklab, var(--a) var(--icon-keep), var(--icon-mix));
+  }
+  .hub-chip {
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    box-shadow: 0 2px 0 var(--cap-edge);
+  }
+  .daily-glow {
+    background:
+      radial-gradient(120% 90% at 100% 0%, #E4DBFF 0%, transparent 55%),
+      radial-gradient(90% 80% at 0% 100%, #FFE9DF 0%, transparent 60%),
+      #F7F4FF;
   }
   .perspective-1000 {
     perspective: 1000px;

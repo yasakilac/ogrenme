@@ -168,7 +168,7 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
                 soundManager.playFlipSound();
               }}
               className={`px-3 py-1.5 rounded-[14px] text-xs font-bold whitespace-nowrap transition-all ${
-                category === item.id ? 'bg-[#1C1B19] text-white' : 'bg-[#F5F2EC] text-[#555047]'
+                category === item.id ? 'bg-[#1C1B19] text-white' : 'bg-[#F2EEE7] text-[#555047]'
               }`}
             >
               {item.label}
@@ -181,7 +181,7 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
             id="btn-shuffle-cards"
             aria-label="Kartları karıştır"
             onClick={handleShuffle}
-            className="w-9 h-9 rounded-[12px] bg-[#F5F2EC] text-[#555047] flex items-center justify-center shrink-0"
+            className="w-9 h-9 rounded-[12px] bg-[#F2EEE7] text-[#555047] flex items-center justify-center shrink-0"
           >
             <Shuffle className="w-4 h-4" />
           </button>
@@ -189,7 +189,7 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
             id="btn-toggle-card-dir"
             aria-label="Kart yönünü değiştir"
             onClick={() => setDirection(direction === 'kana_to_romaji' ? 'romaji_to_kana' : 'kana_to_romaji')}
-            className="px-2.5 py-1.5 rounded-[12px] bg-[#F5F2EC] text-[#555047] text-xs font-bold whitespace-nowrap"
+            className="px-2.5 py-1.5 rounded-[12px] bg-[#F2EEE7] text-[#555047] text-xs font-bold whitespace-nowrap"
           >
             {direction === 'kana_to_romaji' ? 'Kana ➔ Okunuş' : 'Okunuş ➔ Kana'}
           </button>

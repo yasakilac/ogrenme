@@ -129,7 +129,7 @@ export const AudioMatchActivity: React.FC<AudioMatchActivityProps> = ({ onScoreU
               style = WRONG;
               borderWidth = 3;
             } else {
-              style = { bg: '#FFFFFF', border: '#F2EEE7', fg: '#A39C91' };
+              style = { bg: '#FFFFFF', border: '#F2EEE7', fg: '#8C857B' };
             }
           }
 

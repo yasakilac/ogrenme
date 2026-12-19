@@ -137,24 +137,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-white border border-[#E6E1D8] rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="bg-white border border-[#E6E0D6] rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
       >
         {/* Header */}
-        <div className="p-5 border-b border-[#E6E1D8] flex items-center justify-between bg-[#FAF8F5]">
+        <div className="p-5 border-b border-[#E6E0D6] flex items-center justify-between bg-[#FAF8F5]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 shadow-2xs">
               <Settings className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-black text-[#1F1E1B]">Ayarlar ve Tercihler</h2>
-              <p className="text-xs text-[#7A756D]">Alfabe seçimi, ses ayarları ve profil</p>
+              <h2 className="text-lg font-black text-[#1C1B19]">Ayarlar ve Tercihler</h2>
+              <p className="text-xs text-[#6B665E]">Alfabe seçimi, ses ayarları ve profil</p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-xl hover:bg-[#F2EFE9] flex items-center justify-center text-[#7A756D] transition-colors"
+            className="w-9 h-9 rounded-xl hover:bg-[#F2EEE7] flex items-center justify-center text-[#6B665E] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -165,7 +165,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           
           {/* 1. ALFABE SEÇİMİ (HIRAGANA / KATAKANA) */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-[#7A756D] uppercase tracking-wider block">
+            <label className="text-xs font-bold text-[#6B665E] uppercase tracking-wider block">
               Aktif Çalışma Alfabesi
             </label>
             <div className="grid grid-cols-2 gap-2.5">
@@ -176,16 +176,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 className={`p-3.5 rounded-2xl border text-left transition-all flex items-center justify-between ${
                   alphabet === 'hiragana'
                     ? 'bg-rose-50/70 border-rose-300 ring-2 ring-rose-200 shadow-2xs'
-                    : 'bg-[#FAF8F5] border-[#E6E1D8] hover:bg-white hover:border-rose-200'
+                    : 'bg-[#FAF8F5] border-[#E6E0D6] hover:bg-white hover:border-rose-200'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-[#E6E1D8] flex items-center justify-center text-rose-700 font-japanese font-black text-xl shadow-2xs">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-[#E6E0D6] flex items-center justify-center text-rose-700 font-japanese font-black text-xl shadow-2xs">
                     あ
                   </div>
                   <div>
-                    <span className="font-black text-sm text-[#1F1E1B] block">Hiragana</span>
-                    <span className="text-[11px] text-[#7A756D]">Temel Hece Sistemi</span>
+                    <span className="font-black text-sm text-[#1C1B19] block">Hiragana</span>
+                    <span className="text-[11px] text-[#6B665E]">Temel Hece Sistemi</span>
                   </div>
                 </div>
                 {alphabet === 'hiragana' && (
@@ -202,16 +202,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 className={`p-3.5 rounded-2xl border text-left transition-all flex items-center justify-between ${
                   alphabet === 'katakana'
                     ? 'bg-amber-50/70 border-amber-300 ring-2 ring-amber-200 shadow-2xs'
-                    : 'bg-[#FAF8F5] border-[#E6E1D8] hover:bg-white hover:border-amber-200'
+                    : 'bg-[#FAF8F5] border-[#E6E0D6] hover:bg-white hover:border-amber-200'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-[#E6E1D8] flex items-center justify-center text-amber-700 font-japanese font-black text-xl shadow-2xs">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-[#E6E0D6] flex items-center justify-center text-amber-700 font-japanese font-black text-xl shadow-2xs">
                     ア
                   </div>
                   <div>
-                    <span className="font-black text-sm text-[#1F1E1B] block">Katakana</span>
-                    <span className="text-[11px] text-[#7A756D]">Yabancı Kelimeler</span>
+                    <span className="font-black text-sm text-[#1C1B19] block">Katakana</span>
+                    <span className="text-[11px] text-[#6B665E]">Yabancı Kelimeler</span>
                   </div>
                 </div>
                 {alphabet === 'katakana' && (
@@ -224,14 +224,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
 
           {/* 2. DOĞAL SES & HOPARLÖR TESTİ */}
-          <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8] flex items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700 shrink-0">
                 <Volume2 className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-sm font-bold text-[#1F1E1B] block">Doğal İnsan Sesi Testi</span>
-                <span className="text-xs text-[#7A756D]">Tokyo yerlisi stüdyo kayıt sesini kontrol et</span>
+                <span className="text-sm font-bold text-[#1C1B19] block">Doğal İnsan Sesi Testi</span>
+                <span className="text-xs text-[#6B665E]">Tokyo yerlisi stüdyo kayıt sesini kontrol et</span>
               </div>
             </div>
 
@@ -242,7 +242,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 shrink-0 ${
                 isPlayingAudio
                   ? 'bg-rose-600 text-white animate-pulse'
-                  : 'bg-white border border-[#E6E1D8] hover:border-rose-300 text-rose-700'
+                  : 'bg-white border border-[#E6E0D6] hover:border-rose-300 text-rose-700'
               }`}
             >
               <Volume2 className="w-4 h-4" />
@@ -278,27 +278,27 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
 
           {/* 3.5 BULUT SENKRONU (Firebase Auth — opsiyonel, giriş yapılmadan yerel mod devam eder) */}
-          <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8] space-y-3">
+          <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] space-y-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
                 {authUser ? <Cloud className="w-5 h-5" /> : <CloudOff className="w-5 h-5" />}
               </div>
               <div>
-                <span className="text-sm font-bold text-[#1F1E1B] block">Bulut Senkronu</span>
-                <span className="text-xs text-[#7A756D]">İlerlemeni cihazlar arasında senkronla</span>
+                <span className="text-sm font-bold text-[#1C1B19] block">Bulut Senkronu</span>
+                <span className="text-xs text-[#6B665E]">İlerlemeni cihazlar arasında senkronla</span>
               </div>
             </div>
 
             {authLoading ? (
-              <div className="flex items-center gap-2 text-xs text-[#7A756D] py-1">
+              <div className="flex items-center gap-2 text-xs text-[#6B665E] py-1">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 <span>Kontrol ediliyor...</span>
               </div>
             ) : authUser ? (
               <div className="space-y-1.5">
-                <div className="p-3 rounded-xl bg-white border border-[#E6E1D8] flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-white border border-[#E6E0D6] flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-bold text-[#1F1E1B] block">{authUser.email}</span>
+                    <span className="text-xs font-bold text-[#1C1B19] block">{authUser.email}</span>
                     <span className={`text-[11px] ${authError ? 'text-rose-600' : 'text-emerald-700'}`}>
                       {authError ? 'Senkron hatası' : 'Senkron aktif'}
                     </span>
@@ -306,7 +306,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   <button
                     type="button"
                     onClick={onSignOut}
-                    className="p-2 text-[#7A756D] hover:text-rose-700 transition-colors"
+                    className="p-2 text-[#6B665E] hover:text-rose-700 transition-colors"
                     title="Bulut hesabından çıkış yap"
                   >
                     <LogOut className="w-4 h-4" />
@@ -322,7 +322,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   value={authEmail}
                   onChange={(e) => setAuthEmail(e.target.value)}
                   placeholder="E-posta"
-                  className="w-full px-3 py-1.5 rounded-xl bg-white border border-[#E6E1D8] text-xs text-[#1F1E1B] focus:outline-none focus:ring-1 focus:ring-sky-500"
+                  className="w-full px-3 py-1.5 rounded-xl bg-white border border-[#E6E0D6] text-xs text-[#1C1B19] focus:outline-none focus:ring-1 focus:ring-sky-500"
                 />
                 <input
                   type="password"
@@ -331,7 +331,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   value={authPassword}
                   onChange={(e) => setAuthPassword(e.target.value)}
                   placeholder="Şifre (en az 6 karakter)"
-                  className="w-full px-3 py-1.5 rounded-xl bg-white border border-[#E6E1D8] text-xs text-[#1F1E1B] focus:outline-none focus:ring-1 focus:ring-sky-500"
+                  className="w-full px-3 py-1.5 rounded-xl bg-white border border-[#E6E0D6] text-xs text-[#1C1B19] focus:outline-none focus:ring-1 focus:ring-sky-500"
                 />
                 {authError && <span className="text-[11px] text-rose-600 font-semibold block">{authError}</span>}
                 <div className="flex items-center gap-2">
@@ -348,7 +348,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       setAuthMode((m) => (m === 'signup' ? 'signin' : 'signup'));
                       onClearAuthError();
                     }}
-                    className="text-[11px] font-semibold text-[#8C877E] hover:text-[#1F1E1B] transition-colors shrink-0"
+                    className="text-[11px] font-semibold text-[#8C877E] hover:text-[#1C1B19] transition-colors shrink-0"
                   >
                     {authMode === 'signup' ? 'Zaten hesabın var mı?' : 'Hesabın yok mu?'}
                   </button>
@@ -358,9 +358,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
 
           {/* 4. KULLANICI / ÖĞRENCİ PROFİLİ */}
-          <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8] space-y-3">
+          <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#7A756D] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#6B665E] uppercase tracking-wider">
                 Aktif Kullanıcı
               </span>
               <button
@@ -375,12 +375,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </button>
             </div>
 
-            <div className="p-3 rounded-xl bg-white border border-[#E6E1D8] flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-white border border-[#E6E0D6] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className="text-2xl">{activeProfile.avatar}</span>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-sm font-bold text-[#1F1E1B]">{activeProfile.name}</span>
+                    <span className="text-sm font-bold text-[#1C1B19]">{activeProfile.name}</span>
                     {isAdmin ? (
                       <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
                         Yönetici
@@ -391,7 +391,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </span>
                     )}
                   </div>
-                  <span className="text-xs text-[#7A756D]">
+                  <span className="text-xs text-[#6B665E]">
                     {isAdmin ? 'Tam yönetim ve kelime yetkisi' : 'Öğrenci çalışma modu'}
                   </span>
                 </div>
@@ -401,7 +401,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <button
                   type="button"
                   onClick={handleAdminLogout}
-                  className="p-2 text-[#7A756D] hover:text-rose-700 transition-colors"
+                  className="p-2 text-[#6B665E] hover:text-rose-700 transition-colors"
                   title="Yönetici modundan çık (Öğrenciye geç)"
                 >
                   <LogOut className="w-4 h-4" />
@@ -412,7 +412,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
           {/* 5. YÖNETİCİ PANELİ: SADECE ADMİN GİRİŞİ YAPILDIĞINDA GÖZÜKÜR */}
           {isAdmin ? (
-            <div className="p-4 rounded-2xl bg-[#1F1E1B] text-white space-y-3 shadow-sm border border-stone-800">
+            <div className="p-4 rounded-2xl bg-[#1C1B19] text-white space-y-3 shadow-sm border border-stone-800">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-amber-400/20 text-amber-400 flex items-center justify-center">
@@ -442,27 +442,27 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           ) : (
             /* Admin Girişi Yapma Alanı (Normalde sadece gizli bir giriş seçeneği) */
-            <div className="pt-2 border-t border-[#F0ECE4]">
+            <div className="pt-2 border-t border-[#F2EEE7]">
               {!showAdminLogin ? (
                 <button
                   type="button"
                   onClick={() => setShowAdminLogin(true)}
-                  className="text-xs font-semibold text-[#8C877E] hover:text-[#1F1E1B] flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-semibold text-[#8C877E] hover:text-[#1C1B19] flex items-center gap-1.5 transition-colors"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>Yönetici Girişi</span>
                 </button>
               ) : (
-                <form onSubmit={handleAdminLoginSubmit} className="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E6E1D8] space-y-2.5">
+                <form onSubmit={handleAdminLoginSubmit} className="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#1F1E1B] flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-[#1C1B19] flex items-center gap-1.5">
                       <Lock className="w-3.5 h-3.5 text-rose-600" />
                       Yönetici Şifresi
                     </span>
                     <button
                       type="button"
                       onClick={() => setShowAdminLogin(false)}
-                      className="text-xs text-[#7A756D] hover:text-black"
+                      className="text-xs text-[#6B665E] hover:text-black"
                     >
                       Kapat
                     </button>
@@ -473,7 +473,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       value={adminPin}
                       onChange={(e) => setAdminPin(e.target.value)}
                       placeholder="Şifre girin (örn: admin)"
-                      className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-[#E6E1D8] text-xs text-[#1F1E1B] focus:outline-none focus:ring-1 focus:ring-rose-500"
+                      className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-[#E6E0D6] text-xs text-[#1C1B19] focus:outline-none focus:ring-1 focus:ring-rose-500"
                     />
                     <button
                       type="submit"

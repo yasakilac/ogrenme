@@ -131,7 +131,7 @@ export const TurkeyHotspotMap: React.FC<TurkeyHotspotMapProps> = ({ onSelectBird
               ? 'bg-[var(--accent)] border-white text-white ring-4 ring-[var(--accent)]'
               : isMatchingFilter
               ? 'bg-[#1C1B19] border-white text-white hover:scale-110 hover:bg-[var(--accent)]'
-              : 'bg-[#A39C91] border-white text-white'
+              : 'bg-[#8C857B] border-white text-white'
           }">
             <span>${primary?.name.substring(0, 1) || '🪶'}</span>
           </div>
@@ -248,7 +248,7 @@ export const TurkeyHotspotMap: React.FC<TurkeyHotspotMapProps> = ({ onSelectBird
       {/* Harita Katmanı + Kuş Filtre Çubuğu */}
       <div className="rounded-[22px] p-3 space-y-3" style={{ background: '#FFFFFF', border: '1px solid #E6E0D6' }}>
         <div className="flex items-center justify-between gap-2">
-          <span className="flex items-center gap-1.5 text-xs font-bold" style={{ color: '#77716A' }}>
+          <span className="flex items-center gap-1.5 text-xs font-bold" style={{ color: '#6B665E' }}>
             <Globe className="w-3.5 h-3.5" />
             Harita
           </span>
@@ -268,7 +268,7 @@ export const TurkeyHotspotMap: React.FC<TurkeyHotspotMapProps> = ({ onSelectBird
         </div>
 
         <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-          <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider shrink-0" style={{ color: '#A39C91' }}>
+          <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider shrink-0" style={{ color: '#8C857B' }}>
             <Compass className="w-3.5 h-3.5" />
           </span>
           <button
@@ -357,7 +357,7 @@ export const TurkeyHotspotMap: React.FC<TurkeyHotspotMapProps> = ({ onSelectBird
         <div className="space-y-2 text-xs">
           <p className="leading-relaxed" style={{ color: '#6B665E' }}>{selectedHotspot.description}</p>
           <div className="flex items-center justify-between text-[11px] pt-2" style={{ borderTop: '1px solid #F2EEE7' }}>
-            <span style={{ color: '#A39C91' }}>En İyi Gözlem Dönemi:</span>
+            <span style={{ color: '#8C857B' }}>En İyi Gözlem Dönemi:</span>
             <span className="font-bold" style={{ color: '#1C1B19' }}>{selectedHotspot.bestSeason}</span>
           </div>
         </div>
@@ -365,7 +365,7 @@ export const TurkeyHotspotMap: React.FC<TurkeyHotspotMapProps> = ({ onSelectBird
         <div className="space-y-2 pt-2" style={{ borderTop: '1px solid #F2EEE7' }}>
           <h4 className="text-[11px] font-bold uppercase tracking-wider flex items-center justify-between" style={{ color: '#1C1B19' }}>
             <span>Alandaki Kuşlar</span>
-            <span className="font-normal" style={{ color: '#A39C91' }}>{selectedHotspot.birdIds.length} Tür</span>
+            <span className="font-normal" style={{ color: '#8C857B' }}>{selectedHotspot.birdIds.length} Tür</span>
           </h4>
 
           <div className="space-y-2">
@@ -423,7 +423,7 @@ export const TurkeyHotspotMap: React.FC<TurkeyHotspotMapProps> = ({ onSelectBird
 
       {/* Tüm Hotspotlar Hızlı Liste */}
       <div className="rounded-[22px] p-3.5 space-y-2" style={{ background: '#FFFFFF', border: '1px solid #E6E0D6' }}>
-        <h4 className="text-[11px] font-bold uppercase tracking-wider" style={{ color: '#A39C91' }}>Tüm Türkiye Hotspotları</h4>
+        <h4 className="text-[11px] font-bold uppercase tracking-wider" style={{ color: '#8C857B' }}>Tüm Türkiye Hotspotları</h4>
         <div className="grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto pr-1">
           {TURKEY_HOTSPOTS.map((h) => {
             const isCurrent = h.id === selectedHotspotId;

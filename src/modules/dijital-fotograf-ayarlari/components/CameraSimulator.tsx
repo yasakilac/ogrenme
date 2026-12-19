@@ -386,10 +386,10 @@ export const CameraSimulator: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Üst Başlık & Preset Seçici */}
-      <div className="bg-white border border-[#EBE7E0] rounded-[20px] p-4 sm:p-5 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F0ECE6]">
+      <div className="bg-white border border-[#E6E0D6] rounded-[20px] p-4 sm:p-5 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F2EEE7]">
           <div>
-            <h2 className="text-xl font-bold text-[#1F1E1B] flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#1C1B19] flex items-center gap-2">
               <Camera className="w-5 h-5 text-[var(--accent)]" />
               İnteraktif Pozlama & Kamera Simülatörü
             </h2>
@@ -436,7 +436,7 @@ export const CameraSimulator: React.FC = () => {
                   className={`text-left p-2.5 rounded-[16px] border transition-all text-xs flex flex-col justify-between ${
                     isSelected
                       ? 'bg-[var(--accent-light)] border-[var(--accent)] ring-2 ring-[var(--accent)]/20 text-[var(--accent)] font-medium'
-                      : 'bg-[#FAF8F5] border-[#EBE7E0] hover:bg-[#F3EFEA] text-[#333]'
+                      : 'bg-[#FAF8F5] border-[#E6E0D6] hover:bg-[#F3EFEA] text-[#333]'
                   }`}
                 >
                   <span className="font-bold block truncate">{preset.name}</span>
@@ -628,8 +628,8 @@ export const CameraSimulator: React.FC = () => {
         {/* Sağ Kolon: Pozlama Üçgeni Kadranları & Canlı Analiz (5 Kolon) */}
         <div className="lg:col-span-5 flex flex-col space-y-4">
           {/* Kontrol Paneli */}
-          <div className="bg-white border border-[#EBE7E0] rounded-[20px] p-5 shadow-sm space-y-5">
-            <h3 className="font-bold text-[#1F1E1B] text-base flex items-center gap-2 border-b border-[#F0ECE6] pb-3">
+          <div className="bg-white border border-[#E6E0D6] rounded-[20px] p-5 shadow-sm space-y-5">
+            <h3 className="font-bold text-[#1C1B19] text-base flex items-center gap-2 border-b border-[#F2EEE7] pb-3">
               <Sliders className="w-4 h-4 text-[var(--accent)]" />
               Manuel Pozlama Kadranları
             </h3>
@@ -637,7 +637,7 @@ export const CameraSimulator: React.FC = () => {
             {/* 1. Diyafram Kontrolü */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#1F1E1B] flex items-center gap-1.5">
+                <span className="font-bold text-[#1C1B19] flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] inline-block" />
                   Diyafram Açıklığı (Aperture)
                 </span>
@@ -674,9 +674,9 @@ export const CameraSimulator: React.FC = () => {
             </div>
 
             {/* 2. Enstantane Hızı Kontrolü */}
-            <div className="space-y-2 pt-2 border-t border-[#F0ECE6]">
+            <div className="space-y-2 pt-2 border-t border-[#F2EEE7]">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#1F1E1B] flex items-center gap-1.5">
+                <span className="font-bold text-[#1C1B19] flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] inline-block" />
                   Enstantane Hızı (Shutter Speed)
                 </span>
@@ -708,9 +708,9 @@ export const CameraSimulator: React.FC = () => {
             </div>
 
             {/* 3. ISO Kontrolü */}
-            <div className="space-y-2 pt-2 border-t border-[#F0ECE6]">
+            <div className="space-y-2 pt-2 border-t border-[#F2EEE7]">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#1F1E1B] flex items-center gap-1.5">
+                <span className="font-bold text-[#1C1B19] flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] inline-block" />
                   ISO (Sensör Kazancı)
                 </span>
@@ -748,30 +748,30 @@ export const CameraSimulator: React.FC = () => {
           </div>
 
           {/* Canlı Pedagojik Fotoğraf Koçu / Durum Analizi */}
-          <div className="bg-[#FAF8F5] border border-[#EBE7E0] rounded-[20px] p-4 space-y-3">
+          <div className="bg-[#FAF8F5] border border-[#E6E0D6] rounded-[20px] p-4 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#8A8680] flex items-center gap-1.5">
               <Info className="w-3.5 h-3.5 text-[var(--accent)]" />
               Canlı Pozlama Koçu
             </h4>
             <div className="space-y-2 text-xs">
-              <div className="flex items-start gap-2 bg-white p-2.5 rounded-[16px] border border-[#EBE7E0]">
+              <div className="flex items-start gap-2 bg-white p-2.5 rounded-[16px] border border-[#E6E0D6]">
                 <span className="p-1 rounded-md bg-stone-100 text-stone-700 mt-0.5">
                   <Eye className="w-3.5 h-3.5" />
                 </span>
                 <div>
-                  <span className="font-bold text-[#1F1E1B] block">Alan Derinliği Durumu:</span>
+                  <span className="font-bold text-[#1C1B19] block">Alan Derinliği Durumu:</span>
                   <span className="text-[#66635E]">
                     {dofBlurPx > 10 ? 'Arka plan güçlü şekilde bulanıklaştırıldı (Bokeh açık).' : 'Geniş netlik derinliği sağlanıyor.'}
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2 bg-white p-2.5 rounded-[16px] border border-[#EBE7E0]">
+              <div className="flex items-start gap-2 bg-white p-2.5 rounded-[16px] border border-[#E6E0D6]">
                 <span className="p-1 rounded-md bg-stone-100 text-stone-700 mt-0.5">
                   <Zap className="w-3.5 h-3.5" />
                 </span>
                 <div>
-                  <span className="font-bold text-[#1F1E1B] block">Hareket Karakteri:</span>
+                  <span className="font-bold text-[#1C1B19] block">Hareket Karakteri:</span>
                   <span className="text-[#66635E]">
                     {motionBlurPx > 10
                       ? '⚠️ Dikkat: Konu hareketli ise karede hareket izi ve bulanıklık oluşacak!'
@@ -786,9 +786,9 @@ export const CameraSimulator: React.FC = () => {
 
       {/* Son Çekilen Fotoğraflar Galerisi & EXIF İnceleme */}
       {recentShots.length > 0 && (
-        <div className="bg-white border border-[#EBE7E0] rounded-[20px] p-5 shadow-sm space-y-4">
+        <div className="bg-white border border-[#E6E0D6] rounded-[20px] p-5 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-[#1F1E1B] text-base flex items-center gap-2">
+            <h3 className="font-bold text-[#1C1B19] text-base flex items-center gap-2">
               <Camera className="w-4 h-4 text-[var(--accent)]" />
               Çekilen Fotoğraflar & EXIF İnceleme ({recentShots.length})
             </h3>
@@ -805,7 +805,7 @@ export const CameraSimulator: React.FC = () => {
                   className={`text-left rounded-[16px] p-2.5 border transition-all flex flex-col justify-between ${
                     isSelected
                       ? 'border-[var(--accent)] bg-[var(--accent-light)]/50 ring-2 ring-[var(--accent)]/20'
-                      : 'border-[#EBE7E0] bg-[#FAF8F5] hover:bg-stone-100'
+                      : 'border-[#E6E0D6] bg-[#FAF8F5] hover:bg-stone-100'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[10px] text-[#7A7670] mb-1">
@@ -821,7 +821,7 @@ export const CameraSimulator: React.FC = () => {
                       {shot.qualityTag}
                     </span>
                   </div>
-                  <span className="font-bold text-xs text-[#1F1E1B] truncate">{shot.preset.name}</span>
+                  <span className="font-bold text-xs text-[#1C1B19] truncate">{shot.preset.name}</span>
                   <div className="text-[11px] text-stone-600 mt-1">
                     f/{shot.aperture} • {shot.shutter.label} • ISO {shot.iso}
                   </div>
@@ -832,22 +832,22 @@ export const CameraSimulator: React.FC = () => {
 
           {/* Seçili Fotoğraf Değerlendirme Kartı */}
           {selectedShotForReview && (
-            <div className="bg-[#FAF8F5] border border-[#EBE7E0] rounded-[16px] p-4 mt-3 flex flex-col sm:flex-row items-start justify-between gap-3">
+            <div className="bg-[#FAF8F5] border border-[#E6E0D6] rounded-[16px] p-4 mt-3 flex flex-col sm:flex-row items-start justify-between gap-3">
               <div>
                 <span className="text-xs font-bold text-[var(--accent)] block uppercase tracking-wide">
                   Eğitmen Değerlendirmesi:
                 </span>
-                <p className="text-sm text-[#1F1E1B] mt-1 font-medium">{selectedShotForReview.comment}</p>
+                <p className="text-sm text-[#1C1B19] mt-1 font-medium">{selectedShotForReview.comment}</p>
                 <div className="text-xs text-[#66635E] mt-1">
                   Pozometre Durumu:{' '}
-                  <span className="font-bold text-[#1F1E1B]">
+                  <span className="font-bold text-[#1C1B19]">
                     {selectedShotForReview.evDiff > 0 ? `+${selectedShotForReview.evDiff}` : selectedShotForReview.evDiff} EV
                   </span>
                 </div>
               </div>
               <button
                 onClick={() => setSelectedShotForReview(null)}
-                className="text-xs text-[#8A8680] hover:text-[#1F1E1B] underline self-end sm:self-center"
+                className="text-xs text-[#8A8680] hover:text-[#1C1B19] underline self-end sm:self-center"
               >
                 Kapat
               </button>

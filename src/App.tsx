@@ -12,10 +12,19 @@ import { ModuleTopBar } from './components/ModuleTopBar';
 import { AdminPanelModal } from './components/AdminPanelModal';
 import { UserRegisterModal } from './components/UserRegisterModal';
 import { SettingsModal } from './components/SettingsModal';
-import { loadProgress, saveProgress, getActiveUserId } from './utils/storage';
+import { loadProgress, saveProgress, getActiveUserId, getStorageItem, setStorageItem } from './utils/storage';
 import { useFirebaseSync } from './hooks/useFirebaseSync';
 
 const firstActiveModule = MODULE_REGISTRY.find((m) => m.component) ?? MODULE_REGISTRY[0];
+
+export type ThemeMode = 'light' | 'dark';
+const THEME_KEY = 'ogrenme_theme';
+const initialTheme = (): ThemeMode => {
+  const saved = getStorageItem<ThemeMode | null>(THEME_KEY, null);
+  if (saved === 'light' || saved === 'dark') return saved;
+  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark';
+  return 'light';
+};
 
 export default function App() {
   // Navigation: hangi modüldeyiz + modülün hangi sekmesi (App sekme değerini yorumlamaz)
@@ -32,6 +41,15 @@ export default function App() {
   // şemasını getirdiğinde modül state'ine indirilir (şimdi değil).
   const [alphabet, setAlphabet] = useState<AlphabetType>('hiragana');
   const [progress, setProgress] = useState<UserProgressData>(() => loadProgress());
+
+  // Tema: şimdilik yalnızca ana sayfa (hub) açık/koyu moda geçer; modül sayfaları açık kalır.
+  const [theme, setTheme] = useState<ThemeMode>(initialTheme);
+  const toggleTheme = () =>
+    setTheme((t) => {
+      const next: ThemeMode = t === 'dark' ? 'light' : 'dark';
+      setStorageItem(THEME_KEY, next);
+      return next;
+    });
 
   // Modals state
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -64,6 +82,18 @@ export default function App() {
   }, [progress, cloudSync.pushProgress]);
 
   const currentModule = getModule(currentModuleId) ?? firstActiveModule;
+  // Hub içinden açılan alt ekranlar (sınav, günlük ders) henüz temaya taşınmadı: açık kalır.
+  const [hubSubpage, setHubSubpage] = useState(false);
+  const showingHub = (isHub || !currentModule.component) && !hubSubpage;
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute('data-theme', showingHub ? theme : 'light');
+    if (showingHub) root.setAttribute('data-hub', '');
+    else root.removeAttribute('data-hub');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', showingHub && theme === 'dark' ? '#111215' : '#F2EEE7');
+  }, [showingHub, theme]);
   const ModuleView = currentModule.component;
 
   const openModule = (moduleId: string) => {
@@ -86,12 +116,19 @@ export default function App() {
   const accentLight = currentModule.meta.accent?.light ?? '#EFEBE4';
 
   return (
-    <div className="min-h-screen max-w-[480px] mx-auto font-sans selection:bg-rose-100 selection:text-rose-900" style={{ background: '#F7F4EE', color: '#1C1B19' }}>
+    <div
+      className="min-h-screen max-w-[480px] mx-auto font-sans selection:bg-rose-100 selection:text-rose-900"
+      style={showingHub ? { background: 'var(--hub-bg)', color: 'var(--hub-fg)' } : { background: '#F7F4EE', color: '#1C1B19' }}
+    >
 
       {isHub || !ModuleView ? (
         <main className="px-4 pt-1 pb-8">
           <LearningHubView
             progress={progress}
+            setProgress={setProgress}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onSubpageChange={setHubSubpage}
             onSelectModule={openModule}
             onOpenSettings={() => setIsSettingsOpen(true)}
           />

@@ -273,7 +273,7 @@ export const DrawingCanvasTab: React.FC<DrawingCanvasTabProps> = ({
             />
           ))}
         </div>
-        <div className="h-5 w-[1px] bg-[#EAE5DA]" />
+        <div className="h-5 w-[1px] bg-[#E6E0D6]" />
         <div className="flex items-center gap-1">
           {BRUSH_WIDTHS.map((w) => (
             <button
@@ -282,7 +282,7 @@ export const DrawingCanvasTab: React.FC<DrawingCanvasTabProps> = ({
               title={w.label}
               onClick={() => setStrokeWidth(w.width)}
               className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-all ${
-                strokeWidth === w.width ? 'bg-[#1C1B19] text-white' : 'bg-[#F5F2EC] text-[#555047]'
+                strokeWidth === w.width ? 'bg-[#1C1B19] text-white' : 'bg-[#F2EEE7] text-[#555047]'
               }`}
             >
               {w.label}
@@ -366,7 +366,7 @@ export const DrawingCanvasTab: React.FC<DrawingCanvasTabProps> = ({
           aria-label="Çizimi kontrol et"
           disabled={!isDone}
           onClick={handleCheck}
-          style={{ background: isDone ? '#1C1B19' : '#A39C91' }}
+          style={{ background: isDone ? '#1C1B19' : '#8C857B' }}
           className="flex-grow h-14 rounded-[18px] flex items-center justify-center transition-all active:scale-95"
         >
           <Check className="w-6 h-6 text-white" strokeWidth={2.6} />

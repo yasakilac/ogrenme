@@ -62,14 +62,14 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
     <div className="space-y-4 sm:space-y-5 pb-24 sm:pb-12 max-w-3xl mx-auto">
       
       {/* 1. GİRİŞ VE KARŞILAMA KARTI */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-white via-[#FAF8F5] to-[var(--accent-light)]/40 border border-[#E8E4DC] rounded-[24px] p-4 sm:p-6 shadow-2xs">
+      <div className="relative overflow-hidden bg-gradient-to-br from-white via-[#FAF8F5] to-[var(--accent-light)]/40 border border-[#E6E0D6] rounded-[24px] p-4 sm:p-6 shadow-2xs">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[var(--accent-light)] border border-[var(--accent)]/70 text-[var(--accent)] text-xs font-bold">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
               <span>Japonca</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-[#1F1E1B] tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-black text-[#1C1B19] tracking-tight">
               Japonca Öğrenme Ünitesi
             </h1>
             <p className="text-xs sm:text-sm text-[#5C574F] max-w-md">
@@ -77,15 +77,15 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
             </p>
           </div>
 
-          <div className="hidden sm:flex items-center gap-2 bg-white/80 backdrop-blur-xs p-2.5 rounded-[20px] border border-[#E8E4DC] shadow-2xs shrink-0">
+          <div className="hidden sm:flex items-center gap-2 bg-white/80 backdrop-blur-xs p-2.5 rounded-[20px] border border-[#E6E0D6] shadow-2xs shrink-0">
             <div className="w-10 h-10 rounded-[16px] bg-[var(--accent)] text-white font-japanese font-black text-xl flex items-center justify-center shadow-2xs">
               {alphabet === 'hiragana' ? 'あ' : 'ア'}
             </div>
             <div className="pr-2">
-              <span className="text-[11px] font-bold text-[#7A756D] uppercase block">
+              <span className="text-[11px] font-bold text-[#6B665E] uppercase block">
                 Etkin Alfabe
               </span>
-              <span className="text-xs font-black text-[#1F1E1B] block">
+              <span className="text-xs font-black text-[#1C1B19] block">
                 {alphabet === 'hiragana' ? 'Hiragana (平仮名)' : 'Katakana (片仮名)'}
               </span>
             </div>
@@ -94,9 +94,9 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
       </div>
 
       {/* 2. EN ÜSTTE İKİLİ ALFABE SEÇİMİ: HIRAGANA / KATAKANA */}
-      <div className="bg-white border border-[#E8E4DC] rounded-[24px] p-3 sm:p-4 shadow-2xs">
+      <div className="bg-white border border-[#E6E0D6] rounded-[24px] p-3 sm:p-4 shadow-2xs">
         <div className="flex items-center justify-between px-1 mb-2.5">
-          <span className="text-xs font-black uppercase tracking-wider text-[#7A756D]">
+          <span className="text-xs font-black uppercase tracking-wider text-[#6B665E]">
             Çalışma Alfabesi
           </span>
           <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700">
@@ -113,24 +113,24 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
             className={`p-3 sm:p-4 rounded-[20px] border text-left transition-all flex items-center justify-between group active:scale-[0.99] ${
               alphabet === 'hiragana'
                 ? 'bg-[var(--accent-light)]/80 border-[var(--accent)] ring-2 ring-[var(--accent)]/70 shadow-xs'
-                : 'bg-[#FAF8F5] border-[#E8E4DC] hover:bg-white hover:border-[var(--accent)]/30'
+                : 'bg-[#FAF8F5] border-[#E6E0D6] hover:bg-white hover:border-[var(--accent)]/30'
             }`}
           >
             <div className="flex items-center gap-3">
               <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-[20px] flex items-center justify-center font-japanese font-black text-2xl sm:text-3xl shadow-2xs transition-transform group-hover:scale-105 ${
                 alphabet === 'hiragana'
                   ? 'bg-[var(--accent)] text-white shadow-[var(--accent-light)]'
-                  : 'bg-white border border-[#E8E4DC] text-[var(--accent)]'
+                  : 'bg-white border border-[#E6E0D6] text-[var(--accent)]'
               }`}>
                 あ
               </div>
               <div>
                 <span className={`font-black text-sm sm:text-base block ${
-                  alphabet === 'hiragana' ? 'text-[var(--accent)]' : 'text-[#1F1E1B]'
+                  alphabet === 'hiragana' ? 'text-[var(--accent)]' : 'text-[#1C1B19]'
                 }`}>
                   Hiragana
                 </span>
-                <span className="text-[11px] text-[#7A756D]">
+                <span className="text-[11px] text-[#6B665E]">
                   Temel Japonca (平仮名)
                 </span>
               </div>
@@ -150,24 +150,24 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
             className={`p-3 sm:p-4 rounded-[20px] border text-left transition-all flex items-center justify-between group active:scale-[0.99] ${
               alphabet === 'katakana'
                 ? 'bg-[var(--accent-light)]/80 border-[var(--accent)] ring-2 ring-[var(--accent)]/70 shadow-xs'
-                : 'bg-[#FAF8F5] border-[#E8E4DC] hover:bg-white hover:border-[var(--accent)]/30'
+                : 'bg-[#FAF8F5] border-[#E6E0D6] hover:bg-white hover:border-[var(--accent)]/30'
             }`}
           >
             <div className="flex items-center gap-3">
               <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-[20px] flex items-center justify-center font-japanese font-black text-2xl sm:text-3xl shadow-2xs transition-transform group-hover:scale-105 ${
                 alphabet === 'katakana'
                   ? 'bg-[var(--accent)] text-white shadow-[var(--accent-light)]'
-                  : 'bg-white border border-[#E8E4DC] text-[var(--accent)]'
+                  : 'bg-white border border-[#E6E0D6] text-[var(--accent)]'
               }`}>
                 ア
               </div>
               <div>
                 <span className={`font-black text-sm sm:text-base block ${
-                  alphabet === 'katakana' ? 'text-[var(--accent)]' : 'text-[#1F1E1B]'
+                  alphabet === 'katakana' ? 'text-[var(--accent)]' : 'text-[#1C1B19]'
                 }`}>
                   Katakana
                 </span>
-                <span className="text-[11px] text-[#7A756D]">
+                <span className="text-[11px] text-[#6B665E]">
                   Yabancı Kelimeler (片仮名)
                 </span>
               </div>
@@ -182,7 +182,7 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
       </div>
 
       {/* 3. KALDIĞIN YERDEN DEVAM ET */}
-      <div className="p-4 sm:p-5 rounded-[24px] bg-white border border-[#E8E4DC] shadow-2xs flex items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 rounded-[24px] bg-white border border-[#E6E0D6] shadow-2xs flex items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
           <div className="w-12 h-12 rounded-[20px] bg-[var(--accent-light)] border border-[var(--accent)]/80 flex items-center justify-center text-center shrink-0 shadow-2xs">
             <span className="font-japanese font-black text-2xl text-[var(--accent)]">
@@ -198,10 +198,10 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
                 {alphabet === 'hiragana' ? 'Hiragana' : 'Katakana'}
               </span>
             </div>
-            <h3 className="text-sm sm:text-base font-bold text-[#1F1E1B] mt-0.5 truncate">
+            <h3 className="text-sm sm:text-base font-bold text-[#1C1B19] mt-0.5 truncate">
               {lastTopic.title}
             </h3>
-            <span className="text-xs text-[#7A756D] block truncate">
+            <span className="text-xs text-[#6B665E] block truncate">
               Son çalışılan: {lastKana.romaji} ({displayLastChar})
             </span>
           </div>
@@ -219,24 +219,24 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
       </div>
 
       {/* 4. ÖĞRENME KONULARI (DERSLER TÜRKÇE) */}
-      <div className="bg-white border border-[#E8E4DC] rounded-[24px] p-4 sm:p-5 shadow-2xs">
+      <div className="bg-white border border-[#E6E0D6] rounded-[24px] p-4 sm:p-5 shadow-2xs">
         
         {/* Unit Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#F0ECE4]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#F2EEE7]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-[16px] bg-[var(--accent-light)] border border-[var(--accent)]/80 flex items-center justify-center shrink-0 shadow-2xs">
               <BookOpen className="w-5 h-5 text-[var(--accent)]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-black text-[#1F1E1B] tracking-tight">
+                <h2 className="text-lg sm:text-xl font-black text-[#1C1B19] tracking-tight">
                   Öğrenme Konuları
                 </h2>
                 <span className="px-2 py-0.5 rounded-full bg-[var(--accent-light)] text-[var(--accent)] text-[10px] font-bold">
                   13 Ünite
                 </span>
               </div>
-              <span className="text-xs text-[#7A756D] block mt-0.5">
+              <span className="text-xs text-[#6B665E] block mt-0.5">
                 {alphabet === 'hiragana' ? 'Hiragana Müfredatı' : 'Katakana Müfredatı'}
               </span>
             </div>
@@ -270,7 +270,7 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
                 className={`px-3 py-1.5 rounded-[16px] text-xs font-bold whitespace-nowrap transition-all ${
                   selectedCategory === cat.id
                     ? 'bg-[var(--accent)] text-white shadow-2xs'
-                    : 'bg-[#FAF8F5] border border-[#E8E4DC] text-[#5C574F] hover:text-[#1F1E1B] hover:bg-white'
+                    : 'bg-[#FAF8F5] border border-[#E6E0D6] text-[#5C574F] hover:text-[#1C1B19] hover:bg-white'
                 }`}
               >
                 {cat.label}
@@ -306,14 +306,14 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
                     <div
                       key={topic.id}
                       id={`unit-${topic.id}`}
-                      className="p-3.5 sm:p-4 rounded-[20px] border border-[#E8E4DC] bg-[#FAF8F5] hover:bg-white hover:border-[var(--accent)] transition-all shadow-2xs group"
+                      className="p-3.5 sm:p-4 rounded-[20px] border border-[#E6E0D6] bg-[#FAF8F5] hover:bg-white hover:border-[var(--accent)] transition-all shadow-2xs group"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         
                         {/* Topic Information in Turkish */}
                         <div className="space-y-1.5 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-sm sm:text-base font-black text-[#1F1E1B]">
+                            <span className="text-sm sm:text-base font-black text-[#1C1B19]">
                               {topic.title}
                             </span>
 
@@ -326,13 +326,13 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
                                 Çalışılıyor ({topicMastered}/{topicKanas.length})
                               </span>
                             ) : (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 text-[#7A756D]">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 text-[#6B665E]">
                                 Başlanmadı (0/{topicKanas.length})
                               </span>
                             )}
                           </div>
 
-                          <div className="flex items-center gap-2 text-xs text-[#7A756D]">
+                          <div className="flex items-center gap-2 text-xs text-[#6B665E]">
                             <span className="font-semibold text-stone-600">{topic.subtitle}</span>
                             {topic.descriptionTr && (
                               <>
@@ -360,7 +360,7 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
                                       ? 'bg-[var(--accent)] text-white border-[var(--accent)] scale-105'
                                       : isCharMastered
                                       ? 'bg-white border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent-light)]'
-                                      : 'bg-white border-[#E8E4DC] text-[#1F1E1B] hover:border-[var(--accent)]/30'
+                                      : 'bg-white border-[#E6E0D6] text-[#1C1B19] hover:border-[var(--accent)]/30'
                                   }`}
                                   title={`${charDisplay} (${k.romaji}) - Telaffuz Dinle`}
                                 >
@@ -373,7 +373,7 @@ export const HomeCurriculumTab: React.FC<HomeCurriculumTabProps> = ({
                         </div>
 
                         {/* Action Button: Ders Çalış */}
-                        <div className="flex items-center gap-2 shrink-0 self-end sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-[#F0ECE4] w-full sm:w-auto justify-end">
+                        <div className="flex items-center gap-2 shrink-0 self-end sm:self-center pt-2 sm:pt-0 border-t sm:border-t-0 border-[#F2EEE7] w-full sm:w-auto justify-end">
                           <button
                             type="button"
                             id={`start-unit-${topic.id}`}
