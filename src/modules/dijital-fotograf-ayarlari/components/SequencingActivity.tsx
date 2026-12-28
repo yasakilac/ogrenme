@@ -82,7 +82,7 @@ export const SequencingActivity: React.FC<SequencingActivityProps> = ({ onScoreU
           <Zap className="w-4 h-4" />
           Hızlı
         </span>
-        <ArrowUpDown className="w-4 h-4 rotate-90" style={{ color: '#A39C91' }} aria-hidden="true" />
+        <ArrowUpDown className="w-4 h-4 rotate-90" style={{ color: '#8C857B' }} aria-hidden="true" />
         <span className="flex items-center gap-1.5 text-sm font-extrabold" style={{ color: '#6B665E' }}>
           Yavaş
           <Clock className="w-4 h-4" />

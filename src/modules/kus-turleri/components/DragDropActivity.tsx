@@ -228,7 +228,7 @@ export const DragDropActivity: React.FC = () => {
       {/* Kuş Havuzu */}
       <div className="rounded-[22px] p-3 flex flex-wrap gap-2 min-h-[76px] content-start" style={{ background: '#EDE6DB' }}>
         {unplacedBirds.length === 0 ? (
-          <span className="text-xs font-semibold m-auto" style={{ color: '#A39C91' }}>Tüm kuşlar yerleştirildi</span>
+          <span className="text-xs font-semibold m-auto" style={{ color: '#8C857B' }}>Tüm kuşlar yerleştirildi</span>
         ) : (
           unplacedBirds.map((bird) => {
             const isSelected = selectedBirdId === bird.id;
@@ -253,7 +253,7 @@ export const DragDropActivity: React.FC = () => {
                   <BirdPhoto src={bird.imageUrl} fallbackSrc={bird.fallbackImageUrl} alt="" birdId={bird.id} aspectRatio="square" />
                 </div>
                 <span>{bird.name.split(' ')[0]}</span>
-                <GripVertical className="w-3.5 h-3.5 shrink-0" style={{ color: isSelected ? '#FFFFFF' : '#A39C91' }} aria-hidden="true" />
+                <GripVertical className="w-3.5 h-3.5 shrink-0" style={{ color: isSelected ? '#FFFFFF' : '#8C857B' }} aria-hidden="true" />
               </button>
             );
           })
@@ -299,7 +299,7 @@ export const DragDropActivity: React.FC = () => {
                 {placedBird ? (
                   <Check className="w-5 h-5 shrink-0" strokeWidth={3} style={{ color: CORRECT.border }} />
                 ) : (
-                  <span className="text-[10px] font-bold px-2 py-1 rounded-[10px] shrink-0" style={{ background: '#F7F4EE', color: '#A39C91' }}>Boş</span>
+                  <span className="text-[10px] font-bold px-2 py-1 rounded-[10px] shrink-0" style={{ background: '#F7F4EE', color: '#8C857B' }}>Boş</span>
                 )}
               </div>
 

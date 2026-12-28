@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-@theme {
+@theme static {
   --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  /* Ana sayfa karo adları için daha zarif, ince serif. */
+  --font-elegant: 'Fraunces', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
   /* Tailwind preflight'ın body'ye uyguladığı gerçek varsayılan — tek satırda tüm uygulamayı Figtree'ye taşır. */
   --default-font-family: 'Figtree', system-ui, -apple-system, sans-serif;
@@ -9,7 +11,7 @@
   --color-app-bg: #F7F4EE;
   --color-app-text: #1C1B19;
   --color-app-muted: #6B665E;
-  --color-app-muted-2: #77716A;
+  --color-app-muted-2: #6B665E;
   --color-app-card: #FFFFFF;
   --color-app-border: #E6E0D6;
   --color-app-surface: #EFEBE4;
@@ -21,9 +23,106 @@
   --color-photo: #B45309;
   --color-photo-light: #FBEFE2;
 
+  /* "Yakında" modül karoları için pastel zeminler (metin rengiyle en az 6:1). */
+  --color-soon-kanji: #9F1239;
+  --color-soon-kanji-light: #FCEDEF;
+  --color-soon-korean: #1D4ED8;
+  --color-soon-korean-light: #E8F1FB;
+  --color-soon-python: #854D0E;
+  --color-soon-python-light: #FBF5DC;
+  --color-soon-culture: #3F6212;
+  --color-soon-culture-light: #EAF3E6;
+
   --color-quiz-bg: #1F2A44;
   --color-quiz-surface: #2E3D5F;
   --color-quiz-accent: #FCD34D;
+}
+
+/* ---------- Ana sayfa teması (açık / koyu) ----------
+ * App, hub açıkken <html data-theme="light|dark"> koyar. Modül sayfaları şimdilik açık kalır;
+ * onaylanınca aynı değişkenler oralara da taşınacak. */
+:root,
+[data-theme='light'] {
+  --hub-bg: #E3E8F8;
+  --hub-bg-glow: #F4F5FD;
+  --hub-fg: #1B1D33;
+  --hub-muted: #565B78;
+  --cap-top: #FFFFFF;
+  --cap-bottom: #E8EBF7;
+  --cap-border: #D5DAEE;
+  --cap-edge: #BFC6E2;
+  --cap-highlight: rgba(255, 255, 255, 0.95);
+  --cap-shade: rgba(55, 65, 140, 0.07);
+  --cap-shadow: rgba(55, 65, 140, 0.26);
+  --chip-bg: #FFFFFF;
+  --chip-border: #D5DAEE;
+  --gap: #EDF0FB;
+  --lock-top: #E2E5F3;
+  --lock-bottom: #D3D8EC;
+  --lock-fg: #5F6485;
+  --lock-inner: rgba(60, 70, 130, 0.25);
+  --nav-top: #FFFFFF;
+  --nav-bottom: #ECEFFA;
+  --nav-shadow: rgba(55, 65, 140, 0.18);
+  --heart: #E11D48;
+  --tint-mix: #FFFFFF;
+  --tint-amount: 14%;
+  --tint-soft: 7%;
+  --icon-mix: #000000;
+  --icon-keep: 100%;
+  --daily-top: #F3EEFF;
+  --daily-bottom: #E6DDFF;
+  --daily-edge: #C9BBF5;
+  --daily-fg: #2E2560;
+  --daily-accent: #5B3FD0;
+  --daily-accent-strong: #4C35B5;
+  --quiz-top: #2B3A5E;
+  --quiz-bottom: #1A2540;
+  --quiz-edge: #0E1528;
+}
+
+[data-theme='dark'] {
+  --hub-bg: #0D0E18;
+  --hub-bg-glow: #181A2B;
+  --hub-fg: #F2F3FB;
+  --hub-muted: #A9AECD;
+  --cap-top: #2D314D;
+  --cap-bottom: #1E2137;
+  --cap-border: #363A5A;
+  --cap-edge: #07080F;
+  --cap-highlight: rgba(255, 255, 255, 0.14);
+  --cap-shade: rgba(0, 0, 0, 0.35);
+  --cap-shadow: rgba(0, 0, 0, 0.6);
+  --chip-bg: #252840;
+  --chip-border: #363A5A;
+  --gap: #12131F;
+  --lock-top: #1B1D2F;
+  --lock-bottom: #12131F;
+  --lock-fg: #8A90B2;
+  --lock-inner: rgba(0, 0, 0, 0.65);
+  --nav-top: #252840;
+  --nav-bottom: #181A2B;
+  --nav-shadow: rgba(0, 0, 0, 0.5);
+  --heart: #FB7185;
+  --tint-mix: #1D1F23;
+  --tint-amount: 28%;
+  --tint-soft: 16%;
+  --icon-mix: #FFFFFF;
+  --icon-keep: 58%;
+  --daily-top: #2E2752;
+  --daily-bottom: #1E1940;
+  --daily-edge: #0D0A1F;
+  --daily-fg: #ECE7FF;
+  --daily-accent: #A996FF;
+  --daily-accent-strong: #7B63F0;
+  --quiz-top: #2B3A5E;
+  --quiz-bottom: #172038;
+  --quiz-edge: #05080F;
+}
+
+html[data-hub] body {
+  background: var(--hub-bg);
+  color: var(--hub-fg);
 }
 
 @layer base {
@@ -40,6 +139,165 @@
   }
   .font-display {
     font-family: var(--font-display);
+  }
+  .font-elegant {
+    font-family: var(--font-elegant);
+    font-optical-sizing: auto;
+  }
+  .hub-surface {
+    background: radial-gradient(120% 60% at 50% 0%, var(--hub-bg-glow) 0%, var(--hub-bg) 60%);
+    color: var(--hub-fg);
+  }
+  /* Tuş (keycap) görünümü: üstten alta hafif gradyan, üstte ışık çizgisi, altta kalın kenar ve yumuşak gölge. */
+  .keycap {
+    position: relative;
+    background: linear-gradient(180deg, var(--cap-top) 0%, var(--cap-bottom) 100%);
+    border: 1px solid var(--cap-border);
+    box-shadow:
+      inset 0 1.5px 0 var(--cap-highlight),
+      inset 0 -3px 0 var(--cap-shade),
+      0 5px 0 var(--cap-edge),
+      0 12px 22px -6px var(--cap-shadow);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  button.keycap:active,
+  .keycap-press:active {
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 1.5px 0 var(--cap-highlight),
+      inset 0 -2px 0 var(--cap-shade),
+      0 1px 0 var(--cap-edge),
+      0 4px 10px -4px var(--cap-shadow);
+  }
+  .keycap-daily {
+    background: linear-gradient(180deg, var(--daily-top) 0%, var(--daily-bottom) 100%);
+    border-color: transparent;
+    box-shadow:
+      inset 0 1.5px 0 var(--cap-highlight),
+      inset 0 -3px 0 var(--cap-shade),
+      0 6px 0 var(--daily-edge),
+      0 14px 26px -8px var(--cap-shadow);
+    color: var(--daily-fg);
+  }
+  .keycap-quiz {
+    background: linear-gradient(180deg, var(--quiz-top) 0%, var(--quiz-bottom) 100%);
+    border-color: transparent;
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.25),
+      0 5px 0 var(--quiz-edge),
+      0 12px 22px -6px var(--cap-shadow);
+    color: #FFFFFF;
+  }
+  /* Modül rengi --a ile verilir; ikon zemini ve ikon rengi temaya göre karışır. */
+  .tile-icon {
+    color: color-mix(in oklab, var(--a) var(--icon-keep), var(--icon-mix));
+    background: radial-gradient(
+      circle at 35% 30%,
+      color-mix(in oklab, var(--a) var(--tint-soft), var(--tint-mix)) 0%,
+      color-mix(in oklab, var(--a) var(--tint-amount), var(--tint-mix)) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 var(--cap-highlight),
+      inset 0 -2px 4px color-mix(in oklab, var(--a) 18%, transparent);
+  }
+  .tile-accent-text {
+    color: color-mix(in oklab, var(--a) var(--icon-keep), var(--icon-mix));
+  }
+  .hub-chip {
+    background: linear-gradient(180deg, var(--cap-top), var(--cap-bottom));
+    border: 1px solid var(--chip-border);
+    box-shadow:
+      0 3px 0 var(--cap-edge),
+      0 8px 14px -4px var(--cap-shadow),
+      inset 0 1px 0 var(--cap-highlight);
+  }
+  /* Yarışma sahnesi ve kategori karoları: kategorinin gradyanı (--g1, --g2), alt kenarı (--edge), parıltısı (--glow). */
+  .stage-card {
+    background: linear-gradient(160deg, var(--g1), var(--g2));
+    box-shadow:
+      0 8px 0 var(--edge),
+      0 22px 32px -6px var(--glow),
+      inset 0 2px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -18px 30px rgba(0, 0, 0, 0.16);
+    color: #FFFFFF;
+  }
+  .cat-tile {
+    background: linear-gradient(160deg, var(--g1), var(--g2));
+    box-shadow:
+      0 6px 0 var(--edge),
+      0 14px 22px -4px var(--glow),
+      inset 0 2px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -14px 22px rgba(0, 0, 0, 0.14);
+    color: #FFFFFF;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  .cat-tile[aria-pressed='true'] {
+    transform: translateY(3px);
+    box-shadow:
+      0 3px 0 var(--edge),
+      0 0 0 3px var(--gap),
+      0 0 0 6px var(--g1),
+      0 14px 22px -4px var(--glow),
+      inset 0 2px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -14px 22px rgba(0, 0, 0, 0.14);
+  }
+  .cat-tile:active {
+    transform: translateY(5px);
+  }
+  .shine {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+  .glass-orb {
+    background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.1));
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -7px 11px rgba(0, 0, 0, 0.2),
+      0 4px 10px rgba(0, 0, 0, 0.22);
+  }
+  .stage-button {
+    background: linear-gradient(180deg, #FFFFFF, #E2E6F5);
+    box-shadow:
+      0 5px 0 rgba(0, 0, 0, 0.3),
+      0 10px 16px rgba(0, 0, 0, 0.2),
+      inset 0 2px 0 #FFFFFF;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  .stage-button:active {
+    transform: translateY(4px);
+    box-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.3),
+      0 4px 8px rgba(0, 0, 0, 0.2),
+      inset 0 2px 0 #FFFFFF;
+  }
+  .lock-tile {
+    background: linear-gradient(180deg, var(--lock-top), var(--lock-bottom));
+    box-shadow:
+      inset 0 3px 7px var(--lock-inner),
+      0 1px 0 var(--cap-highlight);
+    color: var(--lock-fg);
+  }
+  .hub-nav {
+    background: linear-gradient(180deg, var(--nav-top), var(--nav-bottom));
+    box-shadow:
+      0 -8px 20px var(--nav-shadow),
+      inset 0 1px 0 var(--cap-highlight);
+  }
+  .nav-active {
+    background: linear-gradient(180deg, #7360EC, #4A3AB6);
+    box-shadow:
+      0 3px 0 #392B96,
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  .text-shadow-3d {
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+  }
+  .daily-glow {
+    background:
+      radial-gradient(120% 90% at 100% 0%, #E4DBFF 0%, transparent 55%),
+      radial-gradient(90% 80% at 0% 100%, #FFE9DF 0%, transparent 60%),
+      #F7F4FF;
   }
   .perspective-1000 {
     perspective: 1000px;

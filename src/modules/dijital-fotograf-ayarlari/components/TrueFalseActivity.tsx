@@ -43,7 +43,7 @@ export const TrueFalseActivity: React.FC<TrueFalseActivityProps> = ({ onScoreUpd
     if (!userResult) return IDLE;
     if (item.isTrue === choice) return CORRECT;
     if (userResult.choice === choice) return WRONG;
-    return { ...IDLE, bg: '#FAF8F5', fg: '#A39C91' };
+    return { ...IDLE, bg: '#FAF8F5', fg: '#8C857B' };
   };
 
   const trueStyle = styleFor(true);

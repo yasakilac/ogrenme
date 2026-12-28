@@ -86,9 +86,9 @@ export const TopicIso: React.FC<TopicIsoProps> = ({
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       {/* KART 1: ISO KONU KARTI & GERÇEK FOTOĞRAF İNCELEMESİ */}
-      <div className="bg-white border-2 border-[#EBE7E0] rounded-[24px] p-6 sm:p-8 shadow-xs space-y-6">
+      <div className="bg-white border-2 border-[#E6E0D6] rounded-[24px] p-6 sm:p-8 shadow-xs space-y-6">
         {/* Üst Konu Başlığı */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F0ECE6] pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F2EEE7] pb-5">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-[20px] bg-[var(--accent-light)] border border-[var(--accent)]/30 text-[var(--accent)] flex items-center justify-center shrink-0">
               <Sparkles className="w-7 h-7" />
@@ -100,7 +100,7 @@ export const TopicIso: React.FC<TopicIsoProps> = ({
                 </span>
                 <span className="text-xs text-stone-500 ">Sensör Duyarlılığı</span>
               </div>
-              <h2 className="text-2xl font-black text-[#1F1E1B] mt-0.5">ISO ve Sensör Hassasiyeti</h2>
+              <h2 className="text-2xl font-black text-[#1C1B19] mt-0.5">ISO ve Sensör Hassasiyeti</h2>
             </div>
           </div>
 
@@ -137,7 +137,7 @@ export const TopicIso: React.FC<TopicIsoProps> = ({
                   className={`p-3 sm:p-4 rounded-[20px] border text-center transition-all flex flex-col items-center justify-between gap-2 cursor-pointer ${
                     isSelected
                       ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-md scale-105'
-                      : 'bg-[#FAF8F5] border-[#EBE7E0] text-stone-800 hover:bg-stone-100'
+                      : 'bg-[#FAF8F5] border-[#E6E0D6] text-stone-800 hover:bg-stone-100'
                   }`}
                 >
                   <Sparkles className={`w-5 h-5 ${isSelected ? 'text-white' : 'text-[var(--accent)]'}`} />
@@ -195,7 +195,7 @@ export const TopicIso: React.FC<TopicIsoProps> = ({
           </div>
 
           {/* Hızlı Karşılaştırma İki Fotoğraf Butonu */}
-          <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-[#FAF8F5] border border-[#EBE7E0] rounded-[20px] text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-[#FAF8F5] border border-[#E6E0D6] rounded-[20px] text-xs">
             <span className="font-bold text-stone-700">Hızlı Karşılaştırma Yap:</span>
             <div className="flex items-center gap-2">
               <button
@@ -224,7 +224,7 @@ export const TopicIso: React.FC<TopicIsoProps> = ({
 
         {/* Sinyal Kazancı & Gren Kartları */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-[20px] bg-[#FAF8F5] border border-[#EBE7E0] flex items-center gap-3.5">
+          <div className="p-4 rounded-[20px] bg-[#FAF8F5] border border-[#E6E0D6] flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-[16px] bg-[var(--accent-light)] text-[var(--accent)] flex items-center justify-center shrink-0">
               <Sun className="w-5 h-5" />
             </div>
@@ -236,7 +236,7 @@ export const TopicIso: React.FC<TopicIsoProps> = ({
             </div>
           </div>
 
-          <div className="p-4 rounded-[20px] bg-[#FAF8F5] border border-[#EBE7E0] flex items-center gap-3.5">
+          <div className="p-4 rounded-[20px] bg-[#FAF8F5] border border-[#E6E0D6] flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-[16px] bg-[var(--accent-light)] text-[var(--accent)] flex items-center justify-center shrink-0">
               <AlertTriangle className="w-5 h-5" />
             </div>

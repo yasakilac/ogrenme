@@ -34,6 +34,7 @@ import { MasteryCertificateModal } from './components/MasteryCertificateModal';
 import { PHOTOGRAPHY_FINAL_TEST } from './data/photographyData';
 import { cameraAudio } from './utils/cameraAudio';
 import { getStorageItem } from '../../utils/storage';
+import { PHOTO_DAILY } from './daily';
 
 const LOCAL_STORAGE_KEY = 'ogrenme_dijital_fotograf_ayarlari_progress';
 
@@ -292,7 +293,7 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
                   <button
                     key={topic.id}
                     onClick={() => navigateTo(topic.id)}
-                    className="group bg-white border-2 border-[#EBE7E0] hover:border-stone-400 hover:shadow-md rounded-[20px] p-4 text-left transition-all duration-200 flex flex-col justify-between gap-3 cursor-pointer min-h-[110px]"
+                    className="group bg-white border-2 border-[#E6E0D6] hover:border-stone-400 hover:shadow-md rounded-[20px] p-4 text-left transition-all duration-200 flex flex-col justify-between gap-3 cursor-pointer min-h-[110px]"
                   >
                     <div className="flex items-center justify-between w-full">
                       <div
@@ -318,7 +319,7 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
                     </div>
 
                     <div>
-                      <h3 className="text-base font-bold text-[#1F1E1B] group-hover:text-[var(--accent)] transition-colors">
+                      <h3 className="text-base font-bold text-[#1C1B19] group-hover:text-[var(--accent)] transition-colors">
                         {topic.title}
                       </h3>
                       <p className="text-xs text-stone-500 font-medium">
@@ -343,7 +344,7 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
               {/* Kavram Deneme Kartı */}
               <div
                 onClick={() => navigateTo('activities')}
-                className="group bg-white border-2 border-[#EBE7E0] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4"
+                className="group bg-white border-2 border-[#E6E0D6] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-3.5">
                   <div className="w-12 h-12 rounded-[20px] bg-[var(--accent-light)] border border-[var(--accent)]/30 text-[var(--accent)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -367,7 +368,7 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
               {/* Bitirme Sınavı Link Kartı (Tıklayınca Başlar) */}
               <div
                 onClick={() => navigateTo('final-test')}
-                className="group bg-gradient-to-br from-white to-[var(--accent-light)]/40 border-2 border-[#EBE7E0] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4"
+                className="group bg-gradient-to-br from-white to-[var(--accent-light)]/40 border-2 border-[#E6E0D6] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-3.5">
                   <div className="w-12 h-12 rounded-[20px] bg-[var(--accent-light)] border border-[var(--accent)]/30 text-[var(--accent)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -469,6 +470,7 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
 };
 
 export const myModule: LearningModule = {
+  daily: PHOTO_DAILY,
   meta: {
     id: 'dijital-fotograf-ayarlari',
     title: 'Dijital Fotoğrafçılık & Pozlama Simülatörü',

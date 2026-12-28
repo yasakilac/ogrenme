@@ -1,6 +1,7 @@
 import type React from 'react';
 import type { LucideIcon } from 'lucide-react';
 import type { AlphabetType, UserProgressData } from '../types';
+import type { Technique } from '../techniques/types';
 
 /** Bir modülün üst navigasyonda (Header + MobileBottomNav) gösterdiği sekme. */
 export interface ModuleNavTab {
@@ -81,6 +82,33 @@ export interface LearningModuleProps {
   initialActivityId?: string;
 }
 
+/** "Günün kavramı" akışının tek bir birimi: kişi her gün her modülden bir tane öğrenir.
+ * Sıra dizideki sıradır; id modül içinde sabit kalmalı (ilerleme id ile saklanır). */
+export interface DailyItem {
+  id: string;
+  /** Kartın büyük başlığı: kavramın adı ("Diyafram", "Büyük Flamingo"). */
+  title: string;
+  /** Başlığın üstünde büyük gösterilecek glif ("あ"). Yoksa imageUrl ya da modül ikonu kullanılır. */
+  glyph?: string;
+  /** Glifin yanında küçük ikinci glif (ör. katakana karşılığı). */
+  glyphAlt?: string;
+  imageUrl?: string;
+  /** imageUrl yüklenemezse denenecek ikinci görsel. */
+  imageFallbackUrl?: string;
+  /** Başlığın altında küçük satır (bilimsel ad, okunuş...). */
+  subtitle?: string;
+  /** 1-3 cümlelik ana anlatım. */
+  body: string;
+  /** Akılda tutma ipucu / kural. */
+  tip?: string;
+  /** Kısa etiket-değer satırları (Yaşam alanı, Beslenme...). En fazla 3 tane göster. */
+  facts?: { label: string; value: string }[];
+  /** Sesli okuma: ja için soundManager, tr ve ko için tarayıcının konuşma sesi kullanılır. */
+  speak?: { text: string; lang: 'ja' | 'tr' | 'ko' };
+  /** Kartın ardından gelen tek etkinlik (çoktan seçmeli, doğru/yanlış, boşluk, sıralama, eşleştirme). */
+  check: Technique;
+}
+
 export interface LearningModule {
   meta: LearningModuleMeta;
   /** Sadece status='active' modüllerde dolu; App bunu render eder. */
@@ -89,4 +117,6 @@ export interface LearningModule {
   getProgressPercent?: (progress: UserProgressData) => number;
   /** Modülün ders bitirme testi. Yeni modüllerde ZORUNLU (bkz. ICERIK_MODUL_PROMPTU.md). */
   finalTest?: FinalTestQuestion[];
+  /** Günlük öğrenme sırası (bkz. src/lib/daily.ts). Verilen her aktif modül hub'daki "Bugün" kartına girer. */
+  daily?: DailyItem[];
 }

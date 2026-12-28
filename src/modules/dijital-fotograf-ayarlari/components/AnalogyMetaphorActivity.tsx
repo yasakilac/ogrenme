@@ -56,7 +56,7 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
     if (!analogyResult) return IDLE;
     if (opt === currentAnalogy.correctOption) return CORRECT;
     if (analogyResult.choice === opt) return WRONG;
-    return { ...IDLE, bg: '#FAF8F5', fg: '#A39C91' };
+    return { ...IDLE, bg: '#FAF8F5', fg: '#8C857B' };
   };
 
   const answerTone = analogyResult ? (analogyResult.isCorrect ? CORRECT : WRONG) : null;
@@ -216,7 +216,7 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
                   {analogyResult.choice}
                 </span>
               ) : (
-                <span className="font-display font-extrabold text-4xl" style={{ color: '#A39C91' }}>
+                <span className="font-display font-extrabold text-4xl" style={{ color: '#8C857B' }}>
                   ?
                 </span>
               )}

@@ -39,10 +39,10 @@ export const BirdIllustration: React.FC<BirdIllustrationProps> = ({
           {/* Kafa */}
           <ellipse cx="112" cy="52" rx="14" ry="11" fill="#FB7185" />
           <circle cx="114" cy="49" r="3.5" fill="#FFF1F2" />
-          <circle cx="114.5" cy="49" r="2" fill="#1F1E1B" />
+          <circle cx="114.5" cy="49" r="2" fill="#1C1B19" />
           {/* Kıvrık Süzgeç Gaga */}
           <path d="M122 51 C132 53 138 60 134 72 C131 77 127 75 125 66 C124 59 122 55 122 51 Z" fill="#FDE047" />
-          <path d="M132 63 C136 67 135 73 133 75 C130 76 128 72 129 67 Z" fill="#18181B" />
+          <path d="M132 63 C136 67 135 73 133 75 C130 76 128 72 129 67 Z" fill="#1C1B19" />
         </svg>
       );
 
@@ -55,24 +55,24 @@ export const BirdIllustration: React.FC<BirdIllustrationProps> = ({
           <path d="M140 154 L155 142" stroke="#78350F" strokeWidth="4" strokeLinecap="round" />
           {/* Yelpaze Taç Tüyleri (İbik) */}
           <path d="M100 48 L125 20 L132 23 L105 52 Z" fill="#D97706" stroke="#B45309" strokeWidth="1" />
-          <path d="M122 21 L126 19 L133 22 L128 25 Z" fill="#18181B" />
+          <path d="M122 21 L126 19 L133 22 L128 25 Z" fill="#1C1B19" />
           <path d="M96 50 L110 18 L117 20 L99 55 Z" fill="#D97706" />
-          <path d="M107 19 L111 17 L117 19 L113 22 Z" fill="#18181B" />
+          <path d="M107 19 L111 17 L117 19 L113 22 Z" fill="#1C1B19" />
           <path d="M92 52 L94 20 L101 21 L94 56 Z" fill="#D97706" />
-          <path d="M93 21 L97 19 L102 20 L98 23 Z" fill="#18181B" />
+          <path d="M93 21 L97 19 L102 20 L98 23 Z" fill="#1C1B19" />
           <path d="M88 55 L78 26 L85 27 L89 58 Z" fill="#D97706" />
-          <path d="M78 27 L81 24 L86 26 L83 29 Z" fill="#18181B" />
+          <path d="M78 27 L81 24 L86 26 L83 29 Z" fill="#1C1B19" />
           <path d="M84 58 L64 36 L70 38 L85 62 Z" fill="#D97706" />
-          <path d="M64 37 L67 34 L71 37 L68 40 Z" fill="#18181B" />
+          <path d="M64 37 L67 34 L71 37 L68 40 Z" fill="#1C1B19" />
           {/* Gövde */}
           <ellipse cx="105" cy="115" rx="30" ry="24" fill="#D97706" transform="rotate(-15 105 115)" />
           {/* Siyah-Beyaz Zebra Çizgili Kanat */}
-          <path d="M100 102 C125 105 145 125 142 150 C125 152 110 145 100 130 Z" fill="#18181B" />
+          <path d="M100 102 C125 105 145 125 142 150 C125 152 110 145 100 130 Z" fill="#1C1B19" />
           <path d="M110 110 L138 126 L134 133 L108 116 Z" fill="#FFFFFF" />
           <path d="M108 124 L134 140 L130 146 L105 129 Z" fill="#FFFFFF" />
           {/* Kafa & Göz */}
           <circle cx="85" cy="68" r="16" fill="#F59E0B" />
-          <circle cx="80" cy="64" r="3" fill="#18181B" />
+          <circle cx="80" cy="64" r="3" fill="#1C1B19" />
           <circle cx="81" cy="63" r="1" fill="#FFFFFF" />
           {/* Uzun Kavisli Cımbız Gaga */}
           <path d="M72 68 C50 72 32 82 20 95 C33 87 52 79 72 75 Z" fill="#451A03" />
@@ -95,10 +95,10 @@ export const BirdIllustration: React.FC<BirdIllustrationProps> = ({
           <path d="M100 50 C105 45 118 45 124 50 C122 65 110 70 100 50 Z" fill="#FDE68A" />
           {/* Yırtıcı Keskin Göz */}
           <circle cx="118" cy="62" r="4.5" fill="#F59E0B" />
-          <circle cx="119" cy="62" r="2.5" fill="#18181B" />
+          <circle cx="119" cy="62" r="2.5" fill="#1C1B19" />
           {/* Kıvrık Yırtıcı Kanca Gaga */}
           <path d="M126 62 C134 62 142 66 145 74 C143 82 135 84 133 76 C131 71 127 68 126 62 Z" fill="#FBBF24" />
-          <path d="M138 72 C142 75 144 80 141 83 C137 84 135 78 136 73 Z" fill="#18181B" />
+          <path d="M138 72 C142 75 144 80 141 83 C137 84 135 78 136 73 Z" fill="#1C1B19" />
         </svg>
       );
 
@@ -121,7 +121,7 @@ export const BirdIllustration: React.FC<BirdIllustrationProps> = ({
           {/* Kafa */}
           <circle cx="102" cy="78" r="20" fill="#0891B2" />
           <ellipse cx="114" cy="85" rx="7" ry="10" fill="#FFFFFF" />
-          <circle cx="94" cy="75" r="4.5" fill="#18181B" />
+          <circle cx="94" cy="75" r="4.5" fill="#1C1B19" />
           <circle cx="95" cy="74" r="1.5" fill="#FFFFFF" />
           {/* Hançer (Mızrak) Balıkçı Gaga */}
           <path d="M88 78 L25 86 L86 92 Z" fill="#1E293B" />
@@ -165,7 +165,7 @@ export const BirdIllustration: React.FC<BirdIllustrationProps> = ({
           {/* Çıplak Kırmızı Kel Baş (Ayırt Edici) */}
           <path d="M102 95 C108 85 110 75 105 68 C98 60 88 62 82 72 C78 80 82 92 88 98 Z" fill="#DC2626" />
           <circle cx="90" cy="74" r="3.5" fill="#FEF08A" />
-          <circle cx="89" cy="74" r="2" fill="#18181B" />
+          <circle cx="89" cy="74" r="2" fill="#1C1B19" />
           {/* Uzun Aşağı Kıvrık Kırmızı Sonda Gaga */}
           <path d="M82 76 C65 80 48 95 38 120 C48 102 65 88 82 82 Z" fill="#EF4444" />
         </svg>
@@ -204,7 +204,7 @@ export const BirdIllustration: React.FC<BirdIllustrationProps> = ({
           <path d="M88 128 C75 115 75 95 86 85 C95 78 112 80 108 92" stroke="#F8FAFC" strokeWidth="16" strokeLinecap="round" fill="none" />
           {/* Kafa */}
           <circle cx="108" cy="88" r="14" fill="#F8FAFC" />
-          <circle cx="108" cy="86" r="3.5" fill="#18181B" />
+          <circle cx="108" cy="86" r="3.5" fill="#1C1B19" />
           {/* Dev Deri Kese Gaga */}
           <path d="M102 90 L30 92 L98 100 Z" fill="#FBBF24" />
           <path d="M96 98 C80 118 45 118 32 94 C55 104 78 104 96 98 Z" fill="#FDE047" opacity="0.9" />

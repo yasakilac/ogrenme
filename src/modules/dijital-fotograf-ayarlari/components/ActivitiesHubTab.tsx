@@ -311,8 +311,8 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
   return (
     <div className="space-y-6">
       {/* Katalog Başlık Kartı & Sade Filtreler (Pedagojik jargonlar kaldırıldı) */}
-      <div className="bg-white border-2 border-[#EBE7E0] rounded-[24px] p-6 sm:p-7 shadow-xs space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#F0ECE6] pb-5">
+      <div className="bg-white border-2 border-[#E6E0D6] rounded-[24px] p-6 sm:p-7 shadow-xs space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#F2EEE7] pb-5">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-[20px] bg-[var(--accent-light)] border border-[var(--accent)]/30 text-[var(--accent)] flex items-center justify-center shrink-0">
               <Layers className="w-7 h-7" />
@@ -400,7 +400,7 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
             <div
               key={act.id}
               onClick={() => handleOpenActivity(act.id)}
-              className="group bg-white border-2 border-[#EBE7E0] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer"
+              className="group bg-white border-2 border-[#E6E0D6] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer"
             >
               <div className="space-y-3">
                 {/* Üst: İkon + Rozet */}

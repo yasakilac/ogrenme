@@ -49,7 +49,7 @@ export const SoundMatchingActivity: React.FC<SoundMatchingActivityProps> = ({ on
     if (!userResult) return IDLE;
     if (opt === currentItem.correctOption) return CORRECT;
     if (userResult.selected === opt) return WRONG;
-    return { ...IDLE, bg: '#FAF8F5', fg: '#A39C91' };
+    return { ...IDLE, bg: '#FAF8F5', fg: '#8C857B' };
   };
 
   return (

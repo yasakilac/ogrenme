@@ -119,7 +119,7 @@ export const ModuleIntroScreen: React.FC<ModuleIntroScreenProps> = ({
                       {isDone ? (
                         <Check className="w-6 h-6" style={{ color: '#FFFFFF' }} />
                       ) : (
-                        <Icon className="w-6 h-6" style={{ color: isActive ? accent.color : '#77716A' }} />
+                        <Icon className="w-6 h-6" style={{ color: isActive ? accent.color : '#6B665E' }} />
                       )}
                     </span>
                     <span

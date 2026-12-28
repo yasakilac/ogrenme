@@ -164,7 +164,7 @@ export const BirdFlashcard: React.FC<BirdFlashcardProps> = ({
                 <div className="flex items-center gap-2.5 p-2.5 rounded-[16px]" style={{ background: '#FAF8F5', border: '1px solid #E6E0D6' }}>
                   <Utensils className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
                   <div>
-                    <span className="block text-[10px] uppercase font-bold tracking-wider" style={{ color: '#77716A' }}>Gaga & Beslenme</span>
+                    <span className="block text-[10px] uppercase font-bold tracking-wider" style={{ color: '#6B665E' }}>Gaga & Beslenme</span>
                     <span className="font-bold" style={{ color: '#1C1B19' }}>{currentBird.beakType}</span>
                     <span className="block text-[11px]" style={{ color: '#6B665E' }}>{currentBird.diet}</span>
                   </div>
@@ -173,7 +173,7 @@ export const BirdFlashcard: React.FC<BirdFlashcardProps> = ({
                 <div className="flex items-center gap-2.5 p-2.5 rounded-[16px]" style={{ background: '#FAF8F5', border: '1px solid #E6E0D6' }}>
                   <MapPin className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
                   <div>
-                    <span className="block text-[10px] uppercase font-bold tracking-wider" style={{ color: '#77716A' }}>Yaşam Alanı</span>
+                    <span className="block text-[10px] uppercase font-bold tracking-wider" style={{ color: '#6B665E' }}>Yaşam Alanı</span>
                     <span className="font-bold" style={{ color: '#1C1B19' }}>{currentBird.habitat}</span>
                   </div>
                 </div>

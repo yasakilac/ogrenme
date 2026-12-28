@@ -89,9 +89,9 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
   };
 
   return (
-    <div className="bg-white border-2 border-[#EBE7E0] rounded-[24px] p-6 sm:p-8 shadow-xs space-y-6">
+    <div className="bg-white border-2 border-[#E6E0D6] rounded-[24px] p-6 sm:p-8 shadow-xs space-y-6">
       {/* Başlık ve Sekme Seçimi */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F0ECE6] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F2EEE7] pb-5">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-[20px] bg-[var(--accent-light)] border border-[var(--accent)]/30 text-[var(--accent)] flex items-center justify-center shrink-0">
             <Award className="w-7 h-7" />
@@ -103,14 +103,14 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
               </span>
               <span className="text-xs text-stone-500 ">{topicCategory} Pratiği</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black text-[#1F1E1B] mt-0.5">
+            <h3 className="text-xl sm:text-2xl font-black text-[#1C1B19] mt-0.5">
               {topicCategory} Ezber ve Deneme Etkinliği
             </h3>
           </div>
         </div>
 
         {/* İki Mod Arası Geçiş */}
-        <div className="flex items-center gap-1 bg-[#FAF8F5] p-1 rounded-[20px] border border-[#EBE7E0]">
+        <div className="flex items-center gap-1 bg-[#FAF8F5] p-1 rounded-[20px] border border-[#E6E0D6]">
           <button
             onClick={() => setActiveSubTab('flashcards')}
             className={`px-3.5 py-1.5 rounded-[16px] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
@@ -149,7 +149,7 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
           {/* Çevrilebilir Flashcard */}
           <div
             onClick={handleFlip}
-            className="group relative min-h-[220px] sm:min-h-[200px] p-6 rounded-[24px] border-2 border-[#EBE7E0] hover:border-[var(--accent)] bg-gradient-to-br from-[#FAF8F5] to-[var(--accent-light)]/30 cursor-pointer transition-all duration-200 shadow-sm flex flex-col justify-between"
+            className="group relative min-h-[220px] sm:min-h-[200px] p-6 rounded-[24px] border-2 border-[#E6E0D6] hover:border-[var(--accent)] bg-gradient-to-br from-[#FAF8F5] to-[var(--accent-light)]/30 cursor-pointer transition-all duration-200 shadow-sm flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -187,7 +187,7 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
               )}
             </div>
 
-            <div className="pt-3 border-t border-[#F0ECE6] flex items-center justify-between text-xs text-stone-500">
+            <div className="pt-3 border-t border-[#F2EEE7] flex items-center justify-between text-xs text-stone-500">
               <span className="italic font-sans">
                 {isFlipped ? 'Kartı kapatmak için tekrar dokunun' : 'Kartın arkasını çevirip ezberleyin'}
               </span>
@@ -249,7 +249,7 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
                   style={
                     isAnswered
                       ? { background: `${isCorrect ? CORRECT.bg : WRONG.bg}99`, borderColor: isCorrect ? CORRECT.border : WRONG.border }
-                      : { background: '#FAF8F5', borderColor: '#EBE7E0' }
+                      : { background: '#FAF8F5', borderColor: '#E6E0D6' }
                   }
                 >
                   <div className="flex items-start gap-3">

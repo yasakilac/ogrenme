@@ -267,7 +267,7 @@ export const QuizActivity: React.FC = () => {
             if (isAnswered) {
               if (isCorrectOpt) style = { ...CORRECT, kbg: CORRECT.border, kfg: '#FFFFFF' };
               else if (isSelected) style = { ...WRONG, kbg: WRONG.border, kfg: '#FFFFFF' };
-              else style = { bg: '#FFFFFF', border: '#F2EEE7', fg: '#A39C91', kbg: '#F2EEE7', kfg: '#A39C91' };
+              else style = { bg: '#FFFFFF', border: '#F2EEE7', fg: '#8C857B', kbg: '#F2EEE7', kfg: '#8C857B' };
             }
 
             return (

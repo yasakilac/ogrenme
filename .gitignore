@@ -8,3 +8,4 @@ coverage/
 !.env.example
 *.p8
 ios/.build-artifacts/
+dist-app

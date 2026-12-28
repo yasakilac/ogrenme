@@ -63,13 +63,13 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
   return (
     <div className="space-y-6">
       {/* Üst Kart */}
-      <div className="bg-white p-5 rounded-[20px] border border-[#EBE7E0]">
+      <div className="bg-white p-5 rounded-[20px] border border-[#E6E0D6]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider block">
               Zorunlu Bitirme Değerlendirmesi
             </span>
-            <h3 className="text-lg font-bold text-[#1F1E1B]">Ders Bitirme Sınavı</h3>
+            <h3 className="text-lg font-bold text-[#1C1B19]">Ders Bitirme Sınavı</h3>
             <p className="text-sm text-[#66635E] mt-0.5">
               Diyafram, enstantane, ISO ve pozlama dengesini kapsayan {safeQuestions.length} soruluk resmi modül testi.
             </p>
@@ -147,9 +147,9 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
           return (
             <div
               key={q.id}
-              className="bg-white border border-[#EBE7E0] rounded-[24px] p-6 sm:p-7 shadow-xs space-y-4"
+              className="bg-white border border-[#E6E0D6] rounded-[24px] p-6 sm:p-7 shadow-xs space-y-4"
             >
-              <div className="flex items-center justify-between border-b border-[#F0ECE6] pb-3 text-xs text-[#8A8680]">
+              <div className="flex items-center justify-between border-b border-[#F2EEE7] pb-3 text-xs text-[#8A8680]">
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-stone-900">SORU {qIndex + 1}</span>
                 </div>
@@ -165,7 +165,7 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
               </div>
 
               {/* Soru Metni */}
-              <h4 className="font-bold text-base text-[#1F1E1B] leading-relaxed">{q.question}</h4>
+              <h4 className="font-bold text-base text-[#1C1B19] leading-relaxed">{q.question}</h4>
 
               {/* Seçenekler */}
               <div className="space-y-2">
@@ -173,7 +173,7 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
                   const isThisSelected = userAnswer === optIndex;
                   const isThisTheCorrectAnswer = optIndex === q.correctIndex;
 
-                  let style: React.CSSProperties = { background: '#FAF8F5', borderColor: '#E0DCD6', color: '#1F1E1B' };
+                  let style: React.CSSProperties = { background: '#FAF8F5', borderColor: '#E0DCD6', color: '#1C1B19' };
 
                   if (isSubmitted) {
                     if (isThisTheCorrectAnswer) {

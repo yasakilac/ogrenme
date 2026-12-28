@@ -239,7 +239,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
       </div>
 
       {/* Mode Selector Tabs */}
-      <div className="p-1.5 rounded-[20px] bg-white border border-[#E8E3D8] shadow-2xs flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
+      <div className="p-1.5 rounded-[20px] bg-white border border-[#E6E0D6] shadow-2xs flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
         {[
           { id: 'kana_to_romaji' as const, label: 'Karakter ➔ Okunuş', icon: FileQuestion },
           { id: 'romaji_to_kana' as const, label: 'Okunuş ➔ Karakter', icon: FileQuestion },
@@ -257,8 +257,8 @@ export const QuizTab: React.FC<QuizTabProps> = ({
               }}
               className={`flex-1 min-w-[110px] py-2 px-2.5 rounded-[16px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
                 mode === m.id
-                  ? 'bg-[#1F1E1D] text-white shadow-xs'
-                  : 'text-[#615C53] hover:bg-[#F5F2EC]'
+                  ? 'bg-[#1C1B19] text-white shadow-xs'
+                  : 'text-[#615C53] hover:bg-[#F2EEE7]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -270,14 +270,14 @@ export const QuizTab: React.FC<QuizTabProps> = ({
 
       {/* COMPLETED RESULTS SCREEN */}
       {isCompleted ? (
-        <div className="p-8 rounded-[24px] bg-white border border-[#E8E3D8] shadow-md text-center space-y-5 animate-in zoom-in-95 duration-200">
+        <div className="p-8 rounded-[24px] bg-white border border-[#E6E0D6] shadow-md text-center space-y-5 animate-in zoom-in-95 duration-200">
           <div className="w-16 h-16 rounded-[20px] bg-[var(--accent-light)] text-[var(--accent)] border border-[var(--accent)]/30 flex items-center justify-center mx-auto shadow-xs">
             <Trophy className="w-8 h-8" />
           </div>
 
           <div>
-            <h3 className="text-xl font-bold text-[#1F1E1D]">Alıştırma Tamamlandı!</h3>
-            <p className="text-xs text-[#7A756D] mt-1">
+            <h3 className="text-xl font-bold text-[#1C1B19]">Alıştırma Tamamlandı!</h3>
+            <p className="text-xs text-[#6B665E] mt-1">
               Sonuçlar çalışma geçmişine kaydedildi.
             </p>
           </div>
@@ -294,15 +294,15 @@ export const QuizTab: React.FC<QuizTabProps> = ({
             </div>
           </div>
 
-          <div className="text-xs text-[#7A756D]">
+          <div className="text-xs text-[#6B665E]">
             Başarı: %{Math.round((score.correct / questions.length) * 100)}
           </div>
 
-          <div className="pt-3 border-t border-[#EAE5DA]">
+          <div className="pt-3 border-t border-[#E6E0D6]">
             <button
               id="btn-retry-quiz"
               onClick={() => generateQuestions(mode)}
-              className="w-full py-3 rounded-[16px] bg-[#1F1E1D] hover:bg-neutral-800 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xs"
+              className="w-full py-3 rounded-[16px] bg-[#1C1B19] hover:bg-neutral-800 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xs"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Yeni Test Başlat</span>
@@ -315,9 +315,9 @@ export const QuizTab: React.FC<QuizTabProps> = ({
           <div className="space-y-4">
             
             {/* Session Progress bar & Score */}
-            <div className="flex items-center justify-between text-xs text-[#7A756D] px-1">
+            <div className="flex items-center justify-between text-xs text-[#6B665E] px-1">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-[#1F1E1D]">
+                <span className="font-bold text-[#1C1B19]">
                   Soru {currentIndex + 1} / {questions.length}
                 </span>
                 <span className="font-semibold" style={{ color: CORRECT.border }}>• {score.correct} Doğru</span>
@@ -334,7 +334,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
             </div>
 
             {/* Question Card Box */}
-            <div className="p-6 sm:p-8 rounded-[24px] bg-white border border-[#E8E3D8] shadow-md text-center space-y-5">
+            <div className="p-6 sm:p-8 rounded-[24px] bg-white border border-[#E6E0D6] shadow-md text-center space-y-5">
               
               {/* Question Prompts depending on mode */}
               {mode === 'kana_to_romaji' && (
@@ -342,7 +342,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
                   <span className="text-[11px] font-semibold text-[#8C867B] uppercase tracking-wider block mb-2">
                     Bu karakterin okunuşu hangisidir?
                   </span>
-                  <div className="text-7xl sm:text-8xl font-bold text-[#1F1E1D] font-japanese">
+                  <div className="text-7xl sm:text-8xl font-bold text-[#1C1B19] font-japanese">
                     {currentQ.promptKana}
                   </div>
                   <button
@@ -391,7 +391,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
                   <span className="text-[11px] font-semibold text-[#8C867B] uppercase tracking-wider block mb-1">
                     Bu kelimenin anlamı nedir?
                   </span>
-                  <div className="text-5xl font-bold text-[#1F1E1D] font-japanese mb-2">
+                  <div className="text-5xl font-bold text-[#1C1B19] font-japanese mb-2">
                     {currentQ.targetWord.kana}
                   </div>
                   <button
@@ -419,7 +419,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
                     } else if (option === selectedOption) {
                       bg = WRONG.bg; border = `3px solid ${WRONG.border}`; fg = WRONG.fg; kbg = WRONG.border; kfg = '#FFFFFF';
                     } else {
-                      bg = '#FFFFFF'; border = '1px solid #E6E0D6'; fg = '#A39C91'; kbg = '#EDE6DB'; kfg = '#A39C91';
+                      bg = '#FFFFFF'; border = '1px solid #E6E0D6'; fg = '#8C857B'; kbg = '#EDE6DB'; kfg = '#8C857B';
                     }
                   }
 
@@ -455,7 +455,7 @@ export const QuizTab: React.FC<QuizTabProps> = ({
                 <div className="pt-1">
                   <button
                     onClick={handleRevealAnswer}
-                    className="text-xs text-[#8A847A] hover:text-[#1F1E1D] inline-flex items-center gap-1 transition-colors"
+                    className="text-xs text-[#8A847A] hover:text-[#1C1B19] inline-flex items-center gap-1 transition-colors"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Cevabı Bilmiyorum, Göster</span>

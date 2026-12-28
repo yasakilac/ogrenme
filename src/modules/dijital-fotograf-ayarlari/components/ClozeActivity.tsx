@@ -71,7 +71,7 @@ export const ClozeActivity: React.FC<ClozeActivityProps> = ({ onScoreUpdate }) =
     if (word) {
       return { background: 'var(--accent-light)', color: '#1C1B19', border: '2px solid var(--accent)' };
     }
-    return { background: '#F7F4EE', color: '#A39C91', border: '2px dashed #C9BFAF' };
+    return { background: '#F7F4EE', color: '#8C857B', border: '2px dashed #C9BFAF' };
   };
 
   const Blank: React.FC<{ index: number }> = ({ index }) => (
@@ -146,7 +146,7 @@ export const ClozeActivity: React.FC<ClozeActivityProps> = ({ onScoreUpdate }) =
             onClick={handleCheck}
             disabled={!allFilled}
             className="flex-grow h-14 rounded-[18px] border-none flex items-center justify-center gap-2.5 font-bold text-base text-white disabled:opacity-40"
-            style={{ background: allFilled ? '#1C1B19' : '#A39C91' }}
+            style={{ background: allFilled ? '#1C1B19' : '#8C857B' }}
           >
             <Check className="w-[22px] h-[22px]" strokeWidth={2.6} />
             <span>Kontrol</span>

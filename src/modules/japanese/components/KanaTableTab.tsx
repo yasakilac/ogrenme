@@ -99,7 +99,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
     <div className="space-y-6 animate-in fade-in duration-200">
       
       {/* 🎯 SPOTLIGHT BANNER: "SIRADAKİ ÇALIŞMAN GEREKEN HARF" */}
-      <div className="p-5 sm:p-6 rounded-[24px] bg-white border border-[#E8E4DC] shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div className="p-5 sm:p-6 rounded-[24px] bg-white border border-[#E6E0D6] shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-5">
         
         <div className="flex items-center gap-4">
           {/* Big Interactive Next Kana Tile */}
@@ -109,7 +109,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
             className="group relative w-18 h-18 sm:w-20 sm:h-20 rounded-[20px] bg-[#FAF8F5] border border-[#E2DDD4] hover:border-[var(--accent)] flex flex-col items-center justify-center shadow-2xs hover:scale-102 active:scale-95 transition-all"
             title="Detaylar ve telaffuz için tıkla"
           >
-            <span className="text-3xl sm:text-4xl font-black text-[#1F1E1D] group-hover:text-[var(--accent)] font-japanese leading-none">
+            <span className="text-3xl sm:text-4xl font-black text-[#1C1B19] group-hover:text-[var(--accent)] font-japanese leading-none">
               {nextCharKana}
             </span>
             <span className="text-xs font-bold text-[var(--accent)] mt-1">
@@ -125,12 +125,12 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
               <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-light)] text-[var(--accent)] text-[11px] font-bold uppercase tracking-wider">
                 Yolculuğundaki Sıradaki Harf
               </span>
-              <span className="text-xs text-[#7A756D] font-medium hidden sm:inline">
+              <span className="text-xs text-[#6B665E] font-medium hidden sm:inline">
                 {nextChar.strokeCount} çizgi
               </span>
             </div>
 
-            <h2 className="text-lg sm:text-xl font-bold text-[#1F1E1D] mt-1">
+            <h2 className="text-lg sm:text-xl font-bold text-[#1C1B19] mt-1">
               {nextChar.romaji.toUpperCase()} ({nextCharKana}) Harfini Öğren
             </h2>
 
@@ -152,7 +152,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
                 <button
                   id="btn-spotlight-draw"
                   onClick={() => onOpenDrawing(nextChar)}
-                  className="px-3 py-1.5 rounded-[16px] bg-white hover:bg-[#F5F2EC] text-[#47433B] text-xs font-semibold flex items-center gap-1.5 border border-[#DDD6CB] transition-colors"
+                  className="px-3 py-1.5 rounded-[16px] bg-white hover:bg-[#F2EEE7] text-[#47433B] text-xs font-semibold flex items-center gap-1.5 border border-[#DDD6CB] transition-colors"
                 >
                   <PenTool className="w-3.5 h-3.5 text-[var(--accent)]" />
                   <span>Çizerek Pratik Yap</span>
@@ -165,8 +165,8 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
         {/* Learning Journey Overview Pill */}
         <div className="md:border-l md:border-[#E8E2D6] md:pl-6 space-y-2 min-w-[200px]">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-[#7A756D] font-medium">Temel Harf Başarısı</span>
-            <span className="font-bold text-[#1F1E1D]">{seionMasteredCount} / {allSeion.length}</span>
+            <span className="text-[#6B665E] font-medium">Temel Harf Başarısı</span>
+            <span className="font-bold text-[#1C1B19]">{seionMasteredCount} / {allSeion.length}</span>
           </div>
 
           <div className="w-full h-2.5 bg-[#EDE8DF] rounded-full overflow-hidden">
@@ -186,7 +186,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
       </div>
 
       {/* FILTER & VIEW SWITCHER BAR */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3.5 rounded-[20px] bg-white border border-[#E8E3D8] shadow-2xs">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3.5 rounded-[20px] bg-white border border-[#E6E0D6] shadow-2xs">
         
         {/* Category Selector Tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -206,8 +206,8 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
               }}
               className={`px-3 py-1.5 rounded-[16px] text-xs font-semibold whitespace-nowrap transition-all ${
                 category === tab.id
-                  ? 'bg-[#1F1E1D] text-white shadow-xs'
-                  : 'bg-[#F5F2EC] text-[#555047] hover:bg-[#EBE6DC]'
+                  ? 'bg-[#1C1B19] text-white shadow-xs'
+                  : 'bg-[#F2EEE7] text-[#555047] hover:bg-[#EBE6DC]'
               }`}
             >
               {tab.label}
@@ -227,7 +227,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
               placeholder="Harf veya okunuş ara..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 rounded-[16px] bg-[#F5F2EC] border border-transparent focus:border-[var(--accent)] focus:bg-white text-xs text-[#1F1E1D] outline-hidden transition-all"
+              className="w-full pl-8 pr-3 py-1.5 rounded-[16px] bg-[#F2EEE7] border border-transparent focus:border-[var(--accent)] focus:bg-white text-xs text-[#1C1B19] outline-hidden transition-all"
             />
           </div>
 
@@ -235,7 +235,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
           <button
             id="btn-toggle-view-mode"
             onClick={() => setViewMode(viewMode === 'by_row' ? 'compact_grid' : 'by_row')}
-            className="px-2.5 py-1.5 rounded-[16px] bg-[#F5F2EC] hover:bg-[#EBE6DC] text-[#555047] text-xs font-semibold transition-colors whitespace-nowrap"
+            className="px-2.5 py-1.5 rounded-[16px] bg-[#F2EEE7] hover:bg-[#EBE6DC] text-[#555047] text-xs font-semibold transition-colors whitespace-nowrap"
             title="Görünümü Değiştir"
           >
             {viewMode === 'by_row' ? 'Izgara Görünümü' : 'Satır Satır Düzen'}
@@ -245,7 +245,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
       </div>
 
       {/* QUICK INSTRUCTION HINT */}
-      <div className="flex items-center justify-between px-3 py-2 text-xs text-[#7A756D]">
+      <div className="flex items-center justify-between px-3 py-2 text-xs text-[#6B665E]">
         <span className="flex items-center gap-1.5">
           <Info className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
           <span>Her harfin altında <strong>Romaji</strong> ve <strong>Türkçe okunuşu</strong> yazılıdır. Harfe tıklayarak detay ve yazım pratiğini açabilirsin.</span>
@@ -257,9 +257,9 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
 
       {/* MAIN TABLE CONTENT */}
       {filteredKana.length === 0 ? (
-        <div className="p-12 text-center bg-white rounded-[24px] border border-[#E8E3D8] shadow-xs">
-          <p className="text-sm font-semibold text-[#1F1E1D]">Aramanıza uygun karakter bulunamadı.</p>
-          <p className="text-xs text-[#7A756D] mt-1">Lütfen farklı bir arama terimi deneyin.</p>
+        <div className="p-12 text-center bg-white rounded-[24px] border border-[#E6E0D6] shadow-xs">
+          <p className="text-sm font-semibold text-[#1C1B19]">Aramanıza uygun karakter bulunamadı.</p>
+          <p className="text-xs text-[#6B665E] mt-1">Lütfen farklı bir arama terimi deneyin.</p>
         </div>
       ) : viewMode === 'by_row' && category === 'seion' && !searchQuery.trim() ? (
         
@@ -280,15 +280,15 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
             return (
               <div 
                 key={rowInfo.row}
-                className="p-4 sm:p-5 rounded-[20px] bg-white border border-[#E8E3D8] shadow-2xs space-y-3"
+                className="p-4 sm:p-5 rounded-[20px] bg-white border border-[#E6E0D6] shadow-2xs space-y-3"
               >
                 {/* Row Header */}
-                <div className="flex items-center justify-between pb-2 border-b border-[#F0ECE4]">
+                <div className="flex items-center justify-between pb-2 border-b border-[#F2EEE7]">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm sm:text-base text-[#1F1E1D]">
+                    <span className="font-bold text-sm sm:text-base text-[#1C1B19]">
                       {rowInfo.label}
                     </span>
-                    <span className="text-xs text-[#7A756D]">
+                    <span className="text-xs text-[#6B665E]">
                       ({rowInfo.desc})
                     </span>
                   </div>
@@ -324,7 +324,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
                         className={`group relative p-3 sm:p-4 rounded-[16px] border-2 transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                           isNext 
                             ? 'bg-[var(--accent-light)]/50 border-[var(--accent)] shadow-sm ring-2 ring-[var(--accent)]' 
-                            : 'bg-white hover:bg-[#FAF8F5] border-[#E8E3D8] hover:border-[var(--accent)] shadow-2xs hover:shadow-xs'
+                            : 'bg-white hover:bg-[#FAF8F5] border-[#E6E0D6] hover:border-[var(--accent)] shadow-2xs hover:shadow-xs'
                         }`}
                       >
                         {/* Status Badges */}
@@ -357,7 +357,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
 
                         {/* Large Character */}
                         <div className="text-center py-1">
-                          <div className="text-4xl sm:text-5xl font-bold text-[#1F1E1D] group-hover:text-[var(--accent)] font-japanese transition-colors">
+                          <div className="text-4xl sm:text-5xl font-bold text-[#1C1B19] group-hover:text-[var(--accent)] font-japanese transition-colors">
                             {currentKana}
                           </div>
                           <div className="text-sm font-bold text-[var(--accent)] mt-1">
@@ -366,7 +366,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
                         </div>
 
                         {/* Direct Turkish Pronunciation Tag */}
-                        <div className="mt-2 pt-2 border-t border-[#F0ECE4] text-center">
+                        <div className="mt-2 pt-2 border-t border-[#F2EEE7] text-center">
                           <span className="text-[11px] font-medium text-[#5E5950] line-clamp-1 block" title={char.trPronunciation}>
                             {char.trPronunciation.replace("Türkçe ", "").replace("gibidir.", "").replace("gibi", "")}
                           </span>
@@ -400,7 +400,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
                 className={`group relative p-3 sm:p-4 rounded-[20px] border-2 transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                   isNext 
                     ? 'bg-[var(--accent-light)]/60 border-[var(--accent)] shadow-sm ring-2 ring-[var(--accent)]' 
-                    : 'bg-white hover:bg-[#FAF8F5] border-[#E8E3D8] hover:border-[var(--accent)] shadow-2xs hover:shadow-xs'
+                    : 'bg-white hover:bg-[#FAF8F5] border-[#E6E0D6] hover:border-[var(--accent)] shadow-2xs hover:shadow-xs'
                 }`}
               >
                 {/* Header inside card */}
@@ -432,7 +432,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
 
                 {/* Kana and Romaji */}
                 <div className="text-center py-2">
-                  <div className="text-4xl sm:text-5xl font-bold text-[#1F1E1D] group-hover:text-[var(--accent)] font-japanese transition-colors">
+                  <div className="text-4xl sm:text-5xl font-bold text-[#1C1B19] group-hover:text-[var(--accent)] font-japanese transition-colors">
                     {currentKana}
                   </div>
                   <div className="text-sm font-bold text-[var(--accent)] mt-1">
@@ -441,7 +441,7 @@ export const KanaTableTab: React.FC<KanaTableTabProps> = ({
                 </div>
 
                 {/* Turkish reading snippet */}
-                <div className="mt-1 pt-1.5 border-t border-[#F0ECE4] text-center">
+                <div className="mt-1 pt-1.5 border-t border-[#F2EEE7] text-center">
                   <span className="text-[10px] font-medium text-[#6B655B] line-clamp-1">
                     {char.trPronunciation.slice(0, 24)}...
                   </span>

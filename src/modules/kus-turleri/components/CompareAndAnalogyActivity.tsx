@@ -126,7 +126,7 @@ export const CompareAndAnalogyActivity: React.FC = () => {
           {/* Kuş Seçim Menüsü */}
           <div className="grid grid-cols-2 gap-3">
             <div className="p-3 rounded-[18px] space-y-1" style={{ background: '#FFFFFF', border: '1px solid #E6E0D6' }}>
-              <label htmlFor="select-bird-1" className="text-[10px] font-bold uppercase tracking-wider block" style={{ color: '#77716A' }}>
+              <label htmlFor="select-bird-1" className="text-[10px] font-bold uppercase tracking-wider block" style={{ color: '#6B665E' }}>
                 1. Kuş
               </label>
               <select
@@ -143,7 +143,7 @@ export const CompareAndAnalogyActivity: React.FC = () => {
             </div>
 
             <div className="p-3 rounded-[18px] space-y-1" style={{ background: '#FFFFFF', border: '1px solid #E6E0D6' }}>
-              <label htmlFor="select-bird-2" className="text-[10px] font-bold uppercase tracking-wider block" style={{ color: '#77716A' }}>
+              <label htmlFor="select-bird-2" className="text-[10px] font-bold uppercase tracking-wider block" style={{ color: '#6B665E' }}>
                 2. Kuş
               </label>
               <select
@@ -203,29 +203,29 @@ export const CompareAndAnalogyActivity: React.FC = () => {
 
                 <div className="space-y-2 text-xs">
                   <div className="flex items-center gap-2 p-2.5 rounded-[14px]" style={{ background: dark ? '#2E3D5F' : '#FAF8F5' }}>
-                    <Utensils className="w-3.5 h-3.5 shrink-0" style={{ color: dark ? '#C7D0E4' : '#77716A' }} />
+                    <Utensils className="w-3.5 h-3.5 shrink-0" style={{ color: dark ? '#C7D0E4' : '#6B665E' }} />
                     <div>
-                      <span className="block text-[10px] uppercase font-bold" style={{ color: dark ? '#C7D0E4' : '#77716A' }}>Gaga Tipi</span>
+                      <span className="block text-[10px] uppercase font-bold" style={{ color: dark ? '#C7D0E4' : '#6B665E' }}>Gaga Tipi</span>
                       <span className="font-bold">{bird.beakType}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 p-2.5 rounded-[14px]" style={{ background: dark ? '#2E3D5F' : '#FAF8F5' }}>
-                    <Feather className="w-3.5 h-3.5 shrink-0" style={{ color: dark ? '#C7D0E4' : '#77716A' }} />
+                    <Feather className="w-3.5 h-3.5 shrink-0" style={{ color: dark ? '#C7D0E4' : '#6B665E' }} />
                     <div className="flex gap-4">
                       <div>
-                        <span className="block text-[10px] uppercase font-bold" style={{ color: dark ? '#C7D0E4' : '#77716A' }}>Kanat Açıklığı</span>
+                        <span className="block text-[10px] uppercase font-bold" style={{ color: dark ? '#C7D0E4' : '#6B665E' }}>Kanat Açıklığı</span>
                         <span className="font-bold">{bird.wingspan}</span>
                       </div>
                       <div>
-                        <span className="block text-[10px] uppercase font-bold" style={{ color: dark ? '#C7D0E4' : '#77716A' }}>Ağırlık</span>
+                        <span className="block text-[10px] uppercase font-bold" style={{ color: dark ? '#C7D0E4' : '#6B665E' }}>Ağırlık</span>
                         <span className="font-bold">{bird.weight}</span>
                       </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 p-2.5 rounded-[14px]" style={{ background: dark ? '#2E3D5F' : '#FAF8F5' }}>
-                    <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: dark ? '#C7D0E4' : '#77716A' }} />
+                    <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: dark ? '#C7D0E4' : '#6B665E' }} />
                     <div>
-                      <span className="block text-[10px] uppercase font-bold" style={{ color: dark ? '#C7D0E4' : '#77716A' }}>Habitat & Besin</span>
+                      <span className="block text-[10px] uppercase font-bold" style={{ color: dark ? '#C7D0E4' : '#6B665E' }}>Habitat & Besin</span>
                       <span className="font-bold">{bird.habitat}</span>
                     </div>
                   </div>
@@ -254,7 +254,7 @@ export const CompareAndAnalogyActivity: React.FC = () => {
                 borderWidth: 2,
                 borderStyle: answered ? 'solid' : 'dashed',
                 borderColor: answered ? (isRight ? CORRECT.border : WRONG.border) : '#C9BFAF',
-                color: answered ? (isRight ? CORRECT.fg : WRONG.fg) : '#A39C91',
+                color: answered ? (isRight ? CORRECT.fg : WRONG.fg) : '#8C857B',
               }}
             >
               {!answered ? (
@@ -274,7 +274,7 @@ export const CompareAndAnalogyActivity: React.FC = () => {
               if (answered) {
                 if (isCorrectOpt) { style = CORRECT; borderWidth = 3; }
                 else if (isSelected) { style = WRONG; borderWidth = 3; }
-                else style = { bg: '#FFFFFF', border: '#F2EEE7', fg: '#A39C91' };
+                else style = { bg: '#FFFFFF', border: '#F2EEE7', fg: '#8C857B' };
               }
               return (
                 <button
