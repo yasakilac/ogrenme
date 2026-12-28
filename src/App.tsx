@@ -14,6 +14,7 @@ import { UserRegisterModal } from './components/UserRegisterModal';
 import { SettingsModal } from './components/SettingsModal';
 import { loadProgress, saveProgress, getActiveUserId, getStorageItem, setStorageItem } from './utils/storage';
 import { useFirebaseSync } from './hooks/useFirebaseSync';
+import { postNative } from './lib/native';
 
 const firstActiveModule = MODULE_REGISTRY.find((m) => m.component) ?? MODULE_REGISTRY[0];
 
@@ -92,7 +93,10 @@ export default function App() {
     if (showingHub) root.setAttribute('data-hub', '');
     else root.removeAttribute('data-hub');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', showingHub && theme === 'dark' ? '#111215' : '#F2EEE7');
+    const themeColor = showingHub && theme === 'dark' ? '#111215' : '#F2EEE7';
+    if (meta) meta.setAttribute('content', themeColor);
+    // Mobil uygulamada durum çubuğu ve kenar boşlukları sayfanın rengine uyar.
+    postNative({ type: 'theme', mode: showingHub ? theme : 'light', background: themeColor });
   }, [showingHub, theme]);
   const ModuleView = currentModule.component;
 
@@ -185,6 +189,8 @@ export default function App() {
         onSignUp={cloudSync.signUp}
         onSignIn={cloudSync.signIn}
         onSignOut={cloudSync.signOutUser}
+        cloudEnabled={cloudSync.enabled}
+        onDeleteAccount={cloudSync.deleteAccount}
       />
 
       {/* Admin Panel Modal (Kelime & Veri Yönetimi) */}

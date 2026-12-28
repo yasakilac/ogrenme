@@ -15,8 +15,13 @@ import {
   Award,
   Cloud,
   CloudOff,
-  Loader2
+  Loader2,
+  Bell,
+  Trash2,
+  FileText
 } from 'lucide-react';
+import { getNativeInfo, isNativeApp, openExternal, postNative, PRIVACY_URL } from '../lib/native';
+import { getStorageItem, setStorageItem } from '../utils/storage';
 import { AlphabetType, UserProgressData, UserProfile } from '../types';
 import { soundManager } from '../utils/sound';
 import { loadProfiles, getActiveUserId, setActiveUserId } from '../utils/storage';
@@ -38,7 +43,20 @@ interface SettingsModalProps {
   onSignUp: (email: string, password: string) => Promise<void>;
   onSignIn: (email: string, password: string) => Promise<void>;
   onSignOut: () => void;
+  /** Firebase ayarları derlemede yoksa bulut bölümü gizlenir. */
+  cloudEnabled: boolean;
+  onDeleteAccount: (password: string) => Promise<void>;
 }
+
+interface ReminderSetting {
+  enabled: boolean;
+  hour: number;
+  minute: number;
+}
+
+const REMINDER_KEY = 'ogrenme_reminder';
+const DEFAULT_REMINDER: ReminderSetting = { enabled: false, hour: 19, minute: 0 };
+const REMINDER_HOURS = [8, 12, 17, 19, 21];
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   isOpen,
@@ -55,8 +73,57 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onClearAuthError,
   onSignUp,
   onSignIn,
-  onSignOut
+  onSignOut,
+  cloudEnabled,
+  onDeleteAccount
 }) => {
+  const native = getNativeInfo();
+  const inApp = isNativeApp();
+  const [reminder, setReminder] = useState<ReminderSetting>(() =>
+    getStorageItem<ReminderSetting>(REMINDER_KEY, DEFAULT_REMINDER)
+  );
+  const [reminderNote, setReminderNote] = useState('');
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [deleteDone, setDeleteDone] = useState(false);
+
+  // Uygulama bildirim iznini reddederse hatırlatıcıyı geri kapatır.
+  useEffect(() => {
+    const onNative = (e: Event) => {
+      const detail = (e as CustomEvent<{ type?: string }>).detail;
+      if (detail?.type === 'reminder-denied') {
+        const off = { ...getStorageItem<ReminderSetting>(REMINDER_KEY, DEFAULT_REMINDER), enabled: false };
+        setStorageItem(REMINDER_KEY, off);
+        setReminder(off);
+        setReminderNote('Bildirim izni verilmedi. Telefonun Ayarlar > Bildirimler bölümünden Öğren için izin verebilirsin.');
+      }
+    };
+    window.addEventListener('ogren-native', onNative);
+    return () => window.removeEventListener('ogren-native', onNative);
+  }, []);
+
+  const updateReminder = (next: ReminderSetting) => {
+    setReminder(next);
+    setReminderNote('');
+    setStorageItem(REMINDER_KEY, next);
+    postNative({ type: 'reminder', ...next });
+  };
+
+  const handleDeleteAccount = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setDeleting(true);
+    try {
+      await onDeleteAccount(deletePassword);
+      setDeletePassword('');
+      setDeleteOpen(false);
+      setDeleteDone(true);
+    } catch {
+      // Hata authError üzerinden gösteriliyor.
+    } finally {
+      setDeleting(false);
+    }
+  };
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [showAdminLogin, setShowAdminLogin] = useState(false);
   const [adminPin, setAdminPin] = useState('');
@@ -277,7 +344,62 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </div>
 
+          {/* 3.4 GÜNLÜK TEKRAR HATIRLATICISI (yalnızca mobil uygulamada) */}
+          {native?.reminders && (
+            <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-violet-50 border border-violet-200 flex items-center justify-center text-violet-700 shrink-0">
+                    <Bell className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-sm font-bold text-[#1C1B19] block">Günlük Tekrar Hatırlatıcısı</span>
+                    <span className="text-xs text-[#6B665E]">Her gün aynı saatte kısa bir tekrar bildirimi</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={reminder.enabled}
+                  aria-label="Günlük tekrar hatırlatıcısı"
+                  onClick={() => updateReminder({ ...reminder, enabled: !reminder.enabled })}
+                  className={`w-12 h-7 rounded-full p-0.5 transition-colors shrink-0 ${
+                    reminder.enabled ? 'bg-violet-600' : 'bg-[#D6D0C6]'
+                  }`}
+                >
+                  <span
+                    className={`block w-6 h-6 rounded-full bg-white shadow transition-transform ${
+                      reminder.enabled ? 'translate-x-5' : ''
+                    }`}
+                  />
+                </button>
+              </div>
+              {reminder.enabled && (
+                <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Hatırlatma saati">
+                  {REMINDER_HOURS.map((h) => (
+                    <button
+                      key={h}
+                      type="button"
+                      role="radio"
+                      aria-checked={reminder.hour === h}
+                      onClick={() => updateReminder({ ...reminder, hour: h, minute: 0 })}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+                        reminder.hour === h
+                          ? 'bg-violet-600 border-violet-600 text-white'
+                          : 'bg-white border-[#E6E0D6] text-[#1C1B19]'
+                      }`}
+                    >
+                      {String(h).padStart(2, '0')}:00
+                    </button>
+                  ))}
+                </div>
+              )}
+              {reminderNote && <span className="text-[11px] text-rose-600 font-semibold block">{reminderNote}</span>}
+            </div>
+          )}
+
           {/* 3.5 BULUT SENKRONU (Firebase Auth — opsiyonel, giriş yapılmadan yerel mod devam eder) */}
+          {cloudEnabled && (
           <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] space-y-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
@@ -313,6 +435,54 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </button>
                 </div>
                 {authError && <span className="text-[11px] text-rose-600 font-semibold block px-1">{authError}</span>}
+                {!deleteOpen ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDeleteOpen(true);
+                      onClearAuthError();
+                    }}
+                    className="text-[11px] font-semibold text-rose-700 hover:text-rose-800 flex items-center gap-1 px-1 pt-1"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Hesabımı sil</span>
+                  </button>
+                ) : (
+                  <form onSubmit={handleDeleteAccount} className="p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-2">
+                    <p className="text-[11px] text-rose-900 leading-relaxed">
+                      Hesabın ve buluttaki ilerleme verilerin kalıcı olarak silinir. Bu cihazdaki ilerlemen kalır. Onaylamak için şifreni gir.
+                    </p>
+                    <input
+                      type="password"
+                      required
+                      value={deletePassword}
+                      onChange={(e) => setDeletePassword(e.target.value)}
+                      placeholder="Şifre"
+                      autoComplete="current-password"
+                      className="w-full px-3 py-1.5 rounded-xl bg-white border border-rose-200 text-xs text-[#1C1B19] focus:outline-none focus:ring-1 focus:ring-rose-500"
+                    />
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="submit"
+                        disabled={deleting}
+                        className="flex-1 py-1.5 px-3 rounded-xl bg-rose-700 hover:bg-rose-800 disabled:opacity-60 text-white text-xs font-bold"
+                      >
+                        {deleting ? 'Siliniyor...' : 'Hesabı kalıcı olarak sil'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDeleteOpen(false);
+                          setDeletePassword('');
+                          onClearAuthError();
+                        }}
+                        className="text-[11px] font-semibold text-[#6B665E] shrink-0"
+                      >
+                        Vazgeç
+                      </button>
+                    </div>
+                  </form>
+                )}
               </div>
             ) : (
               <form onSubmit={handleAuthSubmit} className="space-y-2">
@@ -333,6 +503,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   placeholder="Şifre (en az 6 karakter)"
                   className="w-full px-3 py-1.5 rounded-xl bg-white border border-[#E6E0D6] text-xs text-[#1C1B19] focus:outline-none focus:ring-1 focus:ring-sky-500"
                 />
+                {deleteDone && (
+                  <span className="text-[11px] text-emerald-700 font-semibold block">Hesabın ve buluttaki verilerin silindi.</span>
+                )}
                 {authError && <span className="text-[11px] text-rose-600 font-semibold block">{authError}</span>}
                 <div className="flex items-center gap-2">
                   <button
@@ -356,6 +529,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </form>
             )}
           </div>
+          )}
 
           {/* 4. KULLANICI / ÖĞRENCİ PROFİLİ */}
           <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] space-y-3">
@@ -411,7 +585,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
 
           {/* 5. YÖNETİCİ PANELİ: SADECE ADMİN GİRİŞİ YAPILDIĞINDA GÖZÜKÜR */}
-          {isAdmin ? (
+          {inApp && !isAdmin ? null : isAdmin ? (
             <div className="p-4 rounded-2xl bg-[#1C1B19] text-white space-y-3 shadow-sm border border-stone-800">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -489,6 +663,19 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               )}
             </div>
           )}
+
+          {/* 6. YASAL & SÜRÜM */}
+          <div className="pt-2 border-t border-[#F2EEE7] flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => openExternal(PRIVACY_URL)}
+              className="text-xs font-semibold text-[#6B665E] hover:text-[#1C1B19] flex items-center gap-1.5"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Gizlilik Politikası</span>
+            </button>
+            {native && <span className="text-[11px] text-[#8C877E]">Sürüm {native.appVersion}</span>}
+          </div>
 
         </div>
       </motion.div>

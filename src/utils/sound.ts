@@ -1,3 +1,4 @@
+import { haptic } from '../lib/native';
 /**
  * Professional Japanese Sound Controller
  * 100% AUTHENTIC NATIVE HUMAN AUDIO RECORDINGS (Zero Mechanical TTS)
@@ -460,6 +461,7 @@ class SoundController {
   }
 
   public playCorrectSound() {
+    haptic('success');
     try {
       const ctx = this.getAudioContext();
       if (!ctx) return;
@@ -489,6 +491,7 @@ class SoundController {
   }
 
   public playIncorrectSound() {
+    haptic('error');
     try {
       const ctx = this.getAudioContext();
       if (!ctx) return;

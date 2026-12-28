@@ -41,7 +41,10 @@ export const FeynmanVoiceActivity: React.FC<FeynmanVoiceActivityProps> = ({ onSc
         if (event.data.size > 0) audioChunksRef.current.push(event.data);
       };
       mediaRecorder.onstop = () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
+        // iOS (WKWebView/Safari) mp4, Chrome/Android webm üretir: kaydın kendi türünü kullan.
+        const audioBlob = new Blob(audioChunksRef.current, {
+          type: mediaRecorder.mimeType || audioChunksRef.current[0]?.type || 'audio/mp4'
+        });
         setAudioUrl(URL.createObjectURL(audioBlob));
         stream.getTracks().forEach((track) => track.stop());
       };
@@ -55,7 +58,7 @@ export const FeynmanVoiceActivity: React.FC<FeynmanVoiceActivityProps> = ({ onSc
         setRecordingDuration((prev) => Math.min(59, prev + 1));
       }, 1000);
     } catch {
-      alert('Mikrofon erişimi sağlanamadı. Tarayıcınızdan mikrofon iznini onaylayınız.');
+      alert('Mikrofon erişimi sağlanamadı. Cihaz ya da tarayıcı ayarlarından mikrofon iznini açıp tekrar dene.');
     }
   };
 

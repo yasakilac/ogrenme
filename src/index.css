@@ -43,19 +43,28 @@
  * onaylanınca aynı değişkenler oralara da taşınacak. */
 :root,
 [data-theme='light'] {
-  --hub-bg: #F2EEE7;
-  --hub-bg-glow: #FBF6EC;
-  --hub-fg: #1C1B19;
-  --hub-muted: #5F5A52;
+  --hub-bg: #E3E8F8;
+  --hub-bg-glow: #F4F5FD;
+  --hub-fg: #1B1D33;
+  --hub-muted: #565B78;
   --cap-top: #FFFFFF;
-  --cap-bottom: #F3EEE6;
-  --cap-border: #E2DACD;
-  --cap-edge: #D6CDBE;
+  --cap-bottom: #E8EBF7;
+  --cap-border: #D5DAEE;
+  --cap-edge: #BFC6E2;
   --cap-highlight: rgba(255, 255, 255, 0.95);
-  --cap-shade: rgba(60, 44, 20, 0.07);
-  --cap-shadow: rgba(70, 50, 20, 0.16);
+  --cap-shade: rgba(55, 65, 140, 0.07);
+  --cap-shadow: rgba(55, 65, 140, 0.26);
   --chip-bg: #FFFFFF;
-  --chip-border: #E2DACD;
+  --chip-border: #D5DAEE;
+  --gap: #EDF0FB;
+  --lock-top: #E2E5F3;
+  --lock-bottom: #D3D8EC;
+  --lock-fg: #5F6485;
+  --lock-inner: rgba(60, 70, 130, 0.25);
+  --nav-top: #FFFFFF;
+  --nav-bottom: #ECEFFA;
+  --nav-shadow: rgba(55, 65, 140, 0.18);
+  --heart: #E11D48;
   --tint-mix: #FFFFFF;
   --tint-amount: 14%;
   --tint-soft: 7%;
@@ -73,19 +82,28 @@
 }
 
 [data-theme='dark'] {
-  --hub-bg: #111215;
-  --hub-bg-glow: #1B1A22;
-  --hub-fg: #F3F0EA;
-  --hub-muted: #ABA59B;
-  --cap-top: #2C2E34;
-  --cap-bottom: #1D1F23;
-  --cap-border: #383B42;
-  --cap-edge: #08090A;
-  --cap-highlight: rgba(255, 255, 255, 0.08);
+  --hub-bg: #0D0E18;
+  --hub-bg-glow: #181A2B;
+  --hub-fg: #F2F3FB;
+  --hub-muted: #A9AECD;
+  --cap-top: #2D314D;
+  --cap-bottom: #1E2137;
+  --cap-border: #363A5A;
+  --cap-edge: #07080F;
+  --cap-highlight: rgba(255, 255, 255, 0.14);
   --cap-shade: rgba(0, 0, 0, 0.35);
-  --cap-shadow: rgba(0, 0, 0, 0.55);
-  --chip-bg: #24262B;
-  --chip-border: #383B42;
+  --cap-shadow: rgba(0, 0, 0, 0.6);
+  --chip-bg: #252840;
+  --chip-border: #363A5A;
+  --gap: #12131F;
+  --lock-top: #1B1D2F;
+  --lock-bottom: #12131F;
+  --lock-fg: #8A90B2;
+  --lock-inner: rgba(0, 0, 0, 0.65);
+  --nav-top: #252840;
+  --nav-bottom: #181A2B;
+  --nav-shadow: rgba(0, 0, 0, 0.5);
+  --heart: #FB7185;
   --tint-mix: #1D1F23;
   --tint-amount: 28%;
   --tint-soft: 16%;
@@ -187,9 +205,93 @@ html[data-hub] body {
     color: color-mix(in oklab, var(--a) var(--icon-keep), var(--icon-mix));
   }
   .hub-chip {
-    background: var(--chip-bg);
+    background: linear-gradient(180deg, var(--cap-top), var(--cap-bottom));
     border: 1px solid var(--chip-border);
-    box-shadow: 0 2px 0 var(--cap-edge);
+    box-shadow:
+      0 3px 0 var(--cap-edge),
+      0 8px 14px -4px var(--cap-shadow),
+      inset 0 1px 0 var(--cap-highlight);
+  }
+  /* Yarışma sahnesi ve kategori karoları: kategorinin gradyanı (--g1, --g2), alt kenarı (--edge), parıltısı (--glow). */
+  .stage-card {
+    background: linear-gradient(160deg, var(--g1), var(--g2));
+    box-shadow:
+      0 8px 0 var(--edge),
+      0 22px 32px -6px var(--glow),
+      inset 0 2px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -18px 30px rgba(0, 0, 0, 0.16);
+    color: #FFFFFF;
+  }
+  .cat-tile {
+    background: linear-gradient(160deg, var(--g1), var(--g2));
+    box-shadow:
+      0 6px 0 var(--edge),
+      0 14px 22px -4px var(--glow),
+      inset 0 2px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -14px 22px rgba(0, 0, 0, 0.14);
+    color: #FFFFFF;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  .cat-tile[aria-pressed='true'] {
+    transform: translateY(3px);
+    box-shadow:
+      0 3px 0 var(--edge),
+      0 0 0 3px var(--gap),
+      0 0 0 6px var(--g1),
+      0 14px 22px -4px var(--glow),
+      inset 0 2px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -14px 22px rgba(0, 0, 0, 0.14);
+  }
+  .cat-tile:active {
+    transform: translateY(5px);
+  }
+  .shine {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+  .glass-orb {
+    background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.1));
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -7px 11px rgba(0, 0, 0, 0.2),
+      0 4px 10px rgba(0, 0, 0, 0.22);
+  }
+  .stage-button {
+    background: linear-gradient(180deg, #FFFFFF, #E2E6F5);
+    box-shadow:
+      0 5px 0 rgba(0, 0, 0, 0.3),
+      0 10px 16px rgba(0, 0, 0, 0.2),
+      inset 0 2px 0 #FFFFFF;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  .stage-button:active {
+    transform: translateY(4px);
+    box-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.3),
+      0 4px 8px rgba(0, 0, 0, 0.2),
+      inset 0 2px 0 #FFFFFF;
+  }
+  .lock-tile {
+    background: linear-gradient(180deg, var(--lock-top), var(--lock-bottom));
+    box-shadow:
+      inset 0 3px 7px var(--lock-inner),
+      0 1px 0 var(--cap-highlight);
+    color: var(--lock-fg);
+  }
+  .hub-nav {
+    background: linear-gradient(180deg, var(--nav-top), var(--nav-bottom));
+    box-shadow:
+      0 -8px 20px var(--nav-shadow),
+      inset 0 1px 0 var(--cap-highlight);
+  }
+  .nav-active {
+    background: linear-gradient(180deg, #7360EC, #4A3AB6);
+    box-shadow:
+      0 3px 0 #392B96,
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  .text-shadow-3d {
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
   }
   .daily-glow {
     background:

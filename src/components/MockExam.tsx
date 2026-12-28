@@ -4,9 +4,9 @@ import { MODULE_REGISTRY, getModule } from '../modules/registry';
 import { getStorageItem, setStorageItem } from '../utils/storage';
 import { addStars } from '../lib/rewards';
 
-const MAX_QUESTIONS = 10;
-const MAX_LIVES = 3;
-const QUESTION_SECONDS = 20;
+export const MAX_QUESTIONS = 10;
+export const MAX_LIVES = 3;
+export const QUESTION_SECONDS = 20;
 const SCORE_KEY = 'ogrenme_mock_exam_last_score';
 
 export interface ExamQuestion {
@@ -94,7 +94,18 @@ interface AnswerRecord {
 
 interface MockExamProps {
   onExit: () => void;
+  /** Verilirse sorular yalnızca bu alandan gelir (yeterli soru yoksa tüm havuz). */
+  moduleId?: string;
 }
+
+/** En az bu kadar sorusu olan alan kendi başına yarışma açabilir. */
+const MIN_MODULE_QUESTIONS = 4;
+
+export const examPoolFor = (moduleId?: string): ExamQuestion[] => {
+  if (!moduleId) return EXAM_POOL;
+  const own = EXAM_POOL.filter((q) => q.moduleId === moduleId);
+  return own.length >= MIN_MODULE_QUESTIONS ? own : EXAM_POOL;
+};
 
 const RING_R = 27;
 const RING_C = 2 * Math.PI * RING_R;
@@ -121,9 +132,9 @@ const TimerRing: React.FC<{ secondsLeft: number }> = ({ secondsLeft }) => (
   </div>
 );
 
-export const MockExam: React.FC<MockExamProps> = ({ onExit }) => {
+export const MockExam: React.FC<MockExamProps> = ({ onExit, moduleId }) => {
   const [questions, setQuestions] = useState<PreparedQuestion[]>(() =>
-    prepareQuestions(pickBalancedQuestions(EXAM_POOL))
+    prepareQuestions(pickBalancedQuestions(examPoolFor(moduleId)))
   );
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -205,7 +216,7 @@ export const MockExam: React.FC<MockExamProps> = ({ onExit }) => {
   };
 
   const handleRestart = () => {
-    setQuestions(prepareQuestions(pickBalancedQuestions(EXAM_POOL)));
+    setQuestions(prepareQuestions(pickBalancedQuestions(examPoolFor(moduleId))));
     setCurrentIndex(0);
     setSelectedIndex(null);
     setAnswers([]);
