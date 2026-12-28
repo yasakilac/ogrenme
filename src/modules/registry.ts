@@ -3,10 +3,12 @@ import { japaneseModule } from './japanese';
 import { kusTurleriModule } from './kus-turleri';
 import { myModule as fotografModule } from './dijital-fotograf-ayarlari';
 import { koreanModule } from './korece-hangul';
+import { ingilizceGunlukModule } from './ingilizce-gunluk';
 
 /**
  * Yeni öğrenme modülü eklemek için:
- *  1. src/modules/<id>/ altına veri + (aktifse) component yaz,
+ *  1. src/modules/<id>/ altına veri + (aktifse) component yaz
+ *     (ya da sadece bir içerik paketi: bkz. docs/icerik-paketi-formati.md),
  *  2. buraya tek bir kayıt ekle.
  * App.tsx ve LearningHubView.tsx'e dokunmak gerekmez.
  */
@@ -15,6 +17,7 @@ export const MODULE_REGISTRY: LearningModule[] = [
   koreanModule,
   kusTurleriModule,
   fotografModule,
+  ingilizceGunlukModule,
 
   // Planlanan modüller: henüz component yok, sadece Hub kartı için meta.
   {

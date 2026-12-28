@@ -1,5 +1,9 @@
 # Öğrenme Modülü Üretim Talimatı (Ana Prompt)
 
+> Not: Konuların çoğu için artık React modülü yerine bir **içerik paketi** yazmak yeterli
+> (bkz. `docs/icerik-paketi-formati.md`). Bu talimat yalnızca özel etkileşimler (harita,
+> sürükle-bırak oyunu vb.) gereken modüller içindir.
+
 Bu dosyayı olduğu gibi bir yapay zekaya (ChatGPT, Gemini, Claude vb.) yapıştır, sonuna
 "Konu: <konunun adı>" ekle. Konudan bağımsız kısımları değiştirme — bunlar uygulamanın
 teknik mimarisiyle ilgili, konu değişse bile sabit kalmalı.
