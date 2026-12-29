@@ -84,7 +84,7 @@ export const UserRegisterModal: React.FC<UserRegisterModalProps> = ({
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-white border border-[#E6E0D6] rounded-3xl w-full max-w-md shadow-2xl overflow-hidden p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+        className="bg-[var(--card)] border border-[var(--line)] rounded-3xl w-full max-w-md shadow-2xl overflow-hidden p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto"
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -92,17 +92,17 @@ export const UserRegisterModal: React.FC<UserRegisterModalProps> = ({
               <User className="w-5 h-5 text-rose-600" />
             </div>
             <div>
-              <h3 className="font-black text-lg text-[#1C1B19]">
+              <h3 className="font-black text-lg text-[var(--fg)]">
                 Öğrenci & Profil Seçimi
               </h3>
-              <p className="text-xs text-[#6B665E]">
+              <p className="text-xs text-[var(--muted)]">
                 İlerlemen profilin altında güvenle saklanır
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg hover:bg-[#F2EEE7] flex items-center justify-center text-[#6B665E]"
+            className="w-8 h-8 rounded-lg hover:bg-[var(--surface-2)] flex items-center justify-center text-[var(--muted)]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -119,7 +119,7 @@ export const UserRegisterModal: React.FC<UserRegisterModalProps> = ({
               <button
                 type="button"
                 onClick={() => setPendingAdminProfileId(null)}
-                className="text-xs text-amber-800 hover:text-black"
+                className="text-xs text-amber-800 hover:text-[var(--fg)]"
               >
                 İptal
               </button>
@@ -134,7 +134,7 @@ export const UserRegisterModal: React.FC<UserRegisterModalProps> = ({
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
                 placeholder="Yönetici şifresi..."
-                className="flex-1 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs text-[#1C1B19] focus:outline-none focus:ring-1 focus:ring-amber-500"
+                className="flex-1 px-3 py-2 rounded-xl bg-[var(--card)] border border-amber-300 text-xs text-[var(--fg)] focus:outline-none focus:ring-1 focus:ring-amber-500"
               />
               <button
                 type="submit"
@@ -160,21 +160,21 @@ export const UserRegisterModal: React.FC<UserRegisterModalProps> = ({
                 className={`p-3 rounded-2xl border flex items-center justify-between cursor-pointer transition-all ${
                   isCurrent
                     ? 'bg-rose-50/70 border-rose-300 ring-2 ring-rose-200'
-                    : 'bg-[#FAF8F5] border-[#E6E0D6] hover:border-[#D1CABE]'
+                    : 'bg-[var(--surface)] border-[var(--line)] hover:border-[var(--line)]'
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">{p.avatar}</span>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-sm font-bold text-[#1C1B19]">{p.name}</span>
+                      <span className="text-sm font-bold text-[var(--fg)]">{p.name}</span>
                       {p.role === 'admin' && (
                         <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
                           Yönetici
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] text-[#6B665E]">
+                    <span className="text-[11px] text-[var(--muted)]">
                       {isCurrent ? 'Şu Anki Profilin' : 'Geçiş Yapmak İçin Tıkla'}
                     </span>
                   </div>
@@ -192,8 +192,8 @@ export const UserRegisterModal: React.FC<UserRegisterModalProps> = ({
 
         {/* Register form or open register */}
         {isRegistering ? (
-          <form onSubmit={handleCreate} className="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] space-y-3">
-            <span className="text-xs font-bold text-[#1C1B19] block">Yeni Profil Bilgileri</span>
+          <form onSubmit={handleCreate} className="p-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--line)] space-y-3">
+            <span className="text-xs font-bold text-[var(--fg)] block">Yeni Profil Bilgileri</span>
             <div>
               <input
                 type="text"
@@ -201,11 +201,11 @@ export const UserRegisterModal: React.FC<UserRegisterModalProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Adın veya takma adın..."
-                className="w-full px-3 py-2 rounded-xl bg-white border border-[#E6E0D6] text-xs text-[#1C1B19]"
+                className="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] text-xs text-[var(--fg)]"
               />
             </div>
             <div>
-              <label className="text-[11px] font-semibold text-[#6B665E] block mb-1">Avatar Emojisi</label>
+              <label className="text-[11px] font-semibold text-[var(--muted)] block mb-1">Avatar Emojisi</label>
               <div className="flex gap-2">
                 {['🌸', '🎌', '⛩️', '🦊', '🍣', '🍙', '🥋'].map((emoji) => (
                   <button
@@ -213,7 +213,7 @@ export const UserRegisterModal: React.FC<UserRegisterModalProps> = ({
                     key={emoji}
                     onClick={() => setAvatar(emoji)}
                     className={`text-xl p-1.5 rounded-xl border transition-all ${
-                      avatar === emoji ? 'bg-white border-rose-500 scale-110' : 'bg-white/50 border-transparent'
+                      avatar === emoji ? 'bg-[var(--card)] border-rose-500 scale-110' : 'bg-white/50 border-transparent'
                     }`}
                   >
                     {emoji}
@@ -225,7 +225,7 @@ export const UserRegisterModal: React.FC<UserRegisterModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsRegistering(false)}
-                className="px-3 py-1.5 rounded-xl text-xs font-semibold text-[#5C574F]"
+                className="px-3 py-1.5 rounded-xl text-xs font-semibold text-[var(--muted)]"
               >
                 Vazgeç
               </button>
@@ -241,7 +241,7 @@ export const UserRegisterModal: React.FC<UserRegisterModalProps> = ({
           <button
             type="button"
             onClick={() => setIsRegistering(true)}
-            className="w-full py-2.5 rounded-2xl border border-dashed border-[#D1CABE] text-xs font-bold text-[#5C574F] hover:text-rose-700 hover:border-rose-300 flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full py-2.5 rounded-2xl border border-dashed border-[var(--line)] text-xs font-bold text-[var(--muted)] hover:text-rose-700 hover:border-rose-300 flex items-center justify-center gap-1.5 transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Yeni Öğrenci Profili Ekle</span>
@@ -250,8 +250,8 @@ export const UserRegisterModal: React.FC<UserRegisterModalProps> = ({
 
         {/* Only show Admin shortcut if currently logged in as ADMIN! */}
         {isAdmin && (
-          <div className="pt-2 border-t border-[#E6E0D6] flex items-center justify-between text-xs">
-            <span className="text-[#6B665E]">Yönetici Hesabı Açık:</span>
+          <div className="pt-2 border-t border-[var(--line)] flex items-center justify-between text-xs">
+            <span className="text-[var(--muted)]">Yönetici Hesabı Açık:</span>
             <button
               type="button"
               onClick={() => {

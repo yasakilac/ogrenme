@@ -15,6 +15,7 @@ import { SettingsModal } from './components/SettingsModal';
 import { loadProgress, saveProgress, getActiveUserId, getStorageItem, setStorageItem } from './utils/storage';
 import { useFirebaseSync } from './hooks/useFirebaseSync';
 import { postNative } from './lib/native';
+import { pageBackground, setThemeMode, themedAccent } from './lib/theme';
 
 const firstActiveModule = MODULE_REGISTRY.find((m) => m.component) ?? MODULE_REGISTRY[0];
 
@@ -83,20 +84,19 @@ export default function App() {
   }, [progress, cloudSync.pushProgress]);
 
   const currentModule = getModule(currentModuleId) ?? firstActiveModule;
-  // Hub içinden açılan alt ekranlar (sınav, günlük ders) henüz temaya taşınmadı: açık kalır.
   const [hubSubpage, setHubSubpage] = useState(false);
   const showingHub = (isHub || !currentModule.component) && !hubSubpage;
 
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute('data-theme', showingHub ? theme : 'light');
+    root.setAttribute('data-theme', theme);
     if (showingHub) root.setAttribute('data-hub', '');
     else root.removeAttribute('data-hub');
     const meta = document.querySelector('meta[name="theme-color"]');
-    const themeColor = showingHub && theme === 'dark' ? '#111215' : '#F2EEE7';
+    const themeColor = pageBackground(theme, showingHub);
     if (meta) meta.setAttribute('content', themeColor);
     // Mobil uygulamada durum çubuğu ve kenar boşlukları sayfanın rengine uyar.
-    postNative({ type: 'theme', mode: showingHub ? theme : 'light', background: themeColor });
+    postNative({ type: 'theme', mode: theme, background: themeColor });
   }, [showingHub, theme]);
   const ModuleView = currentModule.component;
 
@@ -116,13 +116,13 @@ export default function App() {
     setIsModuleIntro(false);
   };
 
-  const accentColor = currentModule.meta.accent?.color ?? '#1C1B19';
-  const accentLight = currentModule.meta.accent?.light ?? '#EFEBE4';
+  setThemeMode(theme);
+  const { color: accentColor, light: accentLight } = themedAccent(currentModule.meta.accent);
 
   return (
     <div
       className="min-h-screen max-w-[480px] mx-auto font-sans selection:bg-rose-100 selection:text-rose-900"
-      style={showingHub ? { background: 'var(--hub-bg)', color: 'var(--hub-fg)' } : { background: '#F7F4EE', color: '#1C1B19' }}
+      style={showingHub ? { background: 'var(--hub-bg)', color: 'var(--hub-fg)' } : { background: 'var(--app-bg)', color: 'var(--fg)' }}
     >
 
       {isHub || !ModuleView ? (
@@ -191,6 +191,11 @@ export default function App() {
         onSignOut={cloudSync.signOutUser}
         cloudEnabled={cloudSync.enabled}
         onDeleteAccount={cloudSync.deleteAccount}
+        theme={theme}
+        onSetTheme={(m) => {
+          setStorageItem(THEME_KEY, m);
+          setTheme(m);
+        }}
       />
 
       {/* Admin Panel Modal (Kelime & Veri Yönetimi) */}

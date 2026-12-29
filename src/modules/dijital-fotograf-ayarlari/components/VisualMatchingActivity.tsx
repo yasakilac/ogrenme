@@ -8,7 +8,7 @@ interface VisualMatchingActivityProps {
   onScoreUpdate?: (points: number) => void;
 }
 
-const IDLE = { bg: '#FFFFFF', fg: '#1C1B19', border: '1px solid #E6E0D6', kbg: '#EDE6DB', kfg: '#6B665E' };
+const IDLE = { bg: '#FFFFFF', fg: '#1C1B19', border: '1px solid var(--line)', kbg: '#EDE6DB', kfg: '#6B665E' };
 
 export const VisualMatchingActivity: React.FC<VisualMatchingActivityProps> = ({ onScoreUpdate }) => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -53,7 +53,7 @@ export const VisualMatchingActivity: React.FC<VisualMatchingActivityProps> = ({ 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold" style={{ color: '#6B665E' }}>
+        <span className="text-sm font-bold" style={{ color: 'var(--muted)' }}>
           Soru {currentIndex + 1} / {VISUAL_MATCH_ITEMS.length}
         </span>
         <span className="flex items-center gap-1.5 text-sm font-bold" style={{ color: 'var(--accent)' }}>
@@ -78,7 +78,7 @@ export const VisualMatchingActivity: React.FC<VisualMatchingActivityProps> = ({ 
         </div>
       </div>
 
-      <div className="flex items-center gap-2 font-extrabold text-[17px]" style={{ color: '#1C1B19' }}>
+      <div className="flex items-center gap-2 font-extrabold text-[17px]" style={{ color: 'var(--fg)' }}>
         <Search className="w-[22px] h-[22px]" style={{ color: 'var(--accent)' }} />
         <span>Hangi ayar?</span>
       </div>

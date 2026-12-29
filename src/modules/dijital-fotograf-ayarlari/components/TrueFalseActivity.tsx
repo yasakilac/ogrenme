@@ -8,7 +8,7 @@ interface TrueFalseActivityProps {
   onScoreUpdate?: (points: number) => void;
 }
 
-const IDLE = { bg: '#FFFFFF', border: '#E6E0D6', fg: '#1C1B19' };
+const IDLE = { bg: '#FFFFFF', border: 'var(--line)', fg: '#1C1B19' };
 
 export const TrueFalseActivity: React.FC<TrueFalseActivityProps> = ({ onScoreUpdate }) => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -52,7 +52,7 @@ export const TrueFalseActivity: React.FC<TrueFalseActivityProps> = ({ onScoreUpd
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold" style={{ color: '#6B665E' }}>
+        <span className="text-sm font-bold" style={{ color: 'var(--muted)' }}>
           Önerme {currentIndex + 1} / {TRUE_FALSE_ITEMS.length}
         </span>
         <span className="text-sm font-bold" style={{ color: 'var(--accent)' }}>
@@ -61,10 +61,10 @@ export const TrueFalseActivity: React.FC<TrueFalseActivityProps> = ({ onScoreUpd
       </div>
 
       <div
-        className="rounded-[24px] bg-white p-7 flex flex-col items-center gap-5"
-        style={{ border: '1px solid #E6E0D6' }}
+        className="rounded-[24px] bg-[var(--card)] p-7 flex flex-col items-center gap-5"
+        style={{ border: '1px solid var(--line)' }}
       >
-        <p className="text-lg font-bold text-center leading-relaxed" style={{ color: '#1C1B19' }}>
+        <p className="text-lg font-bold text-center leading-relaxed" style={{ color: 'var(--fg)' }}>
           "{item.statement}"
         </p>
       </div>

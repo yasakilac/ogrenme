@@ -192,20 +192,20 @@ export const QuizActivity: React.FC = () => {
 
   if (isFinished) {
     return (
-      <div className="space-y-4 text-center rounded-[24px] bg-white p-8" style={{ border: '1px solid #E6E0D6' }}>
+      <div className="space-y-4 text-center rounded-[24px] bg-[var(--card)] p-8" style={{ border: '1px solid var(--line)' }}>
         <div className="w-14 h-14 rounded-[20px] flex items-center justify-center mx-auto" style={{ background: 'var(--accent-light)', color: 'var(--accent)' }}>
           <Award className="w-8 h-8" />
         </div>
 
         <div>
-          <h3 className="font-display text-2xl font-extrabold" style={{ color: '#1C1B19' }}>Test Tamamlandı</h3>
-          <p className="text-xs mt-1" style={{ color: '#6B665E' }}>
+          <h3 className="font-display text-2xl font-extrabold" style={{ color: 'var(--fg)' }}>Test Tamamlandı</h3>
+          <p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>
             {QUIZ_QUESTIONS.length} kavram sorusunu başarıyla yanıtladın.
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-3 p-3 rounded-[20px]" style={{ background: '#FAF8F5', border: '1px solid #E6E0D6' }}>
-          <span className="text-xs" style={{ color: '#6B665E' }}>Skor:</span>
+        <div className="inline-flex items-center gap-3 p-3 rounded-[20px]" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
+          <span className="text-xs" style={{ color: 'var(--muted)' }}>Skor:</span>
           <span className="text-xl font-extrabold" style={{ color: 'var(--accent)' }}>{score} / {QUIZ_QUESTIONS.length * 10}</span>
         </div>
 
@@ -220,14 +220,14 @@ export const QuizActivity: React.FC = () => {
     <div className="space-y-4">
       {/* Üst İlerleme */}
       <div className="flex items-center justify-between text-sm">
-        <span className="font-bold" style={{ color: '#6B665E' }}>Soru {currentIdx + 1} / {QUIZ_QUESTIONS.length}</span>
+        <span className="font-bold" style={{ color: 'var(--muted)' }}>Soru {currentIdx + 1} / {QUIZ_QUESTIONS.length}</span>
         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style={{ background: 'var(--accent-light)', color: 'var(--accent)' }}>
           {q.conceptTag}
         </span>
         <span className="font-bold" style={{ color: 'var(--accent)' }}>{score} Puan</span>
       </div>
 
-      <div className="w-full h-2.5 rounded-full overflow-hidden" style={{ background: '#EDE6DB' }}>
+      <div className="w-full h-2.5 rounded-full overflow-hidden" style={{ background: 'var(--surface-2)' }}>
         <div
           className="h-full rounded-full transition-all duration-300"
           style={{ width: `${((currentIdx + 1) / QUIZ_QUESTIONS.length) * 100}%`, background: 'var(--accent)' }}
@@ -235,10 +235,10 @@ export const QuizActivity: React.FC = () => {
       </div>
 
       {/* Soru Kartı */}
-      <div className="rounded-[24px] bg-white p-6 space-y-4" style={{ border: '1px solid #E6E0D6' }}>
+      <div className="rounded-[24px] bg-[var(--card)] p-6 space-y-4" style={{ border: '1px solid var(--line)' }}>
         <div className="flex items-center gap-4">
           {relatedBird && (
-            <div className="w-16 h-16 rounded-[18px] overflow-hidden shrink-0" style={{ background: '#F7F4EE' }}>
+            <div className="w-16 h-16 rounded-[18px] overflow-hidden shrink-0" style={{ background: 'var(--app-bg)' }}>
               <BirdPhoto
                 src={relatedBird.imageUrl}
                 fallbackSrc={relatedBird.fallbackImageUrl}
@@ -249,7 +249,7 @@ export const QuizActivity: React.FC = () => {
               />
             </div>
           )}
-          <h3 className="font-display text-lg font-extrabold leading-snug" style={{ color: '#1C1B19' }}>
+          <h3 className="font-display text-lg font-extrabold leading-snug" style={{ color: 'var(--fg)' }}>
             {q.question}
           </h3>
         </div>
@@ -262,12 +262,12 @@ export const QuizActivity: React.FC = () => {
             const letter = 'ABCD'[idx];
 
             let style: { bg: string; border: string; fg: string; kbg: string; kfg: string } = {
-              bg: '#FFFFFF', border: '#E6E0D6', fg: '#1C1B19', kbg: '#EDE6DB', kfg: '#6B665E',
+              bg: '#FFFFFF', border: 'var(--line)', fg: '#1C1B19', kbg: '#EDE6DB', kfg: '#6B665E',
             };
             if (isAnswered) {
               if (isCorrectOpt) style = { ...CORRECT, kbg: CORRECT.border, kfg: '#FFFFFF' };
               else if (isSelected) style = { ...WRONG, kbg: WRONG.border, kfg: '#FFFFFF' };
-              else style = { bg: '#FFFFFF', border: '#F2EEE7', fg: '#8C857B', kbg: '#F2EEE7', kfg: '#8C857B' };
+              else style = { bg: '#FFFFFF', border: 'var(--line)', fg: '#8C857B', kbg: '#F2EEE7', kfg: '#8C857B' };
             }
 
             return (

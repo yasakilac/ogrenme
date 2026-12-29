@@ -231,24 +231,24 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
                 onClick={() => setIsCertificateModalOpen(true)}
                 className="bg-gradient-to-r from-[var(--accent)] via-[var(--accent)] to-[var(--accent)] rounded-[24px] p-1 shadow-md cursor-pointer group hover:scale-[1.005] transition-all"
               >
-                <div className="bg-[#FFFDF9] rounded-[22px] p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5 border border-[var(--accent)]/30">
+                <div className="bg-[var(--app-bg)] rounded-[22px] p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5 border border-[var(--accent)]/30">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[20px] bg-gradient-to-tr from-[var(--accent)] via-[var(--accent)] to-[var(--accent)] text-stone-950 flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                      <Award className="w-8 h-8 sm:w-9 sm:h-9 text-stone-950" />
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[20px] bg-gradient-to-tr from-[var(--accent)] via-[var(--accent)] to-[var(--accent)] text-[var(--fg)] flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                      <Award className="w-8 h-8 sm:w-9 sm:h-9 text-[var(--fg)]" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent-light)] px-2.5 py-0.5 rounded-md border border-[var(--accent)]/30">
                           🏆 Ustalık Başarısı Açıldı
                         </span>
-                        <span className="text-xs text-stone-500 ">
+                        <span className="text-xs text-[var(--muted)] ">
                           {completedCount >= 5 ? '5/5+ Modül Tamamlandı' : '%100 İlerleme'}
                         </span>
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-black text-stone-950 mt-1">
+                      <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] mt-1">
                         Fotoğrafçılık Ustalık Sertifikası Kazandınız!
                       </h2>
-                      <p className="text-xs sm:text-sm text-stone-600 mt-0.5 max-w-xl">
+                      <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5 max-w-xl">
                         Tebrikler! Pozlama üçgenini ve DSLR ayarlarını üstün başarıyla tamamladınız. Adınıza özel resmi ustalık sertifikanızı görüntülemek, PDF olarak kaydetmek veya yazdırmak için tıklayın.
                       </p>
                     </div>
@@ -260,7 +260,7 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
                         e.stopPropagation();
                         setIsCertificateModalOpen(true);
                       }}
-                      className="px-5 py-3 rounded-[20px] bg-gradient-to-r from-[var(--accent)] to-[var(--accent)] text-stone-950 font-black text-xs sm:text-sm flex items-center gap-2 shadow-md hover:from-[var(--accent)] hover:to-[var(--accent)] transition-all group-hover:translate-x-1 cursor-pointer"
+                      className="px-5 py-3 rounded-[20px] bg-gradient-to-r from-[var(--accent)] to-[var(--accent)] text-[var(--fg)] font-black text-xs sm:text-sm flex items-center gap-2 shadow-md hover:from-[var(--accent)] hover:to-[var(--accent)] transition-all group-hover:translate-x-1 cursor-pointer"
                     >
                       <Award className="w-4 h-4" />
                       <span>Sertifikamı Görüntüle</span>
@@ -274,7 +274,7 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
           {/* KONU KARTLARI BÖLÜMÜ */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 px-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-stone-500 ">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] ">
                 1. Bölüm: Öğrenme Konuları
               </span>
             </div>
@@ -293,7 +293,7 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
                   <button
                     key={topic.id}
                     onClick={() => navigateTo(topic.id)}
-                    className="group bg-white border-2 border-[#E6E0D6] hover:border-stone-400 hover:shadow-md rounded-[20px] p-4 text-left transition-all duration-200 flex flex-col justify-between gap-3 cursor-pointer min-h-[110px]"
+                    className="group bg-[var(--card)] border-2 border-[var(--line)] hover:border-stone-400 hover:shadow-md rounded-[20px] p-4 text-left transition-all duration-200 flex flex-col justify-between gap-3 cursor-pointer min-h-[110px]"
                   >
                     <div className="flex items-center justify-between w-full">
                       <div
@@ -314,15 +314,15 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
                           Tamamlandı
                         </span>
                       ) : (
-                        <ArrowRight className="w-4 h-4 text-stone-300 group-hover:text-stone-700 group-hover:translate-x-0.5 transition-all" />
+                        <ArrowRight className="w-4 h-4 text-[var(--muted-2)] group-hover:text-[var(--muted)] group-hover:translate-x-0.5 transition-all" />
                       )}
                     </div>
 
                     <div>
-                      <h3 className="text-base font-bold text-[#1C1B19] group-hover:text-[var(--accent)] transition-colors">
+                      <h3 className="text-base font-bold text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
                         {topic.title}
                       </h3>
-                      <p className="text-xs text-stone-500 font-medium">
+                      <p className="text-xs text-[var(--muted)] font-medium">
                         {topic.subtitle}
                       </p>
                     </div>
@@ -335,7 +335,7 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
           {/* DENEME & ETKİNLİK KARTLARI BÖLÜMÜ */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 px-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-stone-500 ">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] ">
                 2. Bölüm: Deneme & Etkinlik Kartları
               </span>
             </div>
@@ -344,7 +344,7 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
               {/* Kavram Deneme Kartı */}
               <div
                 onClick={() => navigateTo('activities')}
-                className="group bg-white border-2 border-[#E6E0D6] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4"
+                className="group bg-[var(--card)] border-2 border-[var(--line)] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-3.5">
                   <div className="w-12 h-12 rounded-[20px] bg-[var(--accent-light)] border border-[var(--accent)]/30 text-[var(--accent)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -354,21 +354,21 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent-light)]/60 px-2 py-0.5 rounded-md ">
                       Deneme & Pratik
                     </span>
-                    <h3 className="text-lg font-black text-stone-900 group-hover:text-[var(--accent)] transition-colors mt-0.5">
+                    <h3 className="text-lg font-black text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors mt-0.5">
                       Kavram Ezberleme & Denemeleri
                     </h3>
-                    <p className="text-xs text-stone-500 mt-0.5">
+                    <p className="text-xs text-[var(--muted)] mt-0.5">
                       14 farklı etkileşimli kavram kartı ve pratik testler.
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-stone-300 group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all shrink-0" />
+                <ArrowRight className="w-5 h-5 text-[var(--muted-2)] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all shrink-0" />
               </div>
 
               {/* Bitirme Sınavı Link Kartı (Tıklayınca Başlar) */}
               <div
                 onClick={() => navigateTo('final-test')}
-                className="group bg-gradient-to-br from-white to-[var(--accent-light)]/40 border-2 border-[#E6E0D6] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4"
+                className="group bg-gradient-to-br from-white to-[var(--accent-light)]/40 border-2 border-[var(--line)] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-3.5">
                   <div className="w-12 h-12 rounded-[20px] bg-[var(--accent-light)] border border-[var(--accent)]/30 text-[var(--accent)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -385,15 +385,15 @@ export const DigitalPhotographyModule: React.FC<LearningModuleProps> = ({
                         </span>
                       )}
                     </div>
-                    <h3 className="text-lg font-black text-stone-900 group-hover:text-[var(--accent)] transition-colors mt-0.5">
+                    <h3 className="text-lg font-black text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors mt-0.5">
                       Ünite Sonu Bitirme Sınavı
                     </h3>
-                    <p className="text-xs text-stone-500 mt-0.5">
+                    <p className="text-xs text-[var(--muted)] mt-0.5">
                       10 kapsamlı soru ile tüm konuları değerlendirin.
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-[16px] bg-stone-900 group-hover:bg-[var(--accent)] text-white text-xs font-bold transition-colors shrink-0">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-[16px] bg-[var(--btn-ink)] group-hover:bg-[var(--accent)] text-white text-xs font-bold transition-colors shrink-0">
                   <span>Başla</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>

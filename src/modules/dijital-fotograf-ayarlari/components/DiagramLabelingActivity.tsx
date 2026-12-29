@@ -37,8 +37,8 @@ export const DiagramLabelingActivity: React.FC<DiagramLabelingActivityProps> = (
   return (
     <div className="space-y-4">
       <div
-        className="h-[76px] rounded-[22px] bg-white px-4 flex items-center gap-3.5"
-        style={{ border: '1px solid #E6E0D6' }}
+        className="h-[76px] rounded-[22px] bg-[var(--card)] px-4 flex items-center gap-3.5"
+        style={{ border: '1px solid var(--line)' }}
       >
         <span
           className="w-12 h-12 rounded-[15px] flex items-center justify-center shrink-0"
@@ -46,10 +46,10 @@ export const DiagramLabelingActivity: React.FC<DiagramLabelingActivityProps> = (
         >
           <SelectedIcon className="w-[26px] h-[26px]" style={{ color: 'var(--accent)' }} />
         </span>
-        <span className="flex-grow font-display font-extrabold text-lg truncate" style={{ color: '#1C1B19' }}>
+        <span className="flex-grow font-display font-extrabold text-lg truncate" style={{ color: 'var(--fg)' }}>
           {selectedHotspot.label}
         </span>
-        <span className="text-sm font-bold shrink-0" style={{ color: '#6B665E' }}>
+        <span className="text-sm font-bold shrink-0" style={{ color: 'var(--muted)' }}>
           {discoveredCount} / {DIAGRAM_HOTSPOTS.length}
         </span>
       </div>
@@ -100,13 +100,13 @@ export const DiagramLabelingActivity: React.FC<DiagramLabelingActivityProps> = (
       </div>
 
       <Card>
-        <p className="text-sm leading-relaxed" style={{ color: '#1C1B19' }}>
+        <p className="text-sm leading-relaxed" style={{ color: 'var(--fg)' }}>
           {selectedHotspot.description}
         </p>
       </Card>
 
       <div>
-        <span className="text-xs font-bold uppercase tracking-wider block mb-2" style={{ color: '#6B665E' }}>
+        <span className="text-xs font-bold uppercase tracking-wider block mb-2" style={{ color: 'var(--muted)' }}>
           Diğer göstergeler
         </span>
         <div className="grid grid-cols-2 gap-2">

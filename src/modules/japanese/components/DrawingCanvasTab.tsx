@@ -27,7 +27,7 @@ type Point = { x: number; y: number };
 type Stroke = { points: Point[]; color: string; width: number };
 
 const BRUSH_COLORS = [
-  { color: '#1C1B19', label: 'Sumi Mürekkebi' },
+  { color: 'var(--fg)', label: 'Sumi Mürekkebi' },
   { color: '#E11D48', label: 'Sakura Kırmızı' },
   { color: '#4F46E5', label: 'İndigo Mavi' }
 ];
@@ -198,14 +198,14 @@ export const DrawingCanvasTab: React.FC<DrawingCanvasTabProps> = ({
         <div className="w-10 h-10 rounded-[12px] flex items-center justify-center shrink-0" style={{ background: 'var(--accent)' }}>
           <PenTool className="w-[22px] h-[22px] text-white" />
         </div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight" style={{ color: '#1C1B19' }}>Çiz</h1>
+        <h1 className="font-display text-2xl font-extrabold tracking-tight" style={{ color: 'var(--fg)' }}>Çiz</h1>
       </div>
 
       {/* Character info row: kana + romaji + stroke dots, and nav/audio controls */}
       <div className="flex items-center justify-between gap-3 px-1">
         <div className="flex items-baseline gap-2.5">
           <span className="font-extrabold text-[34px] leading-none" style={{ color: 'var(--accent)' }}>{currentKana}</span>
-          <span className="font-extrabold text-xl leading-none" style={{ color: '#1C1B19' }}>{currentChar.romaji}</span>
+          <span className="font-extrabold text-xl leading-none" style={{ color: 'var(--fg)' }}>{currentChar.romaji}</span>
         </div>
         <div className="flex items-center gap-1.5">
           {Array.from({ length: targetStrokes }).map((_, i) => {
@@ -232,7 +232,7 @@ export const DrawingCanvasTab: React.FC<DrawingCanvasTabProps> = ({
             aria-label="Önceki karakter"
             disabled={currentIndex === 0}
             onClick={handlePrev}
-            className="w-9 h-9 rounded-[12px] border border-[#E6E0D6] bg-white text-[#1C1B19] flex items-center justify-center disabled:opacity-30 transition-colors"
+            className="w-9 h-9 rounded-[12px] border border-[var(--line)] bg-[var(--card)] text-[var(--fg)] flex items-center justify-center disabled:opacity-30 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
@@ -241,7 +241,7 @@ export const DrawingCanvasTab: React.FC<DrawingCanvasTabProps> = ({
             aria-label="Sonraki karakter"
             disabled={currentIndex === KANA_DATA.length - 1}
             onClick={handleNext}
-            className="w-9 h-9 rounded-[12px] border border-[#E6E0D6] bg-white text-[#1C1B19] flex items-center justify-center disabled:opacity-30 transition-colors"
+            className="w-9 h-9 rounded-[12px] border border-[var(--line)] bg-[var(--card)] text-[var(--fg)] flex items-center justify-center disabled:opacity-30 transition-colors"
           >
             <ArrowRight className="w-4 h-4" />
           </button>
@@ -258,7 +258,7 @@ export const DrawingCanvasTab: React.FC<DrawingCanvasTabProps> = ({
       </div>
 
       {/* Compact brush tool strip (renk & kalınlık — tasarımda yok, mevcut özellik korunur) */}
-      <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-[16px] bg-white border border-[#E6E0D6]">
+      <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-[16px] bg-[var(--card)] border border-[var(--line)]">
         <div className="flex items-center gap-1.5">
           {BRUSH_COLORS.map((c) => (
             <button
@@ -273,7 +273,7 @@ export const DrawingCanvasTab: React.FC<DrawingCanvasTabProps> = ({
             />
           ))}
         </div>
-        <div className="h-5 w-[1px] bg-[#E6E0D6]" />
+        <div className="h-5 w-[1px] bg-[var(--surface-2)]" />
         <div className="flex items-center gap-1">
           {BRUSH_WIDTHS.map((w) => (
             <button
@@ -282,7 +282,7 @@ export const DrawingCanvasTab: React.FC<DrawingCanvasTabProps> = ({
               title={w.label}
               onClick={() => setStrokeWidth(w.width)}
               className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-all ${
-                strokeWidth === w.width ? 'bg-[#1C1B19] text-white' : 'bg-[#F2EEE7] text-[#555047]'
+                strokeWidth === w.width ? 'bg-[var(--btn-ink)] text-white' : 'bg-[var(--surface-2)] text-[var(--muted)]'
               }`}
             >
               {w.label}
@@ -292,7 +292,7 @@ export const DrawingCanvasTab: React.FC<DrawingCanvasTabProps> = ({
       </div>
 
       {/* Drawing Canvas Stage — 350x350 (design E17) */}
-      <div className="@container relative w-full aspect-square rounded-[28px] bg-white border border-[#E6E0D6] overflow-hidden select-none">
+      <div className="@container relative w-full aspect-square rounded-[28px] bg-[var(--card)] border border-[var(--line)] overflow-hidden select-none">
         {/* Dashed guide cross */}
         <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 border-t-2 border-dashed pointer-events-none" style={{ borderColor: 'var(--accent-light)' }} />
         <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 border-l-2 border-dashed pointer-events-none" style={{ borderColor: 'var(--accent-light)' }} />
@@ -339,27 +339,27 @@ export const DrawingCanvasTab: React.FC<DrawingCanvasTabProps> = ({
           aria-label="Rehberi aç/kapat"
           onClick={() => setShowGuide(!showGuide)}
           style={{ background: showGuide ? 'var(--accent-light)' : '#FFFFFF' }}
-          className="w-14 h-14 rounded-[18px] border border-[#E6E0D6] flex items-center justify-center shrink-0 transition-colors"
+          className="w-14 h-14 rounded-[18px] border border-[var(--line)] flex items-center justify-center shrink-0 transition-colors"
         >
-          {showGuide ? <Eye className="w-[22px] h-[22px]" style={{ color: '#1C1B19' }} /> : <EyeOff className="w-[22px] h-[22px]" style={{ color: '#1C1B19' }} />}
+          {showGuide ? <Eye className="w-[22px] h-[22px]" style={{ color: 'var(--fg)' }} /> : <EyeOff className="w-[22px] h-[22px]" style={{ color: 'var(--fg)' }} />}
         </button>
         <button
           id="btn-undo-stroke"
           aria-label="Geri al"
           onClick={handleUndo}
           disabled={strokes.length === 0}
-          className="w-14 h-14 rounded-[18px] bg-white border border-[#E6E0D6] flex items-center justify-center shrink-0 disabled:opacity-30 transition-colors"
+          className="w-14 h-14 rounded-[18px] bg-[var(--card)] border border-[var(--line)] flex items-center justify-center shrink-0 disabled:opacity-30 transition-colors"
         >
-          <Undo2 className="w-[22px] h-[22px]" style={{ color: '#1C1B19' }} />
+          <Undo2 className="w-[22px] h-[22px]" style={{ color: 'var(--fg)' }} />
         </button>
         <button
           id="btn-clear-canvas"
           aria-label="Temizle"
           onClick={handleClear}
           disabled={strokes.length === 0}
-          className="w-14 h-14 rounded-[18px] bg-white border border-[#E6E0D6] flex items-center justify-center shrink-0 disabled:opacity-30 transition-colors"
+          className="w-14 h-14 rounded-[18px] bg-[var(--card)] border border-[var(--line)] flex items-center justify-center shrink-0 disabled:opacity-30 transition-colors"
         >
-          <Trash2 className="w-[22px] h-[22px]" style={{ color: '#1C1B19' }} />
+          <Trash2 className="w-[22px] h-[22px]" style={{ color: 'var(--fg)' }} />
         </button>
         <button
           id="btn-confirm-drawing"

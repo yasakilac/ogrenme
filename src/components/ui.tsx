@@ -4,13 +4,13 @@ import type { LucideIcon } from 'lucide-react';
 /** Tasarım dilinin ortak küçük UI parçaları — modül içi etkinlik/konu component'leri bunları kullanır.
  * Renk her zaman App.tsx'in modül wrapper'ına koyduğu --accent/--accent-light CSS değişkenlerinden gelir. */
 
-export const CORRECT = { bg: '#DBEAFE', border: '#1D4ED8', fg: '#1E3A8A' };
-export const WRONG = { bg: '#FFEDD5', border: '#C2410C', fg: '#7C2D12' };
+/** Doğru/yanlış renkleri tema değişkenleri: koyu modda da okunur (bkz. index.css --ok-*, --bad-*). */
+export const CORRECT = { bg: 'var(--ok-bg)', border: 'var(--ok-border)', fg: 'var(--ok-fg)' };
+export const WRONG = { bg: 'var(--bad-bg)', border: 'var(--bad-border)', fg: 'var(--bad-fg)' };
 
 export const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
   <div
-    className={`rounded-[24px] bg-white p-6 ${className}`}
-    style={{ border: '1px solid #E6E0D6' }}
+    className={`card-3d rounded-[24px] p-6 ${className}`}
   >
     {children}
   </div>
@@ -22,8 +22,7 @@ export const PrimaryButton: React.FC<
   <button
     type="button"
     {...props}
-    style={{ background: '#1C1B19', color: '#FFFFFF' }}
-    className={`h-14 rounded-[18px] flex items-center justify-center gap-2 font-bold text-sm transition-all disabled:opacity-40 ${className}`}
+    className={`btn-3d h-14 rounded-[18px] flex items-center justify-center gap-2 font-bold text-sm transition-all disabled:opacity-40 ${className}`}
   >
     {Icon && <Icon className="w-5 h-5" />}
     {children}
@@ -48,8 +47,7 @@ export const CheckBar: React.FC<CheckBarProps> = ({ correct, message, onNext }) 
         type="button"
         onClick={onNext}
         aria-label="Sonraki"
-        className="w-14 h-14 rounded-[18px] flex items-center justify-center shrink-0"
-        style={{ background: '#1C1B19' }}
+        className="btn-3d w-14 h-14 rounded-[18px] flex items-center justify-center shrink-0"
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 12h14M12 5l7 7-7 7" />
@@ -80,7 +78,7 @@ export const TopicHeader: React.FC<TopicHeaderProps> = ({ icon: Icon, title, eye
           {eyebrow}
         </span>
       )}
-      <h2 className="font-display text-2xl font-extrabold leading-tight" style={{ color: '#1C1B19' }}>
+      <h2 className="font-display text-2xl font-extrabold leading-tight" style={{ color: 'var(--fg)' }}>
         {title}
       </h2>
     </div>
@@ -103,8 +101,8 @@ export const DropZone: React.FC<DropZoneProps> = ({ active, filled, onDrop, onCl
     onDrop={onDrop}
     onClick={onClick}
     style={{
-      background: filled ? 'var(--accent-light)' : '#FFFFFF',
-      borderColor: active || filled ? 'var(--accent)' : '#E6E0D6',
+      background: filled ? 'var(--accent-light)' : 'var(--card)',
+      borderColor: active || filled ? 'var(--accent)' : 'var(--line)',
       borderStyle: filled ? 'solid' : 'dashed',
       borderWidth: 2
     }}

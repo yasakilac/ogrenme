@@ -73,7 +73,7 @@ export const AudioMatchActivity: React.FC<AudioMatchActivityProps> = ({ onScoreU
     <div className="space-y-4">
       {/* Skor ve seri */}
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold" style={{ color: '#6B665E' }}>
+        <span className="text-sm font-bold" style={{ color: 'var(--muted)' }}>
           Doğru seri: <strong style={{ color: 'var(--accent)' }}>{streak}</strong>
         </span>
         <span className="text-sm font-bold" style={{ color: 'var(--accent)' }}>{score} puan</span>
@@ -119,7 +119,7 @@ export const AudioMatchActivity: React.FC<AudioMatchActivityProps> = ({ onScoreU
           const isSelected = selectedBirdId === option.id;
           const isTarget = option.id === targetBird.id;
 
-          let style: { bg: string; border: string; fg: string } = { bg: '#FFFFFF', border: '#E6E0D6', fg: '#1C1B19' };
+          let style: { bg: string; border: string; fg: string } = { bg: '#FFFFFF', border: 'var(--line)', fg: '#1C1B19' };
           let borderWidth = 1;
           if (selectedBirdId !== null) {
             if (isTarget) {
@@ -129,7 +129,7 @@ export const AudioMatchActivity: React.FC<AudioMatchActivityProps> = ({ onScoreU
               style = WRONG;
               borderWidth = 3;
             } else {
-              style = { bg: '#FFFFFF', border: '#F2EEE7', fg: '#8C857B' };
+              style = { bg: '#FFFFFF', border: 'var(--line)', fg: '#8C857B' };
             }
           }
 
@@ -142,7 +142,7 @@ export const AudioMatchActivity: React.FC<AudioMatchActivityProps> = ({ onScoreU
               style={{ background: style.bg, borderWidth, borderStyle: 'solid', borderColor: style.border, color: style.fg }}
               className="w-full min-h-[64px] rounded-[18px] pl-2.5 pr-4 py-2 flex items-center gap-3 text-left transition-all"
             >
-              <div className="w-12 h-12 rounded-[14px] overflow-hidden shrink-0" style={{ background: '#F7F4EE' }}>
+              <div className="w-12 h-12 rounded-[14px] overflow-hidden shrink-0" style={{ background: 'var(--app-bg)' }}>
                 <BirdPhoto
                   src={option.imageUrl}
                   fallbackSrc={option.fallbackImageUrl}
@@ -177,7 +177,7 @@ export const AudioMatchActivity: React.FC<AudioMatchActivityProps> = ({ onScoreU
         type="button"
         onClick={() => handlePlaySound()}
         className="flex items-center gap-1.5 text-xs font-bold mx-auto"
-        style={{ color: '#6B665E' }}
+        style={{ color: 'var(--muted)' }}
       >
         <RotateCcw className="w-3.5 h-3.5" />
         <span>Sesi tekrar çal</span>

@@ -8,7 +8,7 @@ interface ErrorFindingActivityProps {
   onScoreUpdate?: (points: number) => void;
 }
 
-const IDLE = { bg: '#FFFFFF', fg: '#1C1B19', border: '1px solid #E6E0D6' };
+const IDLE = { bg: '#FFFFFF', fg: '#1C1B19', border: '1px solid var(--line)' };
 
 export const ErrorFindingActivity: React.FC<ErrorFindingActivityProps> = ({ onScoreUpdate }) => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -47,7 +47,7 @@ export const ErrorFindingActivity: React.FC<ErrorFindingActivityProps> = ({ onSc
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold" style={{ color: '#6B665E' }}>
+        <span className="text-sm font-bold" style={{ color: 'var(--muted)' }}>
           Vaka {currentIndex + 1} / {ERROR_FINDING_ITEMS.length}
         </span>
       </div>
@@ -75,7 +75,7 @@ export const ErrorFindingActivity: React.FC<ErrorFindingActivityProps> = ({ onSc
         </div>
       </div>
 
-      <div className="flex items-center gap-2 font-extrabold text-[17px]" style={{ color: '#1C1B19' }}>
+      <div className="flex items-center gap-2 font-extrabold text-[17px]" style={{ color: 'var(--fg)' }}>
         <Search className="w-[22px] h-[22px]" style={{ color: 'var(--accent)' }} />
         <span>Hatalı ayar?</span>
       </div>
@@ -107,9 +107,9 @@ export const ErrorFindingActivity: React.FC<ErrorFindingActivityProps> = ({ onSc
       {userResult && (
         <div className="space-y-3">
           <CheckBar correct={userResult.isCorrect} message={item.explanation} onNext={handleNext} />
-          <div className="rounded-[18px] p-3.5 flex items-start gap-2" style={{ background: '#F7F4EE', border: '1px solid #E6E0D6' }}>
+          <div className="rounded-[18px] p-3.5 flex items-start gap-2" style={{ background: 'var(--app-bg)', border: '1px solid var(--line)' }}>
             <Wrench className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--accent)' }} />
-            <p className="text-xs leading-relaxed" style={{ color: '#1C1B19' }}>
+            <p className="text-xs leading-relaxed" style={{ color: 'var(--fg)' }}>
               <strong className="font-bold block">Önerilen Çözüm:</strong>
               {item.recommendedFix}
             </p>

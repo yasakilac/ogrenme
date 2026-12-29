@@ -56,13 +56,13 @@ export const FlashcardActivity: React.FC<FlashcardActivityProps> = ({ onScoreUpd
           type="button"
           onClick={() => goTo(currentIndex - 1)}
           aria-label="Önceki kart"
-          className="w-11 h-11 rounded-full bg-white border shrink-0 flex items-center justify-center"
-          style={{ borderColor: '#E6E0D6' }}
+          className="w-11 h-11 rounded-full bg-[var(--card)] border shrink-0 flex items-center justify-center"
+          style={{ borderColor: 'var(--line)' }}
         >
-          <ChevronLeft className="w-5 h-5" style={{ color: '#1C1B19' }} />
+          <ChevronLeft className="w-5 h-5" style={{ color: 'var(--fg)' }} />
         </button>
         <div className="text-center">
-          <span className="text-sm font-bold block" style={{ color: '#6B665E' }}>
+          <span className="text-sm font-bold block" style={{ color: 'var(--muted)' }}>
             Kart {currentIndex + 1} / {FLASHCARDS_DATA.length}
           </span>
           <span className="text-xs font-bold" style={{ color: 'var(--accent)' }}>
@@ -73,10 +73,10 @@ export const FlashcardActivity: React.FC<FlashcardActivityProps> = ({ onScoreUpd
           type="button"
           onClick={() => goTo(currentIndex + 1)}
           aria-label="Sonraki kart"
-          className="w-11 h-11 rounded-full bg-white border shrink-0 flex items-center justify-center"
-          style={{ borderColor: '#E6E0D6' }}
+          className="w-11 h-11 rounded-full bg-[var(--card)] border shrink-0 flex items-center justify-center"
+          style={{ borderColor: 'var(--line)' }}
         >
-          <ChevronRight className="w-5 h-5" style={{ color: '#1C1B19' }} />
+          <ChevronRight className="w-5 h-5" style={{ color: 'var(--fg)' }} />
         </button>
       </div>
 
@@ -106,7 +106,7 @@ export const FlashcardActivity: React.FC<FlashcardActivityProps> = ({ onScoreUpd
             <span className="font-display font-extrabold text-[34px] leading-tight text-center" style={{ letterSpacing: '-0.02em' }}>
               {card.title}
             </span>
-            <span className="font-bold text-[17px] text-center" style={{ color: '#6B665E' }}>
+            <span className="font-bold text-[17px] text-center" style={{ color: 'var(--muted)' }}>
               {card.summary}
             </span>
           </>

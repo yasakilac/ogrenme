@@ -36,22 +36,22 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in duration-200">
       <div 
         id="character-modal-card"
-        className="bg-[#FBF9F5] border border-[#E2DDD3] rounded-[24px] w-full max-w-lg shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
+        className="bg-[var(--app-bg)] border border-[var(--line)] rounded-[24px] w-full max-w-lg shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200"
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-[#E6E0D6] flex items-center justify-between bg-white/60">
+        <div className="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between bg-white/60">
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--accent-light)] text-[var(--accent)] uppercase tracking-wider">
               {character.category}
             </span>
-            <span className="text-xs font-medium text-[#6B665E]">
+            <span className="text-xs font-medium text-[var(--muted)]">
               {character.strokeCount} Vuruş (Çizgi)
             </span>
           </div>
           <button
             id="btn-close-modal"
             onClick={onClose}
-            className="p-1.5 rounded-full text-[#6B665E] hover:text-[#1C1B19] hover:bg-[#EFECE6] transition-colors"
+            className="p-1.5 rounded-full text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -61,16 +61,16 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
         <div className="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
           
           {/* Main Character Hero Display */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 rounded-[20px] bg-white border border-[#E6E0D6]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 rounded-[20px] bg-[var(--card)] border border-[var(--line)]">
             <div className="flex items-center gap-6">
               {/* Massive Kana with audio click */}
               <button
                 id="btn-speak-main-kana"
                 onClick={handleSpeak}
                 title="Dinlemek için tıkla"
-                className="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-[20px] bg-[#FAF7F2] border-2 border-[var(--accent)]/30 hover:border-[var(--accent)] flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-xs"
+                className="group relative w-24 h-24 sm:w-28 sm:h-28 rounded-[20px] bg-[var(--app-bg)] border-2 border-[var(--accent)]/30 hover:border-[var(--accent)] flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-xs"
               >
-                <span className="text-6xl sm:text-7xl font-bold text-[#1C1B19] select-none">
+                <span className="text-6xl sm:text-7xl font-bold text-[var(--fg)] select-none">
                   {currentKana}
                 </span>
                 <div className="absolute -bottom-2 -right-2 p-1.5 rounded-full bg-[var(--accent)] text-white shadow-md group-hover:scale-110 transition-transform">
@@ -81,17 +81,17 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
               {/* Romaji & Alternative */}
               <div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-black text-[#1C1B19] ">
+                  <span className="text-3xl sm:text-4xl font-black text-[var(--fg)] ">
                     {character.romaji}
                   </span>
-                  <span className="text-xs text-[#827D74] font-medium">/ romaji</span>
+                  <span className="text-xs text-[var(--muted-2)] font-medium">/ romaji</span>
                 </div>
-                <p className="text-sm text-[#615C53] mt-1">
-                  {alternateLabel}: <strong className="text-base text-[#1C1B19] font-bold ml-1">{alternateKana}</strong>
+                <p className="text-sm text-[var(--muted)] mt-1">
+                  {alternateLabel}: <strong className="text-base text-[var(--fg)] font-bold ml-1">{alternateKana}</strong>
                 </p>
                 <div className="mt-2 flex items-center gap-1.5 text-xs text-[var(--accent)] font-semibold">
                   <span>Sesletim:</span>
-                  <span className="italic font-normal text-[#47433B]">[{character.romaji.toUpperCase()}]</span>
+                  <span className="italic font-normal text-[var(--muted)]">[{character.romaji.toUpperCase()}]</span>
                 </div>
               </div>
             </div>
@@ -103,7 +103,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
                 onOpenDrawing(character);
                 onClose();
               }}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-[16px] bg-[#1C1B19] hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-[16px] bg-[var(--btn-ink)] hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs"
             >
               <PenTool className="w-4 h-4 text-[var(--accent)]" />
               <span>Çizerek Dene</span>
@@ -116,7 +116,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
               <Volume2 className="w-3.5 h-3.5 text-[var(--accent)]" />
               Türkçe Okunuş & Telaffuz Rehberi
             </h4>
-            <p className="text-sm text-[#47433B] leading-relaxed">
+            <p className="text-sm text-[var(--muted)] leading-relaxed">
               {character.trPronunciation}
             </p>
           </div>
@@ -127,7 +127,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
               <Bookmark className="w-3.5 h-3.5 text-[var(--accent)]" />
               Görsel Hafıza İpucu (Mnemonik)
             </h4>
-            <p className="text-sm text-[#47433B] leading-relaxed">
+            <p className="text-sm text-[var(--muted)] leading-relaxed">
               {character.mnemonic}
             </p>
           </div>
@@ -135,25 +135,25 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
           {/* Sample Words */}
           {character.sampleWords && character.sampleWords.length > 0 && (
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-[#6B665E] uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider">
                 Örnek Kelimeler
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {character.sampleWords.map((sample, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-[16px] bg-white border border-[#E6E0D6] flex items-center justify-between hover:border-[var(--accent)]/30 transition-colors"
+                    className="p-3 rounded-[16px] bg-[var(--card)] border border-[var(--line)] flex items-center justify-between hover:border-[var(--accent)]/30 transition-colors"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-lg font-bold text-[#1C1B19]">
+                        <span className="text-lg font-bold text-[var(--fg)]">
                           {sample.word}
                         </span>
                         <span className="text-xs text-[var(--accent)] font-semibold">
                           ({sample.romaji})
                         </span>
                       </div>
-                      <p className="text-xs text-[#6B665E] mt-0.5">
+                      <p className="text-xs text-[var(--muted)] mt-0.5">
                         {sample.meaningTr}
                       </p>
                     </div>
@@ -161,7 +161,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
                       id={`btn-sample-word-${idx}`}
                       onClick={() => soundManager.speak(sample.word)}
                       title="Kelimeyi dinle"
-                      className="p-2 rounded-lg text-[#6B665E] hover:text-[var(--accent)] hover:bg-[var(--accent-light)] transition-colors"
+                      className="p-2 rounded-lg text-[var(--muted)] hover:text-[var(--accent)] hover:bg-[var(--accent-light)] transition-colors"
                     >
                       <Volume2 className="w-4 h-4" />
                     </button>
@@ -172,13 +172,13 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
           )}
 
           {/* Manual Mastery Control */}
-          <div className="pt-2 border-t border-[#E6E0D6]">
+          <div className="pt-2 border-t border-[var(--line)]">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-[#6B665E] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider">
                 Öğrenme Durumun:
               </span>
               {progress && (
-                <span className="text-xs text-[#827D74]">
+                <span className="text-xs text-[var(--muted-2)]">
                   Doğru: {progress.correctAnswers} / Yanlış: {progress.incorrectAnswers}
                 </span>
               )}
@@ -196,8 +196,8 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
                   onClick={() => onSetMastery(item.level)}
                   className={`px-2 py-2 rounded-[16px] text-xs font-semibold border transition-all text-center flex flex-col items-center justify-center gap-1 ${
                     masteryLevel === item.level
-                      ? 'bg-[#1C1B19] text-white border-[#1C1B19] shadow-xs'
-                      : `bg-white ${item.color}`
+                      ? 'bg-[var(--btn-ink)] text-white border-[var(--fg)] shadow-xs'
+                      : `bg-[var(--card)] ${item.color}`
                   }`}
                 >
                   {masteryLevel === item.level && (

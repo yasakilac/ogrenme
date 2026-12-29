@@ -33,11 +33,11 @@ export const ComparisonActivity: React.FC<ComparisonActivityProps> = ({ onScoreU
 
   return (
     <div className="space-y-4">
-      <p className="text-xs leading-relaxed" style={{ color: '#6B665E' }}>
+      <p className="text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
         Uç ayar değerlerinin ışık geçirgenliği, görsel sonucu ve ideal kullanım senaryosunu kıyaslayın.
       </p>
 
-      <div className="grid gap-1.5 p-1.5 rounded-[18px]" style={{ background: '#EDE6DB', gridTemplateColumns: `repeat(${COMPARISON_MATRIX.length}, minmax(0, 1fr))` }}>
+      <div className="grid gap-1.5 p-1.5 rounded-[18px]" style={{ background: 'var(--surface-2)', gridTemplateColumns: `repeat(${COMPARISON_MATRIX.length}, minmax(0, 1fr))` }}>
         {COMPARISON_MATRIX.map((item, idx) => (
           <button
             key={item.parameter}

@@ -63,25 +63,25 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
   return (
     <div className="space-y-6">
       {/* Üst Kart */}
-      <div className="bg-white p-5 rounded-[20px] border border-[#E6E0D6]">
+      <div className="bg-[var(--card)] p-5 rounded-[20px] border border-[var(--line)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider block">
               Zorunlu Bitirme Değerlendirmesi
             </span>
-            <h3 className="text-lg font-bold text-[#1C1B19]">Ders Bitirme Sınavı</h3>
-            <p className="text-sm text-[#66635E] mt-0.5">
+            <h3 className="text-lg font-bold text-[var(--fg)]">Ders Bitirme Sınavı</h3>
+            <p className="text-sm text-[var(--muted)] mt-0.5">
               Diyafram, enstantane, ISO ve pozlama dengesini kapsayan {safeQuestions.length} soruluk resmi modül testi.
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-xs font-medium text-[#7A7670]">
-              Cevaplanan: <strong className="text-stone-900">{answeredCount}</strong> / {safeQuestions.length}
+            <span className="text-xs font-medium text-[var(--muted-2)]">
+              Cevaplanan: <strong className="text-[var(--fg)]">{answeredCount}</strong> / {safeQuestions.length}
             </span>
             {isSubmitted && (
               <button
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[16px] border border-stone-200 bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-700 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[16px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-2)] text-xs font-bold text-[var(--muted)] transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Tekrar Çöz
               </button>
@@ -95,7 +95,7 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
         <div
           className="p-6 sm:p-8 rounded-[24px] border-2 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm"
           style={{
-            background: `${result.percentage >= 70 ? CORRECT.bg : WRONG.bg}CC`,
+            background: result.percentage >= 70 ? CORRECT.bg : WRONG.bg,
             borderColor: result.percentage >= 70 ? CORRECT.border : WRONG.border,
             color: result.percentage >= 70 ? CORRECT.fg : WRONG.fg
           }}
@@ -128,9 +128,9 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
                 cameraAudio.playDialTick();
                 window.dispatchEvent(new CustomEvent('open-certificate-modal'));
               }}
-              className="shrink-0 px-5 py-3 rounded-[20px] bg-gradient-to-r from-[var(--accent)] to-[var(--accent)] text-stone-950 font-black text-xs sm:text-sm flex items-center gap-2 shadow-md hover:scale-105 transition-all cursor-pointer border border-[var(--accent)] animate-pulse"
+              className="shrink-0 px-5 py-3 rounded-[20px] bg-gradient-to-r from-[var(--accent)] to-[var(--accent)] text-[var(--fg)] font-black text-xs sm:text-sm flex items-center gap-2 shadow-md hover:scale-105 transition-all cursor-pointer border border-[var(--accent)] animate-pulse"
             >
-              <Award className="w-4 h-4 text-stone-950" />
+              <Award className="w-4 h-4 text-[var(--fg)]" />
               <span>Ustalık Sertifikasını Görüntüle</span>
             </button>
           )}
@@ -147,11 +147,11 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
           return (
             <div
               key={q.id}
-              className="bg-white border border-[#E6E0D6] rounded-[24px] p-6 sm:p-7 shadow-xs space-y-4"
+              className="bg-[var(--card)] border border-[var(--line)] rounded-[24px] p-6 sm:p-7 shadow-xs space-y-4"
             >
-              <div className="flex items-center justify-between border-b border-[#F2EEE7] pb-3 text-xs text-[#8A8680]">
+              <div className="flex items-center justify-between border-b border-[var(--line)] pb-3 text-xs text-[var(--muted-2)]">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-stone-900">SORU {qIndex + 1}</span>
+                  <span className="font-bold text-[var(--fg)]">SORU {qIndex + 1}</span>
                 </div>
                 {isSubmitted && (
                   <span
@@ -165,7 +165,7 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
               </div>
 
               {/* Soru Metni */}
-              <h4 className="font-bold text-base text-[#1C1B19] leading-relaxed">{q.question}</h4>
+              <h4 className="font-bold text-base text-[var(--fg)] leading-relaxed">{q.question}</h4>
 
               {/* Seçenekler */}
               <div className="space-y-2">
@@ -173,7 +173,7 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
                   const isThisSelected = userAnswer === optIndex;
                   const isThisTheCorrectAnswer = optIndex === q.correctIndex;
 
-                  let style: React.CSSProperties = { background: '#FAF8F5', borderColor: '#E0DCD6', color: '#1C1B19' };
+                  let style: React.CSSProperties = { background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--fg)' };
 
                   if (isSubmitted) {
                     if (isThisTheCorrectAnswer) {
@@ -181,7 +181,7 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
                     } else if (isThisSelected) {
                       style = { background: WRONG.bg, borderColor: WRONG.border, color: WRONG.fg };
                     } else {
-                      style = { background: '#FAFAF9', borderColor: '#E7E5E4', opacity: 0.4 };
+                      style = { background: 'var(--surface)', borderColor: 'var(--line)', opacity: 0.4 };
                     }
                   } else if (isThisSelected) {
                     // Henüz gönderilmedi: doğru/yanlış değil, sadece nötr "seçili" durumu (modül aksanı).
@@ -209,7 +209,7 @@ export const FinalTestTab: React.FC<FinalTestTabProps> = ({ questions = [], onFi
 
               {/* Çözüm Açıklaması */}
               {showExplanations && q.explanation && (
-                <div className="p-3.5 rounded-[16px] bg-stone-50 border border-stone-200 text-xs text-stone-800 space-y-1">
+                <div className="p-3.5 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] text-xs text-[var(--fg)] space-y-1">
                   <span className="font-bold text-[var(--accent)] block">Eğitmen Açıklaması:</span>
                   <p className="leading-relaxed">{q.explanation}</p>
                 </div>

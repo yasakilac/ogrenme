@@ -46,7 +46,7 @@ const LettersTab: React.FC = () => {
   const [selected, setSelected] = useState<HangulLetter>(HANGUL_VOWELS[0]);
   const grid = (title: string, list: HangulLetter[]) => (
     <div className="flex flex-col gap-2">
-      <h3 className="text-sm font-bold" style={{ color: '#5C574F' }}>
+      <h3 className="text-sm font-bold" style={{ color: 'var(--muted)' }}>
         {title}
       </h3>
       <div className="grid grid-cols-5 gap-2">
@@ -62,7 +62,7 @@ const LettersTab: React.FC = () => {
               style={
                 active
                   ? { background: 'var(--accent)', color: '#FFFFFF' }
-                  : { background: '#FFFFFF', border: '1px solid #E6E0D6', color: '#1C1B19' }
+                  : { background: 'var(--card)', border: '1px solid var(--line)', color: 'var(--fg)' }
               }
             >
               <span className="text-2xl font-bold leading-none">{l.char}</span>
@@ -77,7 +77,7 @@ const LettersTab: React.FC = () => {
   return (
     <div className="flex flex-col gap-4">
       <TopicHeader icon={Grid3X3} eyebrow="Temel 24 harf" title="Hangul harfleri" />
-      <div className="rounded-[24px] bg-white border border-[#E6E0D6] p-4 flex gap-4 items-start">
+      <div className="rounded-[24px] bg-[var(--card)] border border-[var(--line)] p-4 flex gap-4 items-start">
         <div
           className="w-24 h-24 rounded-[20px] flex items-center justify-center shrink-0 text-6xl font-bold"
           style={{ background: 'var(--accent-light)', color: 'var(--accent)' }}
@@ -88,7 +88,7 @@ const LettersTab: React.FC = () => {
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="font-display text-xl font-extrabold">{selected.romaja}</p>
-              <p className="text-xs font-semibold" style={{ color: '#6B665E' }}>
+              <p className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>
                 {selected.kind === 'ünsüz' ? 'Ünsüz' : 'Ünlü'} · {selected.name}
               </p>
             </div>
@@ -98,7 +98,7 @@ const LettersTab: React.FC = () => {
           <p className="text-sm leading-snug font-semibold" style={{ color: 'var(--accent)' }}>
             {selected.mnemonic}
           </p>
-          <p className="text-sm" style={{ color: '#5C574F' }}>
+          <p className="text-sm" style={{ color: 'var(--muted)' }}>
             Örnek: <span className="font-bold">{selected.example.word}</span> ({selected.example.romaja}), {selected.example.meaningTr}
           </p>
         </div>
@@ -128,7 +128,7 @@ const BuilderTab: React.FC = () => {
           style={
             l.id === current.id
               ? { background: 'var(--accent)', color: '#FFFFFF' }
-              : { background: '#FFFFFF', border: '1px solid #E6E0D6' }
+              : { background: 'var(--card)', border: '1px solid var(--line)' }
           }
         >
           {l.char}
@@ -140,8 +140,8 @@ const BuilderTab: React.FC = () => {
   return (
     <div className="flex flex-col gap-4">
       <TopicHeader icon={Blocks} eyebrow="Harfleri birleştir" title="Hece kur" />
-      <div className="rounded-[24px] bg-white border border-[#E6E0D6] p-5 flex flex-col items-center gap-2">
-        <div className="flex items-center gap-3 text-2xl font-bold" style={{ color: '#5C574F' }}>
+      <div className="rounded-[24px] bg-[var(--card)] border border-[var(--line)] p-5 flex flex-col items-center gap-2">
+        <div className="flex items-center gap-3 text-2xl font-bold" style={{ color: 'var(--muted)' }}>
           <span>{c.char}</span>+<span>{v.char}</span>=
         </div>
         <div
@@ -154,17 +154,17 @@ const BuilderTab: React.FC = () => {
           <span className="font-display text-2xl font-extrabold">{romaja}</span>
           <SpeakButton text={syllable} />
         </div>
-        <p className="text-xs font-semibold text-center" style={{ color: '#6B665E' }}>
+        <p className="text-xs font-semibold text-center" style={{ color: 'var(--muted)' }}>
           {['ㅗ', 'ㅛ', 'ㅜ', 'ㅠ', 'ㅡ'].includes(v.char) ? 'Yatık ünlü ünsüzün altına yazılır.' : 'Dik ünlü ünsüzün sağına yazılır.'}
           {c.id === 'ng' ? ' Baştaki ㅇ okunmaz.' : ''}
         </p>
       </div>
       <div className="flex flex-col gap-2">
-        <h3 className="text-sm font-bold" style={{ color: '#5C574F' }}>
+        <h3 className="text-sm font-bold" style={{ color: 'var(--muted)' }}>
           Ünsüz seç
         </h3>
         {row(HANGUL_CONSONANTS, c, setC)}
-        <h3 className="text-sm font-bold mt-1" style={{ color: '#5C574F' }}>
+        <h3 className="text-sm font-bold mt-1" style={{ color: 'var(--muted)' }}>
           Ünlü seç
         </h3>
         {row(HANGUL_VOWELS, v, setV)}
@@ -179,7 +179,7 @@ const WordsTab: React.FC = () => {
   return (
     <div className="flex flex-col gap-4">
       <TopicHeader icon={BookOpen} eyebrow="İlk kelimeler" title="Kelime kartları" />
-      <p className="text-sm font-semibold" style={{ color: '#5C574F' }}>
+      <p className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>
         Önce okumayı dene, sonra kartı çevir.
       </p>
       <div className="grid grid-cols-2 gap-2.5">
@@ -197,7 +197,7 @@ const WordsTab: React.FC = () => {
               style={
                 open
                   ? { background: 'var(--accent-light)', border: '1px solid var(--accent)' }
-                  : { background: '#FFFFFF', border: '1px solid #E6E0D6' }
+                  : { background: 'var(--card)', border: '1px solid var(--line)' }
               }
             >
               <span className="text-2xl font-bold">{w.word}</span>
@@ -209,7 +209,7 @@ const WordsTab: React.FC = () => {
                   <span className="text-sm font-semibold">{w.meaningTr}</span>
                 </>
               ) : (
-                <span className="text-xs font-semibold" style={{ color: '#6B665E' }}>
+                <span className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>
                   Çevirmek için dokun
                 </span>
               )}
@@ -268,7 +268,7 @@ const TestTab: React.FC = () => {
     return (
       <div className="flex flex-col gap-4">
         <TopicHeader icon={ListChecks} eyebrow="Sonuç" title="Bitirme testi" />
-        <div className="rounded-[24px] bg-white border border-[#E6E0D6] p-6 text-center flex flex-col gap-2">
+        <div className="rounded-[24px] bg-[var(--card)] border border-[var(--line)] p-6 text-center flex flex-col gap-2">
           <p className="font-display text-4xl font-extrabold" style={{ color: 'var(--accent)' }}>
             %{percent}
           </p>
@@ -284,7 +284,7 @@ const TestTab: React.FC = () => {
             setScore(0);
           }}
           className="h-14 rounded-[18px] font-bold text-sm text-white flex items-center justify-center gap-2"
-          style={{ background: '#1C1B19' }}
+          style={{ background: 'var(--btn-ink)' }}
         >
           <RotateCcw className="w-5 h-5" />
           Testi yeniden çöz

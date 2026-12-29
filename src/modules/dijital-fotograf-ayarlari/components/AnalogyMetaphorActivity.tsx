@@ -14,7 +14,7 @@ interface AnalogyMetaphorActivityProps {
   onScoreUpdate?: (points: number) => void;
 }
 
-const IDLE = { bg: '#FFFFFF', border: '#E6E0D6', fg: '#1C1B19' };
+const IDLE = { bg: '#FFFFFF', border: 'var(--line)', fg: '#1C1B19' };
 const DARK = '#1F2A44';
 const BUCKET_LABELS = METAPHOR_DATA.elements.map((el) => el.concept.split(' (')[0]);
 const BUCKET_ICONS = [Aperture, Timer, Box] as const;
@@ -79,7 +79,7 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
   return (
     <div className="space-y-4">
       {/* Alt Sekmeler */}
-      <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-[18px]" style={{ background: '#EDE6DB' }}>
+      <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-[18px]" style={{ background: 'var(--surface-2)' }}>
         {([
           ['metaphor', 'Su Kovası'],
           ['analogy', 'Benzetme'],
@@ -100,7 +100,7 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
       {/* 1. Su Kovası ve Musluk Metaforu — etkileşimli simülasyon */}
       {activeSubTab === 'metaphor' && (
         <div className="space-y-3">
-          <p className="text-xs leading-relaxed" style={{ color: '#6B665E' }}>
+          <p className="text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
             {METAPHOR_DATA.description}
           </p>
 
@@ -138,7 +138,7 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
 
           <div className="flex flex-col gap-2.5">
             {bucketRows.map(({ key, label, Icon, value }) => (
-              <div key={key} className="h-16 rounded-[20px] bg-white flex items-center gap-2.5 pl-3.5 pr-2" style={{ border: '1px solid #E6E0D6' }}>
+              <div key={key} className="h-16 rounded-[20px] bg-[var(--card)] flex items-center gap-2.5 pl-3.5 pr-2" style={{ border: '1px solid var(--line)' }}>
                 <Icon className="w-6 h-6 shrink-0" style={{ color: 'var(--accent)' }} />
                 <span className="flex-grow font-extrabold text-[15px]">{label}</span>
                 <button
@@ -146,7 +146,7 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
                   onClick={setLevel(key, -1)}
                   aria-label={`${label} azalt`}
                   className="w-11 h-11 rounded-[14px] font-extrabold text-xl"
-                  style={{ border: '1px solid #E6E0D6', background: '#F7F4EE', color: '#1C1B19' }}
+                  style={{ border: '1px solid var(--line)', background: 'var(--app-bg)', color: 'var(--fg)' }}
                 >
                   −
                 </button>
@@ -160,7 +160,7 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
                   onClick={setLevel(key, 1)}
                   aria-label={`${label} artır`}
                   className="w-11 h-11 rounded-[14px] font-extrabold text-xl"
-                  style={{ border: '1px solid #E6E0D6', background: '#F7F4EE', color: '#1C1B19' }}
+                  style={{ border: '1px solid var(--line)', background: 'var(--app-bg)', color: 'var(--fg)' }}
                 >
                   +
                 </button>
@@ -173,7 +173,7 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
             onClick={() => setLevels({ a: 1, s: 1, i: 1 })}
             aria-label="Baştan"
             className="w-full h-14 rounded-[18px] border-none flex items-center justify-center gap-2 font-bold text-sm"
-            style={{ background: '#1C1B19', color: '#FFFFFF' }}
+            style={{ background: 'var(--btn-ink)', color: '#FFFFFF' }}
           >
             <RotateCcw className="w-5 h-5" />
             Baştan
@@ -184,26 +184,26 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
       {/* 2. Analoji Tamamlama */}
       {activeSubTab === 'analogy' && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between text-xs font-bold" style={{ color: '#6B665E' }}>
+          <div className="flex items-center justify-between text-xs font-bold" style={{ color: 'var(--muted)' }}>
             <span>Analoji {analogyIndex + 1} / {ANALOGY_ITEMS.length}</span>
           </div>
 
           <div className="grid gap-2.5 items-center" style={{ gridTemplateColumns: '1fr 32px 1fr' }}>
-            <div className="h-[120px] rounded-[24px] flex flex-col items-center justify-center gap-2 px-2 text-center" style={{ background: 'var(--accent-light)', border: '1px solid #E6E0D6' }}>
+            <div className="h-[120px] rounded-[24px] flex flex-col items-center justify-center gap-2 px-2 text-center" style={{ background: 'var(--accent-light)', border: '1px solid var(--line)' }}>
               <Lightbulb className="w-9 h-9" style={{ color: 'var(--accent)' }} />
               <span className="font-extrabold text-[13px] leading-tight">{currentAnalogy.premiseA}</span>
             </div>
-            <ArrowRight className="w-7 h-7 mx-auto" style={{ color: '#6B665E' }} />
-            <div className="h-[120px] rounded-[24px] flex flex-col items-center justify-center gap-2 px-2 text-center bg-white" style={{ border: '1px solid #E6E0D6' }}>
-              <Network className="w-9 h-9" style={{ color: '#1C1B19' }} />
+            <ArrowRight className="w-7 h-7 mx-auto" style={{ color: 'var(--muted)' }} />
+            <div className="h-[120px] rounded-[24px] flex flex-col items-center justify-center gap-2 px-2 text-center bg-[var(--card)]" style={{ border: '1px solid var(--line)' }}>
+              <Network className="w-9 h-9" style={{ color: 'var(--fg)' }} />
               <span className="font-extrabold text-[13px] leading-tight">{currentAnalogy.premiseB}</span>
             </div>
 
-            <div className="h-[120px] rounded-[24px] flex flex-col items-center justify-center gap-2 px-2 text-center" style={{ background: 'var(--accent-light)', border: '1px solid #E6E0D6' }}>
+            <div className="h-[120px] rounded-[24px] flex flex-col items-center justify-center gap-2 px-2 text-center" style={{ background: 'var(--accent-light)', border: '1px solid var(--line)' }}>
               <Lightbulb className="w-9 h-9" style={{ color: 'var(--accent)' }} />
               <span className="font-extrabold text-[13px] leading-tight">{currentAnalogy.targetC}</span>
             </div>
-            <ArrowRight className="w-7 h-7 mx-auto" style={{ color: '#6B665E' }} />
+            <ArrowRight className="w-7 h-7 mx-auto" style={{ color: 'var(--muted)' }} />
             <div
               className="h-[120px] rounded-[24px] flex flex-col items-center justify-center gap-1 px-2 text-center"
               style={{
@@ -216,7 +216,7 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
                   {analogyResult.choice}
                 </span>
               ) : (
-                <span className="font-display font-extrabold text-4xl" style={{ color: '#8C857B' }}>
+                <span className="font-display font-extrabold text-4xl" style={{ color: 'var(--muted-2)' }}>
                   ?
                 </span>
               )}
@@ -250,7 +250,7 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
       {/* 3. Semantik Ağ / Webbing */}
       {activeSubTab === 'webbing' && (
         <div className="space-y-4">
-          <span className="text-xs font-bold block" style={{ color: '#6B665E' }}>
+          <span className="text-xs font-bold block" style={{ color: 'var(--muted)' }}>
             Kavram düğümlerine dokunarak ilişkileri inceleyin:
           </span>
           <div className="grid grid-cols-2 gap-2.5">
@@ -280,20 +280,20 @@ export const AnalogyMetaphorActivity: React.FC<AnalogyMetaphorActivityProps> = (
             })}
           </div>
 
-          <div className="rounded-[24px] p-5 flex flex-col gap-3" style={{ background: '#FAF8F5', border: '1px solid #E6E0D6' }}>
+          <div className="rounded-[24px] p-5 flex flex-col gap-3" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
             <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
               Seçili düğüm
             </span>
             <h3 className="font-display text-xl font-extrabold">{selectedNode.label}</h3>
-            <p className="text-sm leading-relaxed" style={{ color: '#6B665E' }}>{selectedNode.description}</p>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{selectedNode.description}</p>
 
-            <div className="pt-3 space-y-1.5" style={{ borderTop: '1px solid #E6E0D6' }}>
+            <div className="pt-3 space-y-1.5" style={{ borderTop: '1px solid var(--line)' }}>
               {SEMANTIC_MAP_DATA.links
                 .filter((l) => l.source === selectedNode.id || l.target === selectedNode.id)
                 .map((l, idx) => (
-                  <div key={idx} className="p-2.5 rounded-xl bg-white flex items-center justify-between text-xs" style={{ border: '1px solid #E6E0D6' }}>
+                  <div key={idx} className="p-2.5 rounded-xl bg-[var(--card)] flex items-center justify-between text-xs" style={{ border: '1px solid var(--line)' }}>
                     <span className="font-bold" style={{ color: 'var(--accent)' }}>{l.relationship}</span>
-                    <span style={{ color: '#6B665E' }}>{l.source} ↔ {l.target}</span>
+                    <span style={{ color: 'var(--muted)' }}>{l.source} ↔ {l.target}</span>
                   </div>
                 ))}
             </div>
