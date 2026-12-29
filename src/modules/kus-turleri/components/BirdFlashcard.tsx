@@ -69,7 +69,7 @@ export const BirdFlashcard: React.FC<BirdFlashcardProps> = ({
     <div className="space-y-4">
       {/* Üst Kontrol Çubuğu: Kategori Filtresi + Görünüm Değiştirici */}
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-1 p-1 rounded-[16px] overflow-x-auto max-w-full" style={{ background: '#EDE6DB' }}>
+        <div className="flex items-center gap-1 p-1 rounded-[16px] overflow-x-auto max-w-full" style={{ background: 'var(--surface-2)' }}>
           {categories.map((cat) => (
             <button
               key={cat}
@@ -86,12 +86,12 @@ export const BirdFlashcard: React.FC<BirdFlashcardProps> = ({
           ))}
         </div>
 
-        <div className="flex items-center gap-1 p-1 rounded-[16px]" style={{ background: '#EDE6DB' }}>
+        <div className="flex items-center gap-1 p-1 rounded-[16px]" style={{ background: 'var(--surface-2)' }}>
           <button
             id="view-mode-card-btn"
             onClick={() => setViewMode('card')}
             title="Kart Görünümü"
-            style={{ background: viewMode === 'card' ? '#FFFFFF' : 'transparent', color: '#1C1B19' }}
+            style={{ background: viewMode === 'card' ? '#FFFFFF' : 'transparent', color: 'var(--fg)' }}
             className="p-1.5 rounded-[12px] transition-all"
           >
             <CreditCard className="w-4 h-4" />
@@ -100,7 +100,7 @@ export const BirdFlashcard: React.FC<BirdFlashcardProps> = ({
             id="view-mode-grid-btn"
             onClick={() => setViewMode('grid')}
             title="Galeri Izgarası"
-            style={{ background: viewMode === 'grid' ? '#FFFFFF' : 'transparent', color: '#1C1B19' }}
+            style={{ background: viewMode === 'grid' ? '#FFFFFF' : 'transparent', color: 'var(--fg)' }}
             className="p-1.5 rounded-[12px] transition-all"
           >
             <LayoutGrid className="w-4 h-4" />
@@ -111,12 +111,12 @@ export const BirdFlashcard: React.FC<BirdFlashcardProps> = ({
       {/* ================= GÖRÜNÜM 1: ODAK KARTI ================= */}
       {viewMode === 'card' && currentBird && (
         <div className="space-y-3">
-          <span className="text-sm font-bold block" style={{ color: '#6B665E' }}>
+          <span className="text-sm font-bold block" style={{ color: 'var(--muted)' }}>
             Kart {currentIndex + 1} / {filteredBirds.length}
           </span>
 
-          <div className="rounded-[28px] bg-white overflow-hidden" style={{ border: '1px solid #E6E0D6' }}>
-            <div className="relative aspect-[4/3] w-full" style={{ background: '#F7F4EE' }}>
+          <div className="rounded-[28px] bg-[var(--card)] overflow-hidden" style={{ border: '1px solid var(--line)' }}>
+            <div className="relative aspect-[4/3] w-full" style={{ background: 'var(--app-bg)' }}>
               <BirdPhoto
                 src={currentBird.imageUrl}
                 fallbackSrc={currentBird.fallbackImageUrl}
@@ -152,34 +152,34 @@ export const BirdFlashcard: React.FC<BirdFlashcardProps> = ({
 
             <div className="p-5 space-y-3">
               <div>
-                <h3 className="font-display text-2xl font-extrabold" style={{ color: '#1C1B19' }}>
+                <h3 className="font-display text-2xl font-extrabold" style={{ color: 'var(--fg)' }}>
                   {currentBird.name}
                 </h3>
-                <p className="text-xs italic mt-0.5" style={{ color: '#6B665E' }}>
+                <p className="text-xs italic mt-0.5" style={{ color: 'var(--muted)' }}>
                   {currentBird.scientificName} • {currentBird.family}
                 </p>
               </div>
 
               <div className="space-y-2 text-xs">
-                <div className="flex items-center gap-2.5 p-2.5 rounded-[16px]" style={{ background: '#FAF8F5', border: '1px solid #E6E0D6' }}>
+                <div className="flex items-center gap-2.5 p-2.5 rounded-[16px]" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
                   <Utensils className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
                   <div>
-                    <span className="block text-[10px] uppercase font-bold tracking-wider" style={{ color: '#6B665E' }}>Gaga & Beslenme</span>
-                    <span className="font-bold" style={{ color: '#1C1B19' }}>{currentBird.beakType}</span>
-                    <span className="block text-[11px]" style={{ color: '#6B665E' }}>{currentBird.diet}</span>
+                    <span className="block text-[10px] uppercase font-bold tracking-wider" style={{ color: 'var(--muted)' }}>Gaga & Beslenme</span>
+                    <span className="font-bold" style={{ color: 'var(--fg)' }}>{currentBird.beakType}</span>
+                    <span className="block text-[11px]" style={{ color: 'var(--muted)' }}>{currentBird.diet}</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5 p-2.5 rounded-[16px]" style={{ background: '#FAF8F5', border: '1px solid #E6E0D6' }}>
+                <div className="flex items-center gap-2.5 p-2.5 rounded-[16px]" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
                   <MapPin className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
                   <div>
-                    <span className="block text-[10px] uppercase font-bold tracking-wider" style={{ color: '#6B665E' }}>Yaşam Alanı</span>
-                    <span className="font-bold" style={{ color: '#1C1B19' }}>{currentBird.habitat}</span>
+                    <span className="block text-[10px] uppercase font-bold tracking-wider" style={{ color: 'var(--muted)' }}>Yaşam Alanı</span>
+                    <span className="font-bold" style={{ color: 'var(--fg)' }}>{currentBird.habitat}</span>
                   </div>
                 </div>
 
-                <p className="p-2.5 rounded-[16px] leading-relaxed" style={{ background: '#FAF8F5', border: '1px solid #E6E0D6', color: '#6B665E' }}>
-                  <strong style={{ color: '#1C1B19' }}>Öne Çıkan:</strong> {currentBird.features[0]}
+                <p className="p-2.5 rounded-[16px] leading-relaxed" style={{ background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--muted)' }}>
+                  <strong style={{ color: 'var(--fg)' }}>Öne Çıkan:</strong> {currentBird.features[0]}
                 </p>
               </div>
 
@@ -205,9 +205,9 @@ export const BirdFlashcard: React.FC<BirdFlashcardProps> = ({
               onClick={handlePrev}
               aria-label="Önceki kuş"
               className="w-10 h-10 rounded-[14px] flex items-center justify-center shrink-0"
-              style={{ background: '#FFFFFF', border: '1px solid #E6E0D6' }}
+              style={{ background: 'var(--card)', border: '1px solid var(--line)' }}
             >
-              <ChevronLeft className="w-4 h-4" style={{ color: '#1C1B19' }} />
+              <ChevronLeft className="w-4 h-4" style={{ color: 'var(--fg)' }} />
             </button>
 
             <div className="flex items-center gap-1.5 overflow-x-auto py-1 px-1 max-w-[65%]">
@@ -250,9 +250,9 @@ export const BirdFlashcard: React.FC<BirdFlashcardProps> = ({
               onClick={handleNext}
               aria-label="Sonraki kuş"
               className="w-10 h-10 rounded-[14px] flex items-center justify-center shrink-0"
-              style={{ background: '#FFFFFF', border: '1px solid #E6E0D6' }}
+              style={{ background: 'var(--card)', border: '1px solid var(--line)' }}
             >
-              <ChevronRight className="w-4 h-4" style={{ color: '#1C1B19' }} />
+              <ChevronRight className="w-4 h-4" style={{ color: 'var(--fg)' }} />
             </button>
           </div>
 
@@ -292,9 +292,9 @@ export const BirdFlashcard: React.FC<BirdFlashcardProps> = ({
                 id={`grid-bird-${b.id}`}
                 onClick={() => onOpenDetails && onOpenDetails(b)}
                 className="cursor-pointer rounded-[20px] overflow-hidden flex flex-col"
-                style={{ background: '#FFFFFF', border: '1px solid #E6E0D6' }}
+                style={{ background: 'var(--card)', border: '1px solid var(--line)' }}
               >
-                <div className="relative aspect-square w-full" style={{ background: '#F7F4EE' }}>
+                <div className="relative aspect-square w-full" style={{ background: 'var(--app-bg)' }}>
                   <BirdPhoto
                     src={b.imageUrl}
                     fallbackSrc={b.fallbackImageUrl}
@@ -314,8 +314,8 @@ export const BirdFlashcard: React.FC<BirdFlashcardProps> = ({
 
                 <div className="p-3 flex flex-col justify-between grow gap-2">
                   <div>
-                    <h4 className="font-bold text-sm truncate" style={{ color: '#1C1B19' }}>{b.name}</h4>
-                    <p className="text-[11px] truncate" style={{ color: '#6B665E' }}>{b.beakType}</p>
+                    <h4 className="font-bold text-sm truncate" style={{ color: 'var(--fg)' }}>{b.name}</h4>
+                    <p className="text-[11px] truncate" style={{ color: 'var(--muted)' }}>{b.beakType}</p>
                   </div>
 
                   <button

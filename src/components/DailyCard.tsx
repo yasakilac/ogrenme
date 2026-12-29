@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Check, Sun, RotateCcw } from 'lucide-react';
 import type { UserProgressData } from '../types';
 import { getTodayEntries, getWeekStrip, getTotalLearned, shortDayName } from '../lib/daily';
+import { themedAccent } from '../lib/theme';
 
 interface DailyCardProps {
   progress: UserProgressData;
@@ -52,7 +53,7 @@ export const DailyCard: React.FC<DailyCardProps> = ({ progress, onStart }) => {
 
       <ul className="flex flex-col gap-2">
         {entries.map((e) => {
-          const accent = e.module.meta.accent ?? { color: '#1C1B19', light: '#EFEBE4' };
+          const accent = themedAccent(e.module.meta.accent);
           const Icon = e.module.meta.icon;
           return (
             <li key={e.module.meta.id}>

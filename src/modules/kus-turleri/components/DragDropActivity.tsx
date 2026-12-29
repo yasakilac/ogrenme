@@ -193,11 +193,11 @@ export const DragDropActivity: React.FC = () => {
     <div className="space-y-4">
       {/* Mod Seçimi + İlerleme */}
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1 p-1 rounded-[16px]" style={{ background: '#EDE6DB' }}>
+        <div className="flex items-center gap-1 p-1 rounded-[16px]" style={{ background: 'var(--surface-2)' }}>
           <button
             id="btn-mode-habitat"
             onClick={() => switchMode('habitat')}
-            style={{ background: activeMode === 'habitat' ? '#FFFFFF' : 'transparent', color: '#1C1B19' }}
+            style={{ background: activeMode === 'habitat' ? '#FFFFFF' : 'transparent', color: 'var(--fg)' }}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] text-xs font-bold transition-all"
           >
             <Layers className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
@@ -206,7 +206,7 @@ export const DragDropActivity: React.FC = () => {
           <button
             id="btn-mode-diet"
             onClick={() => switchMode('diet')}
-            style={{ background: activeMode === 'diet' ? '#FFFFFF' : 'transparent', color: '#1C1B19' }}
+            style={{ background: activeMode === 'diet' ? '#FFFFFF' : 'transparent', color: 'var(--fg)' }}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-[12px] text-xs font-bold transition-all"
           >
             <Utensils className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
@@ -226,9 +226,9 @@ export const DragDropActivity: React.FC = () => {
       )}
 
       {/* Kuş Havuzu */}
-      <div className="rounded-[22px] p-3 flex flex-wrap gap-2 min-h-[76px] content-start" style={{ background: '#EDE6DB' }}>
+      <div className="rounded-[22px] p-3 flex flex-wrap gap-2 min-h-[76px] content-start" style={{ background: 'var(--surface-2)' }}>
         {unplacedBirds.length === 0 ? (
-          <span className="text-xs font-semibold m-auto" style={{ color: '#8C857B' }}>Tüm kuşlar yerleştirildi</span>
+          <span className="text-xs font-semibold m-auto" style={{ color: 'var(--muted-2)' }}>Tüm kuşlar yerleştirildi</span>
         ) : (
           unplacedBirds.map((bird) => {
             const isSelected = selectedBirdId === bird.id;
@@ -299,17 +299,17 @@ export const DragDropActivity: React.FC = () => {
                 {placedBird ? (
                   <Check className="w-5 h-5 shrink-0" strokeWidth={3} style={{ color: CORRECT.border }} />
                 ) : (
-                  <span className="text-[10px] font-bold px-2 py-1 rounded-[10px] shrink-0" style={{ background: '#F7F4EE', color: '#8C857B' }}>Boş</span>
+                  <span className="text-[10px] font-bold px-2 py-1 rounded-[10px] shrink-0" style={{ background: 'var(--app-bg)', color: 'var(--muted-2)' }}>Boş</span>
                 )}
               </div>
 
               {placedBird && (
-                <div className="mt-2.5 p-2 rounded-[16px] bg-white flex items-center justify-between gap-2" style={{ border: `1px solid ${CORRECT.border}` }}>
+                <div className="mt-2.5 p-2 rounded-[16px] bg-[var(--card)] flex items-center justify-between gap-2" style={{ border: `1px solid ${CORRECT.border}` }}>
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="w-9 h-9 rounded-[12px] overflow-hidden shrink-0">
                       <BirdPhoto src={placedBird.imageUrl} fallbackSrc={placedBird.fallbackImageUrl} alt={placedBird.name} birdId={placedBird.id} aspectRatio="square" />
                     </div>
-                    <span className="text-xs font-bold truncate" style={{ color: '#1C1B19' }}>{placedBird.name}</span>
+                    <span className="text-xs font-bold truncate" style={{ color: 'var(--fg)' }}>{placedBird.name}</span>
                   </div>
                   <button
                     type="button"
@@ -338,7 +338,7 @@ export const DragDropActivity: React.FC = () => {
         type="button"
         onClick={handleReset}
         className="w-full h-12 rounded-[16px] flex items-center justify-center gap-2 font-bold text-sm"
-        style={{ background: '#FFFFFF', border: '1px solid #E6E0D6', color: '#1C1B19' }}
+        style={{ background: 'var(--card)', border: '1px solid var(--line)', color: 'var(--fg)' }}
       >
         <RotateCcw className="w-4 h-4" />
         <span>Baştan Başla</span>

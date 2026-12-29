@@ -17,7 +17,7 @@ interface ModuleTopBarProps {
   moduleGlyph?: string;
 }
 
-const iconBtn = 'w-11 h-11 rounded-[14px] flex items-center justify-center shrink-0 border transition-transform active:scale-95';
+const iconBtn = 'w-11 h-11 rounded-[14px] flex items-center justify-center shrink-0 transition-transform active:translate-y-0.5';
 
 export const ModuleTopBar: React.FC<ModuleTopBarProps> = ({
   onBack,
@@ -35,13 +35,13 @@ export const ModuleTopBar: React.FC<ModuleTopBarProps> = ({
         type="button"
         onClick={onBack}
         aria-label="Geri"
-        className={`${iconBtn} bg-white border-[#E6E0D6]`}
+        className={`${iconBtn} chip-3d`}
       >
-        <ArrowLeft className="w-5 h-5" style={{ color: '#1C1B19' }} />
+        <ArrowLeft className="w-5 h-5" style={{ color: 'var(--fg)' }} />
       </button>
 
       {progressPercent !== undefined ? (
-        <div className="flex-grow h-2.5 rounded-full" style={{ background: '#EDE6DB' }}>
+        <div className="flex-grow h-2.5 rounded-full" style={{ background: 'var(--surface-2)' }}>
           <div
             className="h-2.5 rounded-full transition-all duration-300"
             style={{ width: `${Math.max(0, Math.min(100, progressPercent))}%`, background: accentColor }}
@@ -56,7 +56,7 @@ export const ModuleTopBar: React.FC<ModuleTopBarProps> = ({
           type="button"
           onClick={onBack}
           aria-label="Modül ana sayfası"
-          className={`${iconBtn} border-transparent`}
+          className={iconBtn}
           style={{ background: accentLight }}
         >
           {ModuleIcon ? (
@@ -73,9 +73,9 @@ export const ModuleTopBar: React.FC<ModuleTopBarProps> = ({
         type="button"
         onClick={onHome}
         aria-label="Ana sayfa"
-        className={`${iconBtn} bg-white border-[#E6E0D6]`}
+        className={`${iconBtn} chip-3d`}
       >
-        <Home className="w-5 h-5" style={{ color: '#1C1B19' }} />
+        <Home className="w-5 h-5" style={{ color: 'var(--fg)' }} />
       </button>
     </nav>
   );

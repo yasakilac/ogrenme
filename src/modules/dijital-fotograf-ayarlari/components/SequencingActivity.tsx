@@ -66,13 +66,13 @@ export const SequencingActivity: React.FC<SequencingActivityProps> = ({ onScoreU
   return (
     <div className="space-y-4">
       <div>
-        <span className="text-sm font-bold block" style={{ color: '#6B665E' }}>
+        <span className="text-sm font-bold block" style={{ color: 'var(--muted)' }}>
           Sıralama {currentIndex + 1} / {SEQUENCE_ITEMS.length}
         </span>
-        <h2 className="font-display text-xl font-extrabold mt-0.5" style={{ color: '#1C1B19' }}>
+        <h2 className="font-display text-xl font-extrabold mt-0.5" style={{ color: 'var(--fg)' }}>
           {item.title}
         </h2>
-        <p className="text-sm mt-0.5" style={{ color: '#6B665E' }}>
+        <p className="text-sm mt-0.5" style={{ color: 'var(--muted)' }}>
           {item.instruction}
         </p>
       </div>
@@ -82,8 +82,8 @@ export const SequencingActivity: React.FC<SequencingActivityProps> = ({ onScoreU
           <Zap className="w-4 h-4" />
           Hızlı
         </span>
-        <ArrowUpDown className="w-4 h-4 rotate-90" style={{ color: '#8C857B' }} aria-hidden="true" />
-        <span className="flex items-center gap-1.5 text-sm font-extrabold" style={{ color: '#6B665E' }}>
+        <ArrowUpDown className="w-4 h-4 rotate-90" style={{ color: 'var(--muted-2)' }} aria-hidden="true" />
+        <span className="flex items-center gap-1.5 text-sm font-extrabold" style={{ color: 'var(--muted)' }}>
           Yavaş
           <Clock className="w-4 h-4" />
         </span>
@@ -114,7 +114,7 @@ export const SequencingActivity: React.FC<SequencingActivityProps> = ({ onScoreU
             >
               <span
                 className="w-10 h-10 rounded-[13px] flex items-center justify-center text-sm shrink-0"
-                style={{ background: '#EDE6DB', color: '#6B665E' }}
+                style={{ background: 'var(--surface-2)', color: 'var(--muted)' }}
               >
                 {slotIdx + 1}
               </span>
@@ -128,14 +128,14 @@ export const SequencingActivity: React.FC<SequencingActivityProps> = ({ onScoreU
 
       <div
         className="min-h-[76px] rounded-[22px] p-3 flex flex-wrap gap-2 content-start"
-        style={{ background: '#EDE6DB' }}
+        style={{ background: 'var(--surface-2)' }}
       >
         {pool.map((it) => (
           <button
             key={it.id}
             type="button"
             onClick={() => handlePut(it)}
-            style={{ background: '#FFFFFF', border: '1px solid #E6E0D6', color: '#1C1B19' }}
+            style={{ background: 'var(--card)', border: '1px solid var(--line)', color: 'var(--fg)' }}
             className="h-[52px] px-4 rounded-[16px] font-extrabold text-base"
           >
             {it.label}
@@ -150,9 +150,9 @@ export const SequencingActivity: React.FC<SequencingActivityProps> = ({ onScoreU
             onClick={handleReset}
             aria-label="Baştan"
             className="w-14 h-14 rounded-[18px] flex items-center justify-center shrink-0"
-            style={{ background: '#FFFFFF', border: '1px solid #E6E0D6' }}
+            style={{ background: 'var(--card)', border: '1px solid var(--line)' }}
           >
-            <RotateCcw className="w-5 h-5" style={{ color: '#1C1B19' }} />
+            <RotateCcw className="w-5 h-5" style={{ color: 'var(--fg)' }} />
           </button>
           <PrimaryButton onClick={handleCheckOrder} icon={Check} disabled={!done} className="flex-grow">
             Kontrol
@@ -165,5 +165,5 @@ export const SequencingActivity: React.FC<SequencingActivityProps> = ({ onScoreU
   );
 };
 
-const IDLE_EMPTY = { bg: 'transparent', border: '#DDD5C8', fg: '#1C1B19' };
-const IDLE_FILLED = { bg: '#FFFFFF', border: '#E6E0D6', fg: '#1C1B19' };
+const IDLE_EMPTY = { bg: 'transparent', border: 'var(--line)', fg: '#1C1B19' };
+const IDLE_FILLED = { bg: '#FFFFFF', border: 'var(--line)', fg: '#1C1B19' };

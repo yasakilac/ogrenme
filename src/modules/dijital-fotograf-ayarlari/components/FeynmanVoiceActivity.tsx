@@ -107,7 +107,7 @@ export const FeynmanVoiceActivity: React.FC<FeynmanVoiceActivityProps> = ({ onSc
 
   return (
     <div className="space-y-4">
-      <div className="rounded-[24px] bg-white p-4.5 flex items-center gap-3.5" style={{ border: '1px solid #E6E0D6' }}>
+      <div className="rounded-[24px] bg-[var(--card)] p-4.5 flex items-center gap-3.5" style={{ border: '1px solid var(--line)' }}>
         <div className="w-14 h-14 rounded-[18px] flex items-center justify-center shrink-0" style={{ background: DARK }}>
           <Mic className="w-[30px] h-[30px]" style={{ color: '#FCD34D' }} />
         </div>
@@ -141,7 +141,7 @@ export const FeynmanVoiceActivity: React.FC<FeynmanVoiceActivityProps> = ({ onSc
           className="w-[100px] h-[100px] rounded-full border-none flex items-center justify-center transition-shadow"
         >
           {isRecording ? (
-            <span className="block w-8 h-8 rounded-lg bg-white" />
+            <span className="block w-8 h-8 rounded-lg bg-[var(--card)]" />
           ) : (
             <Mic className="w-11 h-11" style={{ color: DARK }} />
           )}
@@ -169,7 +169,7 @@ export const FeynmanVoiceActivity: React.FC<FeynmanVoiceActivityProps> = ({ onSc
           type="button"
           onClick={handlePlayToggle}
           className="w-full h-12 rounded-[16px] flex items-center justify-center gap-2 font-bold text-sm"
-          style={{ background: '#FAF8F5', border: '1px solid #E6E0D6', color: '#1C1B19' }}
+          style={{ background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--fg)' }}
         >
           {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
           {isPlaying ? 'Durdur' : 'Kendi Sesimi Dinle'}
@@ -177,7 +177,7 @@ export const FeynmanVoiceActivity: React.FC<FeynmanVoiceActivityProps> = ({ onSc
       )}
 
       <div className="space-y-2.5">
-        <label className="text-xs font-bold uppercase tracking-wider block" style={{ color: '#6B665E' }}>
+        <label className="text-xs font-bold uppercase tracking-wider block" style={{ color: 'var(--muted)' }}>
           Anlatımınızda bu noktalara değindiniz mi? ({checkCount} / {rubricItems.length})
         </label>
         <div className="flex flex-col gap-2">
@@ -210,7 +210,7 @@ export const FeynmanVoiceActivity: React.FC<FeynmanVoiceActivityProps> = ({ onSc
           onClick={handleCompleteFeynman}
           disabled={checkCount < 3}
           className="w-full h-14 rounded-[18px] font-bold text-sm disabled:opacity-40 transition-all"
-          style={{ background: '#1C1B19', color: '#FFFFFF' }}
+          style={{ background: 'var(--btn-ink)', color: '#FFFFFF' }}
         >
           Anlatımımı Tamamla (+30 Puan)
         </button>

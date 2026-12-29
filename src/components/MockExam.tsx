@@ -244,7 +244,7 @@ export const MockExam: React.FC<MockExamProps> = ({ onExit, moduleId }) => {
 
   if (questions.length === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: '#1F2A44', color: '#FFFFFF' }}>
+      <div className="-mx-4 -mt-1 -mb-8 min-h-screen flex items-center justify-center" style={{ background: '#1F2A44', color: '#FFFFFF' }}>
         <div className="max-w-sm text-center py-16 space-y-4 px-6">
           <p className="text-sm" style={{ color: '#C7D0E4' }}>
             Henüz sınav havuzunda soru yok. Önce bir öğrenme alanını tamamlayın.
@@ -266,7 +266,7 @@ export const MockExam: React.FC<MockExamProps> = ({ onExit, moduleId }) => {
   const accentColor = activeModule?.meta.accent?.color ?? '#FCD34D';
 
   return (
-    <div className="min-h-screen" style={{ background: '#1F2A44', color: '#FFFFFF' }}>
+    <div className="-mx-4 -mt-1 -mb-8 min-h-screen" style={{ background: '#1F2A44', color: '#FFFFFF' }}>
       <div className="max-w-[480px] mx-auto">
         <nav className="h-16 px-4 flex items-center justify-between gap-2">
           <button
@@ -365,7 +365,7 @@ export const MockExam: React.FC<MockExamProps> = ({ onExit, moduleId }) => {
                     disabled={selectedIndex !== null || isHidden}
                     onClick={() => handleSelect(idx)}
                     style={{ background: bg, color: fg, border, opacity: isHidden ? 0.25 : 1 }}
-                    className="h-16 rounded-[20px] pl-2.5 pr-4 flex items-center gap-3.5 text-left font-bold text-[17px] transition-all active:scale-[0.99] disabled:active:scale-100"
+                    className="min-h-16 py-2.5 rounded-[20px] pl-2.5 pr-4 flex items-center gap-3.5 text-left font-bold text-[17px] leading-snug transition-all shadow-[0_4px_0_rgba(5,8,20,0.45)] active:translate-y-[3px] active:shadow-[0_1px_0_rgba(5,8,20,0.45)] disabled:active:translate-y-0"
                   >
                     <span
                       className="w-10 h-10 rounded-[13px] flex items-center justify-center font-extrabold text-base shrink-0"

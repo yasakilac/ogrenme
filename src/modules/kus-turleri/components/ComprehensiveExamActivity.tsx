@@ -443,9 +443,9 @@ export const ComprehensiveExamActivity: React.FC = () => {
 
   if (activeQuestions.length === 0 || !currentQuestion) {
     return (
-      <div className="p-8 text-center bg-white rounded-[24px] border border-stone-200">
+      <div className="p-8 text-center bg-[var(--card)] rounded-[24px] border border-[var(--line)]">
         <Sparkles className="w-8 h-8 text-[var(--accent)] animate-spin mx-auto mb-2" />
-        <p className="text-sm font-semibold text-stone-700">Soru havuzundan yeni sınav hazırlanıyor...</p>
+        <p className="text-sm font-semibold text-[var(--muted)]">Soru havuzundan yeni sınav hazırlanıyor...</p>
       </div>
     );
   }
@@ -453,24 +453,24 @@ export const ComprehensiveExamActivity: React.FC = () => {
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6 animate-fade-in">
       {/* Üst Bilgi Kartı */}
-      <div className="bg-white rounded-[24px] border border-stone-200/80 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[var(--card)] rounded-[24px] border border-stone-200/80 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="p-2 rounded-[16px] bg-[var(--accent)]/10 text-[var(--accent)]">
               <Trophy className="w-5 h-5" />
             </span>
-            <h2 className="font-display text-lg sm:text-xl font-bold text-stone-900">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[var(--fg)]">
               Kapsamlı Kuş Uzmanlığı Sınavı
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-stone-600">
+          <p className="text-xs sm:text-sm text-[var(--muted)]">
             Görsel, ses ve ekolojik bilgi soruları. Soru havuzundan rastgele 10 soru gelir; en az <strong className="text-[var(--accent)] font-bold">8 tanesini</strong> bilerek etkinliği tamamlayın.
           </p>
         </div>
 
         {/* İlerleme ve Hedef Rozeti */}
         <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
-          <div className="px-3 py-1.5 rounded-[16px] bg-stone-100 border border-stone-200 text-xs font-bold text-stone-700">
+          <div className="px-3 py-1.5 rounded-[16px] bg-[var(--surface)] border border-[var(--line)] text-xs font-bold text-[var(--muted)]">
             Soru {currentIndex + 1} / {activeQuestions.length}
           </div>
           <div className="px-3 py-1.5 rounded-[16px] bg-[var(--accent-light)] border border-[var(--accent)]/30 text-xs font-bold text-[var(--accent)] flex items-center gap-1">
@@ -481,7 +481,7 @@ export const ComprehensiveExamActivity: React.FC = () => {
       </div>
 
       {/* İlerleme Çubuğu */}
-      <div className="w-full bg-stone-100 h-2 rounded-full overflow-hidden">
+      <div className="w-full bg-[var(--surface)] h-2 rounded-full overflow-hidden">
         <div
           className="bg-[var(--accent)] h-full transition-all duration-300 rounded-full"
           style={{ width: `${((currentIndex + 1) / activeQuestions.length) * 100}%` }}
@@ -490,7 +490,7 @@ export const ComprehensiveExamActivity: React.FC = () => {
 
       {/* ===================== TEST SONUÇ EKRANI ===================== */}
       {isExamFinished ? (
-        <div className="bg-white rounded-[24px] border border-stone-200/80 p-6 sm:p-8 shadow-xs space-y-6 text-center animate-fade-in">
+        <div className="bg-[var(--card)] rounded-[24px] border border-stone-200/80 p-6 sm:p-8 shadow-xs space-y-6 text-center animate-fade-in">
           {/* Başarı veya Tekrar İkonu */}
           <div
             className="w-20 h-20 rounded-[24px] mx-auto flex items-center justify-center shadow-lg text-white"
@@ -500,10 +500,10 @@ export const ComprehensiveExamActivity: React.FC = () => {
           </div>
 
           <div className="space-y-2 max-w-lg mx-auto">
-            <h3 className="font-display text-2xl font-bold text-stone-900">
+            <h3 className="font-display text-2xl font-bold text-[var(--fg)]">
               {isPassed ? 'Tebrikler! Etkinliği Başarıyla Tamamladınız! 🎉' : 'Gelişmeye Devam! Tekrar Deneyin'}
             </h3>
-            <p className="text-sm text-stone-600">
+            <p className="text-sm text-[var(--muted)]">
               {isPassed
                 ? `10 sorudan tam ${correctAnswersCount} tanesini doğru cevapladınız (Asgari 8 doğru barajını aştınız). Türkiye'nin kuş türleri morfolojisi ve ekolojisinde uzmanlaştınız.`
                 : `10 sorudan ${correctAnswersCount} doğru yaptınız. Etkinliği tamamlamak için en az 8 doğru gereklidir. Soru havuzundan yeni sorularla hemen tekrar deneyebilirsiniz.`}
@@ -511,20 +511,20 @@ export const ComprehensiveExamActivity: React.FC = () => {
           </div>
 
           {/* Skor Kartı */}
-          <div className="inline-flex items-center gap-6 p-4 rounded-[20px] bg-stone-50 border border-stone-200 text-stone-800">
+          <div className="inline-flex items-center gap-6 p-4 rounded-[20px] bg-[var(--surface)] border border-[var(--line)] text-[var(--fg)]">
             <div>
-              <span className="text-2xl font-extrabold text-stone-900">{correctAnswersCount}</span>
-              <span className="text-xs text-stone-400 block">Doğru</span>
+              <span className="text-2xl font-extrabold text-[var(--fg)]">{correctAnswersCount}</span>
+              <span className="text-xs text-[var(--muted-2)] block">Doğru</span>
             </div>
-            <div className="w-px h-8 bg-stone-200"></div>
+            <div className="w-px h-8 bg-[var(--surface-2)]"></div>
             <div>
-              <span className="text-2xl font-extrabold text-stone-900">{10 - correctAnswersCount}</span>
-              <span className="text-xs text-stone-400 block">Yanlış</span>
+              <span className="text-2xl font-extrabold text-[var(--fg)]">{10 - correctAnswersCount}</span>
+              <span className="text-xs text-[var(--muted-2)] block">Yanlış</span>
             </div>
-            <div className="w-px h-8 bg-stone-200"></div>
+            <div className="w-px h-8 bg-[var(--surface-2)]"></div>
             <div>
               <span className="text-2xl font-extrabold text-[var(--accent)]">%{correctAnswersCount * 10}</span>
-              <span className="text-xs text-stone-400 block">Başarı</span>
+              <span className="text-xs text-[var(--muted-2)] block">Başarı</span>
             </div>
           </div>
 
@@ -541,8 +541,8 @@ export const ComprehensiveExamActivity: React.FC = () => {
           </div>
 
           {/* Sınavda Çıkan Soruların Özeti */}
-          <div className="mt-8 pt-6 border-t border-stone-100 text-left space-y-3">
-            <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider">
+          <div className="mt-8 pt-6 border-t border-[var(--line)] text-left space-y-3">
+            <h4 className="text-xs font-bold text-[var(--fg)] uppercase tracking-wider">
               Sınav Sorularının İncelenmesi
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -556,12 +556,12 @@ export const ComprehensiveExamActivity: React.FC = () => {
                     key={idx}
                     className="p-3.5 rounded-[20px] border text-xs space-y-1.5"
                     style={{
-                      background: `${isCorrect ? CORRECT.bg : WRONG.bg}99`,
-                      borderColor: `${isCorrect ? CORRECT.border : WRONG.border}4D`
+                      background: isCorrect ? CORRECT.bg : WRONG.bg,
+                      borderColor: isCorrect ? CORRECT.border : WRONG.border
                     }}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-stone-800">
+                      <span className="font-bold text-[var(--fg)]">
                         {idx + 1}. {bird?.name}
                       </span>
                       {isCorrect ? (
@@ -574,9 +574,9 @@ export const ComprehensiveExamActivity: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <p className="text-stone-600 line-clamp-2">{q.question}</p>
-                    <p className="text-[11px] text-stone-500 font-medium">
-                      Doğru: <strong className="text-stone-800">{q.options[q.correctIndex]}</strong>
+                    <p className="text-[var(--muted)] line-clamp-2">{q.question}</p>
+                    <p className="text-[11px] text-[var(--muted)] font-medium">
+                      Doğru: <strong className="text-[var(--fg)]">{q.options[q.correctIndex]}</strong>
                     </p>
                   </div>
                 );
@@ -587,11 +587,11 @@ export const ComprehensiveExamActivity: React.FC = () => {
       ) : (
         /* ===================== AKTİF SORU GÖRÜNÜMÜ ===================== */
         <div className="space-y-6">
-          <div className="bg-white rounded-[24px] border border-stone-200/80 overflow-hidden shadow-xs">
+          <div className="bg-[var(--card)] rounded-[24px] border border-stone-200/80 overflow-hidden shadow-xs">
             {/* Soru Üst Paneli: Görsel + Ses Dinleme Butonu */}
-            <div className="grid grid-cols-1 md:grid-cols-12 border-b border-stone-100">
+            <div className="grid grid-cols-1 md:grid-cols-12 border-b border-[var(--line)]">
               {/* Sol: Gerçek Fotoğraf */}
-              <div className="md:col-span-5 relative bg-stone-100 aspect-video md:aspect-auto overflow-hidden">
+              <div className="md:col-span-5 relative bg-[var(--surface)] aspect-video md:aspect-auto overflow-hidden">
                 {associatedBird && (
                   <BirdPhoto
                     src={associatedBird.imageUrl}
@@ -611,15 +611,15 @@ export const ComprehensiveExamActivity: React.FC = () => {
               <div className="md:col-span-7 p-5 flex flex-col justify-between space-y-4 bg-stone-50/40">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-[var(--muted-2)] uppercase tracking-wider">
                       İşitsel & Morfolojik İpucu
                     </span>
-                    <span className="text-xs font-semibold text-stone-600">
+                    <span className="text-xs font-semibold text-[var(--muted)]">
                       {associatedBird?.scientificName}
                     </span>
                   </div>
 
-                  <p className="text-xs text-stone-600 leading-relaxed italic">
+                  <p className="text-xs text-[var(--muted)] leading-relaxed italic">
                     "{currentQuestion.hint}"
                   </p>
                 </div>
@@ -632,7 +632,7 @@ export const ComprehensiveExamActivity: React.FC = () => {
                     className={`w-full py-2.5 px-4 rounded-[20px] text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-xs ${
                       isPlayingAudio
                         ? 'bg-[var(--accent)] text-white ring-4 ring-[var(--accent)] shadow-[var(--accent-light)] animate-pulse'
-                        : 'bg-white hover:bg-stone-50 text-stone-800 border border-stone-200'
+                        : 'bg-[var(--card)] hover:bg-[var(--surface)] text-[var(--fg)] border border-[var(--line)]'
                     }`}
                   >
                     <Volume2 className={`w-4 h-4 text-[var(--accent)] ${isPlayingAudio ? 'animate-bounce text-white' : ''}`} />
@@ -644,7 +644,7 @@ export const ComprehensiveExamActivity: React.FC = () => {
 
             {/* Soru Metni */}
             <div className="p-6 space-y-4">
-              <h3 className="font-display text-base sm:text-lg font-bold text-stone-900 leading-snug">
+              <h3 className="font-display text-base sm:text-lg font-bold text-[var(--fg)] leading-snug">
                 {currentQuestion.question}
               </h3>
 
@@ -655,8 +655,8 @@ export const ComprehensiveExamActivity: React.FC = () => {
                   const hasAnswered = userAnswers[currentIndex] !== undefined;
                   const isCorrect = optIdx === currentQuestion.correctIndex;
 
-                  let cardStyle: React.CSSProperties = { background: '#FAFAF9B3', borderColor: '#E7E5E4', color: '#292524' };
-                  let badgeStyle: React.CSSProperties = { background: '#FFFFFF', borderColor: '#D6D3D1', color: '#57534E', border: '1px solid #D6D3D1' };
+                  let cardStyle: React.CSSProperties = { background: '#FAFAF9B3', borderColor: 'var(--line)', color: 'var(--fg)' };
+                  let badgeStyle: React.CSSProperties = { background: 'var(--card)', borderColor: 'var(--line)', color: 'var(--muted)', border: '1px solid var(--line)' };
 
                   if (hasAnswered) {
                     if (isCorrect) {
@@ -666,7 +666,7 @@ export const ComprehensiveExamActivity: React.FC = () => {
                       cardStyle = { background: WRONG.bg, borderColor: WRONG.border, color: WRONG.fg, fontWeight: 700, boxShadow: `0 0 0 2px ${WRONG.border}` };
                       badgeStyle = { background: WRONG.border, color: '#FFFFFF' };
                     } else {
-                      cardStyle = { background: '#FAFAF980', borderColor: '#E7E5E4', color: '#A8A29E', opacity: 0.6 };
+                      cardStyle = { background: '#FAFAF980', borderColor: 'var(--line)', color: 'var(--muted-2)', opacity: 0.6 };
                     }
                   }
 
@@ -677,7 +677,7 @@ export const ComprehensiveExamActivity: React.FC = () => {
                       onClick={() => handleSelectOption(optIdx)}
                       disabled={hasAnswered}
                       style={cardStyle}
-                      className="p-4 rounded-[20px] border text-left text-xs sm:text-sm transition-all flex items-start gap-3 hover:border-stone-400 hover:bg-stone-100"
+                      className="p-4 rounded-[20px] border text-left text-xs sm:text-sm transition-all flex items-start gap-3 hover:border-stone-400 hover:bg-[var(--surface)]"
                     >
                       <span
                         className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 font-bold text-xs"
@@ -710,7 +710,7 @@ export const ComprehensiveExamActivity: React.FC = () => {
                   <button
                     id="exam-next-question-btn"
                     onClick={handleNextQuestion}
-                    className="flex items-center gap-2 px-6 py-3 rounded-[20px] bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95"
+                    className="flex items-center gap-2 px-6 py-3 rounded-[20px] bg-[var(--btn-ink)] hover:bg-[var(--btn-ink)] text-white font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95"
                   >
                     <span>{currentIndex === activeQuestions.length - 1 ? 'Sınavı Tamamla & Sonucu Gör' : 'Sonraki Soru'}</span>
                     <ArrowRight className="w-4 h-4" />

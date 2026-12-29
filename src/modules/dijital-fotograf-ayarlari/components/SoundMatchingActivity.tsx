@@ -8,7 +8,7 @@ interface SoundMatchingActivityProps {
   onScoreUpdate?: (points: number) => void;
 }
 
-const IDLE = { bg: '#FFFFFF', border: '#E6E0D6', fg: '#1C1B19' };
+const IDLE = { bg: '#FFFFFF', border: 'var(--line)', fg: '#1C1B19' };
 const WAVE_HEIGHTS = [10, 18, 30, 44, 26, 14, 8, 6, 8, 14, 26, 44, 30, 18, 10];
 
 export const SoundMatchingActivity: React.FC<SoundMatchingActivityProps> = ({ onScoreUpdate }) => {
@@ -55,7 +55,7 @@ export const SoundMatchingActivity: React.FC<SoundMatchingActivityProps> = ({ on
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold" style={{ color: '#6B665E' }}>
+        <span className="text-sm font-bold" style={{ color: 'var(--muted)' }}>
           Ses Testi {currentIndex + 1} / {SOUND_MATCH_ITEMS.length}
         </span>
         <span className="text-sm font-bold" style={{ color: 'var(--accent)' }}>
@@ -63,7 +63,7 @@ export const SoundMatchingActivity: React.FC<SoundMatchingActivityProps> = ({ on
         </span>
       </div>
 
-      <p className="text-xs leading-relaxed" style={{ color: '#6B665E' }}>
+      <p className="text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
         {currentItem.situation}
       </p>
 

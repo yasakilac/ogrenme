@@ -135,7 +135,7 @@ const SingleExercise: React.FC<SingleProps> = ({ exercise, onAnswered, onNext })
             <p className="font-display text-xl font-extrabold leading-snug">{exercise.prompt}</p>
           )}
           {exercise.type === 'cloze' && exercise.hint && (
-            <p className="text-sm" style={{ color: '#6B665E' }}>İpucu: {exercise.hint}</p>
+            <p className="text-sm" style={{ color: 'var(--muted)' }}>İpucu: {exercise.hint}</p>
           )}
           <form
             onSubmit={(e) => {
@@ -153,8 +153,8 @@ const SingleExercise: React.FC<SingleProps> = ({ exercise, onAnswered, onNext })
               autoCorrect="off"
               spellCheck={false}
               placeholder="Cevabını yaz"
-              className="w-full h-14 rounded-[18px] px-4 text-[16px] font-semibold bg-white outline-none"
-              style={{ border: '2px solid #E6E0D6' }}
+              className="w-full h-14 rounded-[18px] px-4 text-[16px] font-semibold bg-[var(--card)] outline-none"
+              style={{ border: '2px solid var(--line)' }}
             />
             {result === null && (
               <PrimaryButton type="submit" disabled={!text.trim()} className="w-full">
@@ -172,8 +172,8 @@ const SingleExercise: React.FC<SingleProps> = ({ exercise, onAnswered, onNext })
         <>
           <p className="font-display text-xl font-extrabold leading-snug">{exercise.prompt}</p>
           <div
-            className="min-h-16 rounded-[18px] p-3 flex flex-wrap gap-2 bg-white"
-            style={{ border: '2px dashed #E6E0D6' }}
+            className="min-h-16 rounded-[18px] p-3 flex flex-wrap gap-2 bg-[var(--card)]"
+            style={{ border: '2px dashed var(--line)' }}
           >
             {order.map((i, pos) => (
               <button
@@ -195,8 +195,8 @@ const SingleExercise: React.FC<SingleProps> = ({ exercise, onAnswered, onNext })
                 type="button"
                 disabled={result !== null}
                 onClick={() => setOrder([...order, i])}
-                className="px-3 py-2 rounded-xl font-semibold text-[15px] bg-white"
-                style={{ border: '1.5px solid #E6E0D6' }}
+                className="px-3 py-2 rounded-xl font-semibold text-[15px] bg-[var(--card)]"
+                style={{ border: '1.5px solid var(--line)' }}
               >
                 {exercise.words[i]}
               </button>
@@ -260,7 +260,7 @@ export const ExerciseRunner: React.FC<RunnerProps> = ({ exercises, title, onComp
       <Card className="text-center space-y-3">
         <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>{title}</p>
         <p className="font-display text-4xl font-extrabold">%{percent}</p>
-        <p className="text-sm" style={{ color: '#6B665E' }}>
+        <p className="text-sm" style={{ color: 'var(--muted)' }}>
           {exercises.length} sorudan {correct} doğru
         </p>
         <PrimaryButton
@@ -281,11 +281,11 @@ export const ExerciseRunner: React.FC<RunnerProps> = ({ exercises, title, onComp
   const exercise = exercises[index];
   return (
     <Card className="space-y-4">
-      <div className="flex items-center justify-between text-xs font-bold" style={{ color: '#6B665E' }}>
+      <div className="flex items-center justify-between text-xs font-bold" style={{ color: 'var(--muted)' }}>
         <span className="uppercase tracking-wider" style={{ color: 'var(--accent)' }}>{title}</span>
         <span>{index + 1}/{exercises.length}</span>
       </div>
-      <div className="h-1.5 rounded-full" style={{ background: '#EDE6DB' }}>
+      <div className="h-1.5 rounded-full" style={{ background: 'var(--surface-2)' }}>
         <div
           className="h-1.5 rounded-full transition-all"
           style={{ width: `${(index / exercises.length) * 100}%`, background: 'var(--accent)' }}

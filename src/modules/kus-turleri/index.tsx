@@ -75,7 +75,7 @@ const KusTurleriModuleComponent: React.FC<LearningModuleProps> = ({
   return (
     <div className="w-full max-w-5xl mx-auto px-4 py-5 sm:py-6 space-y-6">
       {/* Pedagojik Akış Bilgi Çubuğu: Önce Öğrenme, Sonra Test */}
-      <div className="bg-white rounded-[20px] border border-stone-200/80 px-4 py-3 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div className="bg-[var(--card)] rounded-[20px] border border-stone-200/80 px-4 py-3 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2">
           <span className={`px-2.5 py-1 rounded-[16px] font-bold flex items-center gap-1.5 ${
             isLearningPhase ? 'bg-[var(--accent-light)] text-[var(--accent)]' : 'bg-[var(--accent-light)] text-[var(--accent)]'
@@ -92,7 +92,7 @@ const KusTurleriModuleComponent: React.FC<LearningModuleProps> = ({
               </>
             )}
           </span>
-          <span className="text-stone-500 hidden md:inline">
+          <span className="text-[var(--muted)] hidden md:inline">
             {isLearningPhase
               ? 'Türleri inceleyin, Türkiye haritasında yaşam alanlarını ve gaga adaptasyonlarını pekiştirin.'
               : 'Öğrendiklerinizi ses teşhisi, kavram soruları ve 30 soruluk havuzdan rastgele gelen Büyük Sınav ile değerlendirin.'}
@@ -103,7 +103,7 @@ const KusTurleriModuleComponent: React.FC<LearningModuleProps> = ({
         {isLearningPhase ? (
           <button
             onClick={() => setActiveTab('audio-match')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[16px] bg-stone-900 text-white font-semibold hover:bg-stone-800 transition-colors shrink-0"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[16px] bg-[var(--btn-ink)] text-white font-semibold hover:bg-[var(--btn-ink)] transition-colors shrink-0"
           >
             <span>Test Bölümüne Geç</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -111,7 +111,7 @@ const KusTurleriModuleComponent: React.FC<LearningModuleProps> = ({
         ) : (
           <button
             onClick={() => setActiveTab('flashcard')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[16px] bg-stone-100 text-stone-700 font-semibold hover:bg-stone-200 transition-colors shrink-0"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[16px] bg-[var(--surface)] text-[var(--muted)] font-semibold hover:bg-[var(--surface-2)] transition-colors shrink-0"
           >
             <span>Öğrenme Bölümüne Dön</span>
           </button>

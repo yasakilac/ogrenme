@@ -3,6 +3,7 @@ import { ArrowLeft, Home, Play, Check } from 'lucide-react';
 import { Star } from 'lucide-react';
 import type { LearningModule, ModuleExerciseTile } from '../modules/types';
 import type { UserProgressData } from '../types';
+import { themedAccent } from '../lib/theme';
 
 interface ModuleIntroScreenProps {
   module: LearningModule;
@@ -20,7 +21,7 @@ export const ModuleIntroScreen: React.FC<ModuleIntroScreenProps> = ({
   onExitToHub
 }) => {
   const { meta } = module;
-  const accent = meta.accent ?? { color: '#1C1B19', light: '#EFEBE4' };
+  const accent = themedAccent(meta.accent);
   const topics = (meta.navTabs ?? []).filter((t) => t.kind === 'topic');
   // exerciseTiles verilmişse (bir tab'ın alt-etkinliklerini tek tek göstermek için) o kullanılır,
   // yoksa navTabs'teki kind='exercise' olanlara düşülür (bkz. ModuleExerciseTile).
@@ -35,13 +36,13 @@ export const ModuleIntroScreen: React.FC<ModuleIntroScreenProps> = ({
   const activeTopic = topics[activeIndex];
 
   return (
-    <div className="min-h-screen" style={{ background: '#F7F4EE', color: '#1C1B19' }}>
+    <div className="min-h-screen" style={{ background: 'var(--app-bg)', color: 'var(--fg)', ['--accent' as string]: accent.color, ['--accent-light' as string]: accent.light }}>
       <nav className="h-16 px-4 flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={onExitToHub}
           aria-label="Geri"
-          className="w-11 h-11 rounded-[14px] bg-white border border-[#E6E0D6] flex items-center justify-center active:scale-95 transition-transform"
+          className="chip-3d w-11 h-11 rounded-[14px] flex items-center justify-center active:translate-y-0.5 transition-transform"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
@@ -58,7 +59,7 @@ export const ModuleIntroScreen: React.FC<ModuleIntroScreenProps> = ({
           type="button"
           onClick={onExitToHub}
           aria-label="Ana sayfa"
-          className="w-11 h-11 rounded-[14px] bg-white border border-[#E6E0D6] flex items-center justify-center active:scale-95 transition-transform"
+          className="chip-3d w-11 h-11 rounded-[14px] flex items-center justify-center active:translate-y-0.5 transition-transform"
         >
           <Home className="w-5 h-5" />
         </button>
@@ -66,7 +67,7 @@ export const ModuleIntroScreen: React.FC<ModuleIntroScreenProps> = ({
 
       {topics.length > 0 && (
         <div className="px-5 pt-1 flex items-center gap-3">
-          <div className="flex-grow h-2.5 rounded-full" style={{ background: '#EDE6DB' }}>
+          <div className="flex-grow h-2.5 rounded-full" style={{ background: 'var(--surface-2)' }}>
             <div
               className="h-2.5 rounded-full transition-all duration-300"
               style={{ width: `${percent}%`, background: accent.color }}
@@ -81,11 +82,11 @@ export const ModuleIntroScreen: React.FC<ModuleIntroScreenProps> = ({
 
       <div className="px-5">
         {topics.length > 0 && (
-          <div className="mt-4 bg-white border border-[#E6E0D6] rounded-[24px] px-3 pt-[18px] pb-3.5">
+          <div className="card-3d mt-4 rounded-[24px] px-3 pt-[18px] pb-3.5">
             <div className="relative flex justify-between">
               <div
                 className="absolute top-[26px] left-8 right-8 h-1 rounded-full"
-                style={{ background: '#EDE6DB' }}
+                style={{ background: 'var(--surface-2)' }}
               />
               <div
                 className="absolute top-[26px] left-8 h-1 rounded-full transition-all duration-300"
@@ -112,21 +113,21 @@ export const ModuleIntroScreen: React.FC<ModuleIntroScreenProps> = ({
                         isDone
                           ? { background: accent.color }
                           : isActive
-                          ? { background: '#FFFFFF', border: `3px solid ${accent.color}`, boxShadow: `0 0 0 5px ${accent.light}` }
-                          : { background: '#EDE6DB' }
+                          ? { background: 'var(--card)', border: `3px solid ${accent.color}`, boxShadow: `0 0 0 5px ${accent.light}` }
+                          : { background: 'var(--surface-2)' }
                       }
                     >
                       {isDone ? (
                         <Check className="w-6 h-6" style={{ color: '#FFFFFF' }} />
                       ) : (
-                        <Icon className="w-6 h-6" style={{ color: isActive ? accent.color : '#6B665E' }} />
+                        <Icon className="w-6 h-6" style={{ color: isActive ? accent.color : 'var(--muted)' }} />
                       )}
                     </span>
                     <span
                       className="text-xs text-center leading-tight"
                       style={{
                         fontWeight: isActive ? 800 : 600,
-                        color: isActive ? accent.color : '#6B665E'
+                        color: isActive ? accent.color : 'var(--muted)'
                       }}
                     >
                       {tab.label}
@@ -142,12 +143,11 @@ export const ModuleIntroScreen: React.FC<ModuleIntroScreenProps> = ({
           <button
             type="button"
             onClick={() => onOpenTab(activeTopic.id)}
-            className="w-full mt-3 h-[76px] rounded-[22px] pl-4 pr-3 flex items-center gap-3.5 text-left active:scale-[0.99] transition-transform"
-            style={{ background: accent.color, color: '#FFFFFF' }}
+            className="btn-accent-3d w-full mt-4 h-[76px] rounded-[22px] pl-4 pr-3 flex items-center gap-3.5 text-left"
           >
             <activeTopic.icon className="w-7 h-7 shrink-0" />
             <span className="flex-grow font-display font-extrabold text-xl truncate">{activeTopic.label}</span>
-            <span className="w-[52px] h-[52px] rounded-full bg-white flex items-center justify-center shrink-0">
+            <span className="w-[52px] h-[52px] rounded-full bg-[var(--card)] flex items-center justify-center shrink-0">
               <Play className="w-5 h-5" fill={accent.color} style={{ color: accent.color }} />
             </span>
           </button>
@@ -166,7 +166,7 @@ export const ModuleIntroScreen: React.FC<ModuleIntroScreenProps> = ({
                     key={tile.id}
                     type="button"
                     onClick={() => onOpenTab(tile.tabId, tile.activityId)}
-                    className="h-24 rounded-[20px] bg-white border border-[#E6E0D6] flex flex-col items-center justify-center gap-2 active:scale-95 transition-transform"
+                    className="card-3d h-24 rounded-[20px] flex flex-col items-center justify-center gap-2"
                   >
                     <Icon className="w-7 h-7" style={{ color: accent.color }} strokeWidth={1.8} />
                     <span className="text-[12px] font-bold text-center px-1 leading-tight">{tile.label}</span>
@@ -178,7 +178,7 @@ export const ModuleIntroScreen: React.FC<ModuleIntroScreenProps> = ({
         )}
 
         {topics.length === 0 && exerciseTiles.length === 0 && (
-          <div className="py-16 text-center text-sm" style={{ color: '#6B665E' }}>
+          <div className="py-16 text-center text-sm" style={{ color: 'var(--muted)' }}>
             Bu modül için henüz sekme tanımlı değil.
           </div>
         )}

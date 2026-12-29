@@ -8,7 +8,7 @@ interface CategorizeActivityProps {
   onScoreUpdate?: (points: number) => void;
 }
 
-const IDLE = { bg: '#FFFFFF', border: '#E6E0D6', fg: '#1C1B19' };
+const IDLE = { bg: '#FFFFFF', border: 'var(--line)', fg: '#1C1B19' };
 const POOL_BG = '#EDE6DB';
 
 type Category = CategorizeItem['correctCategory'];
@@ -68,7 +68,7 @@ export const CategorizeActivity: React.FC<CategorizeActivityProps> = ({ onScoreU
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold" style={{ color: '#6B665E' }}>
+        <span className="text-sm font-bold" style={{ color: 'var(--muted)' }}>
           Gruplama · {Object.keys(placements).length} / {items.length}
         </span>
         {checked && (
@@ -90,7 +90,7 @@ export const CategorizeActivity: React.FC<CategorizeActivityProps> = ({ onScoreU
                 place(cat.id, e.dataTransfer.getData('text/plain') || undefined);
               }}
               style={{
-                background: '#FFFFFF',
+                background: 'var(--card)',
                 borderWidth: 2,
                 borderStyle: 'dashed',
                 borderColor: highlight ? 'var(--accent)' : '#E6E0D6',
@@ -106,7 +106,7 @@ export const CategorizeActivity: React.FC<CategorizeActivityProps> = ({ onScoreU
                 <div className="w-11 h-11 rounded-[14px] flex items-center justify-center" style={{ background: 'var(--accent-light)' }}>
                   {cat.icon}
                 </div>
-                <span className="text-[12px] font-extrabold" style={{ color: '#1C1B19' }}>{cat.label}</span>
+                <span className="text-[12px] font-extrabold" style={{ color: 'var(--fg)' }}>{cat.label}</span>
               </button>
 
               <div className="w-full flex flex-col gap-1.5 min-h-[8px]">
@@ -140,7 +140,7 @@ export const CategorizeActivity: React.FC<CategorizeActivityProps> = ({ onScoreU
         style={{ background: POOL_BG }}
       >
         {poolItems.length === 0 && (
-          <span className="text-xs font-semibold m-auto" style={{ color: '#8C857B' }}>Tüm öğeler yerleştirildi</span>
+          <span className="text-xs font-semibold m-auto" style={{ color: 'var(--muted-2)' }}>Tüm öğeler yerleştirildi</span>
         )}
         {poolItems.map((it) => {
           const isSelected = selectedId === it.id;
@@ -176,9 +176,9 @@ export const CategorizeActivity: React.FC<CategorizeActivityProps> = ({ onScoreU
           onClick={handleReset}
           aria-label="Baştan"
           className="w-14 h-14 rounded-[18px] flex items-center justify-center shrink-0"
-          style={{ background: '#FFFFFF', border: '1px solid #E6E0D6' }}
+          style={{ background: 'var(--card)', border: '1px solid var(--line)' }}
         >
-          <RotateCcw className="w-5 h-5" style={{ color: '#1C1B19' }} />
+          <RotateCcw className="w-5 h-5" style={{ color: 'var(--fg)' }} />
         </button>
         <PrimaryButton onClick={handleCheck} icon={Check} disabled={!allPlaced || checked} className="flex-grow">
           Kontrol

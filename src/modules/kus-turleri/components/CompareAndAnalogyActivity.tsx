@@ -107,7 +107,7 @@ export const CompareAndAnalogyActivity: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Sekme geçişi */}
-      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-[18px]" style={{ background: '#EDE6DB' }}>
+      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-[18px]" style={{ background: 'var(--surface-2)' }}>
         {(['compare', 'analogy'] as Mode[]).map((m) => (
           <button
             key={m}
@@ -125,8 +125,8 @@ export const CompareAndAnalogyActivity: React.FC = () => {
         <div className="space-y-4">
           {/* Kuş Seçim Menüsü */}
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-3 rounded-[18px] space-y-1" style={{ background: '#FFFFFF', border: '1px solid #E6E0D6' }}>
-              <label htmlFor="select-bird-1" className="text-[10px] font-bold uppercase tracking-wider block" style={{ color: '#6B665E' }}>
+            <div className="p-3 rounded-[18px] space-y-1" style={{ background: 'var(--card)', border: '1px solid var(--line)' }}>
+              <label htmlFor="select-bird-1" className="text-[10px] font-bold uppercase tracking-wider block" style={{ color: 'var(--muted)' }}>
                 1. Kuş
               </label>
               <select
@@ -134,7 +134,7 @@ export const CompareAndAnalogyActivity: React.FC = () => {
                 value={bird1Id}
                 onChange={(e) => setBird1Id(e.target.value)}
                 className="w-full p-2 rounded-[12px] text-xs font-bold focus:outline-none"
-                style={{ background: '#FAF8F5', border: '1px solid #E6E0D6', color: '#1C1B19' }}
+                style={{ background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--fg)' }}
               >
                 {TURKEY_BIRDS.map((b) => (
                   <option key={b.id} value={b.id}>{b.name}</option>
@@ -142,8 +142,8 @@ export const CompareAndAnalogyActivity: React.FC = () => {
               </select>
             </div>
 
-            <div className="p-3 rounded-[18px] space-y-1" style={{ background: '#FFFFFF', border: '1px solid #E6E0D6' }}>
-              <label htmlFor="select-bird-2" className="text-[10px] font-bold uppercase tracking-wider block" style={{ color: '#6B665E' }}>
+            <div className="p-3 rounded-[18px] space-y-1" style={{ background: 'var(--card)', border: '1px solid var(--line)' }}>
+              <label htmlFor="select-bird-2" className="text-[10px] font-bold uppercase tracking-wider block" style={{ color: 'var(--muted)' }}>
                 2. Kuş
               </label>
               <select
@@ -151,7 +151,7 @@ export const CompareAndAnalogyActivity: React.FC = () => {
                 value={bird2Id}
                 onChange={(e) => setBird2Id(e.target.value)}
                 className="w-full p-2 rounded-[12px] text-xs font-bold focus:outline-none"
-                style={{ background: '#FAF8F5', border: '1px solid #E6E0D6', color: '#1C1B19' }}
+                style={{ background: 'var(--surface)', border: '1px solid var(--line)', color: 'var(--fg)' }}
               >
                 {TURKEY_BIRDS.map((b) => (
                   <option key={b.id} value={b.id}>{b.name}</option>
@@ -242,11 +242,11 @@ export const CompareAndAnalogyActivity: React.FC = () => {
         <div className="space-y-4">
           <div className="grid gap-2.5" style={{ gridTemplateColumns: '1fr 28px 1fr' }}>
             <TraitBox label={a.knownTrait} sub={knownBird?.name} />
-            <ArrowRight className="w-6 h-6 mx-auto" style={{ color: '#6B665E' }} aria-hidden="true" />
+            <ArrowRight className="w-6 h-6 mx-auto" style={{ color: 'var(--muted)' }} aria-hidden="true" />
             <TraitBox label={a.knownAnswer} sub="besin" accent />
 
             <TraitBox label={a.promptTrait} sub={promptBird?.name} />
-            <ArrowRight className="w-6 h-6 mx-auto" style={{ color: '#6B665E' }} aria-hidden="true" />
+            <ArrowRight className="w-6 h-6 mx-auto" style={{ color: 'var(--muted)' }} aria-hidden="true" />
             <div
               className="h-[110px] rounded-[20px] flex flex-col items-center justify-center gap-1.5 text-center px-2"
               style={{
@@ -269,12 +269,12 @@ export const CompareAndAnalogyActivity: React.FC = () => {
             {a.options.map((opt) => {
               const isSelected = picked === opt;
               const isCorrectOpt = opt === a.correctAnswer;
-              let style: { bg: string; border: string; fg: string } = { bg: '#FFFFFF', border: '#E6E0D6', fg: '#1C1B19' };
+              let style: { bg: string; border: string; fg: string } = { bg: '#FFFFFF', border: 'var(--line)', fg: '#1C1B19' };
               let borderWidth = 1;
               if (answered) {
                 if (isCorrectOpt) { style = CORRECT; borderWidth = 3; }
                 else if (isSelected) { style = WRONG; borderWidth = 3; }
-                else style = { bg: '#FFFFFF', border: '#F2EEE7', fg: '#8C857B' };
+                else style = { bg: '#FFFFFF', border: 'var(--line)', fg: '#8C857B' };
               }
               return (
                 <button
@@ -303,9 +303,9 @@ export const CompareAndAnalogyActivity: React.FC = () => {
 const TraitBox: React.FC<{ label: string; sub?: string; accent?: boolean }> = ({ label, sub, accent }) => (
   <div
     className="h-[110px] rounded-[20px] flex flex-col items-center justify-center gap-1 text-center px-2"
-    style={{ background: accent ? 'var(--accent-light)' : '#FFFFFF', border: '1px solid #E6E0D6' }}
+    style={{ background: accent ? 'var(--accent-light)' : '#FFFFFF', border: '1px solid var(--line)' }}
   >
     <span className="font-extrabold text-sm leading-snug" style={{ color: accent ? 'var(--accent)' : '#1C1B19' }}>{label}</span>
-    {sub && <span className="text-[10px] font-semibold" style={{ color: '#6B665E' }}>{sub}</span>}
+    {sub && <span className="text-[10px] font-semibold" style={{ color: 'var(--muted)' }}>{sub}</span>}
   </div>
 );

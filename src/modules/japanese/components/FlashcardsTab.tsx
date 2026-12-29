@@ -122,12 +122,12 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
 
   if (!currentCard || cards.length === 0) {
     return (
-      <div className="p-12 text-center bg-white rounded-[24px] border border-[#E6E0D6] max-w-xl mx-auto">
-        <p className="text-base font-bold text-[#1C1B19]">Bu grupta henüz kart bulunmuyor.</p>
-        <p className="text-xs text-[#6B665E] mt-1">Lütfen yukarıdaki filtrelerden "Temel" veya "Tümü" grubunu seçin.</p>
+      <div className="p-12 text-center bg-[var(--card)] rounded-[24px] border border-[var(--line)] max-w-xl mx-auto">
+        <p className="text-base font-bold text-[var(--fg)]">Bu grupta henüz kart bulunmuyor.</p>
+        <p className="text-xs text-[var(--muted)] mt-1">Lütfen yukarıdaki filtrelerden "Temel" veya "Tümü" grubunu seçin.</p>
         <button
           onClick={() => setCategory('seion')}
-          className="mt-4 px-4 py-2 rounded-[16px] bg-[#1C1B19] text-white text-xs font-semibold"
+          className="mt-4 px-4 py-2 rounded-[16px] bg-[var(--btn-ink)] text-white text-xs font-semibold"
         >
           Temel Harflere Dön
         </button>
@@ -146,11 +146,11 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
         <div className="w-10 h-10 rounded-[12px] flex items-center justify-center shrink-0" style={{ background: 'var(--accent)' }}>
           <Layers className="w-[22px] h-[22px] text-white" />
         </div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight" style={{ color: '#1C1B19' }}>Kartlar</h1>
+        <h1 className="font-display text-2xl font-extrabold tracking-tight" style={{ color: 'var(--fg)' }}>Kartlar</h1>
       </div>
 
       {/* Category Pills & Direction Selector (mevcut özellik, tasarım dilinde korunur) */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-[18px] bg-white border border-[#E6E0D6]">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-[18px] bg-[var(--card)] border border-[var(--line)]">
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full sm:w-auto">
           {[
             { id: 'seion' as const, label: 'Temel' },
@@ -168,7 +168,7 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
                 soundManager.playFlipSound();
               }}
               className={`px-3 py-1.5 rounded-[14px] text-xs font-bold whitespace-nowrap transition-all ${
-                category === item.id ? 'bg-[#1C1B19] text-white' : 'bg-[#F2EEE7] text-[#555047]'
+                category === item.id ? 'bg-[var(--btn-ink)] text-white' : 'bg-[var(--surface-2)] text-[var(--muted)]'
               }`}
             >
               {item.label}
@@ -181,7 +181,7 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
             id="btn-shuffle-cards"
             aria-label="Kartları karıştır"
             onClick={handleShuffle}
-            className="w-9 h-9 rounded-[12px] bg-[#F2EEE7] text-[#555047] flex items-center justify-center shrink-0"
+            className="w-9 h-9 rounded-[12px] bg-[var(--surface-2)] text-[var(--muted)] flex items-center justify-center shrink-0"
           >
             <Shuffle className="w-4 h-4" />
           </button>
@@ -189,7 +189,7 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
             id="btn-toggle-card-dir"
             aria-label="Kart yönünü değiştir"
             onClick={() => setDirection(direction === 'kana_to_romaji' ? 'romaji_to_kana' : 'kana_to_romaji')}
-            className="px-2.5 py-1.5 rounded-[12px] bg-[#F2EEE7] text-[#555047] text-xs font-bold whitespace-nowrap"
+            className="px-2.5 py-1.5 rounded-[12px] bg-[var(--surface-2)] text-[var(--muted)] text-xs font-bold whitespace-nowrap"
           >
             {direction === 'kana_to_romaji' ? 'Kana ➔ Okunuş' : 'Okunuş ➔ Kana'}
           </button>
@@ -197,9 +197,9 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
       </div>
 
       {/* Progress Counter & Navigation */}
-      <div className="flex items-center justify-between text-xs text-[#6B665E] px-2">
+      <div className="flex items-center justify-between text-xs text-[var(--muted)] px-2">
         <div className="flex items-center gap-2">
-          <span className="font-bold text-[#1C1B19]">Kart {currentIndex + 1} / {cards.length}</span>
+          <span className="font-bold text-[var(--fg)]">Kart {currentIndex + 1} / {cards.length}</span>
           <span className="text-[11px] px-2 py-0.5 rounded-full font-bold uppercase" style={{ background: 'var(--accent-light)', color: 'var(--accent)' }}>
             {currentCard.category}
           </span>
@@ -213,7 +213,7 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
               setIsFlipped(false);
               setCurrentIndex((prev) => Math.max(0, prev - 1));
             }}
-            className="p-1.5 rounded-lg disabled:opacity-30 text-[#555047]"
+            className="p-1.5 rounded-lg disabled:opacity-30 text-[var(--muted)]"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
@@ -225,7 +225,7 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
               setIsFlipped(false);
               setCurrentIndex((prev) => Math.min(cards.length - 1, prev + 1));
             }}
-            className="p-1.5 rounded-lg disabled:opacity-30 text-[#555047]"
+            className="p-1.5 rounded-lg disabled:opacity-30 text-[var(--muted)]"
           >
             <ArrowRight className="w-4 h-4" />
           </button>
@@ -266,7 +266,7 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
             {direction === 'kana_to_romaji' ? (
               <>
                 <div className="w-[120px] h-[120px] rounded-[36px] flex items-center justify-center" style={{ background: 'var(--accent-light)' }}>
-                  <span className="text-6xl font-bold font-japanese leading-none" style={{ color: '#1C1B19' }}>{currentKana}</span>
+                  <span className="text-6xl font-bold font-japanese leading-none" style={{ color: 'var(--fg)' }}>{currentKana}</span>
                 </div>
                 <span className="font-display font-extrabold text-[28px] tracking-tight" style={{ color: 'var(--accent)' }}>{currentCard.romaji}</span>
               </>
@@ -275,7 +275,7 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
                 <div className="w-[120px] h-[120px] rounded-[36px] flex items-center justify-center" style={{ background: 'var(--accent-light)' }}>
                   <span className="font-display font-extrabold text-5xl tracking-tight" style={{ color: 'var(--accent)' }}>{currentCard.romaji}</span>
                 </div>
-                <span className="text-lg font-bold text-[#6B665E]">Japonca yazılışı görmek için tıkla</span>
+                <span className="text-lg font-bold text-[var(--muted)]">Japonca yazılışı görmek için tıkla</span>
               </>
             )}
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold" style={{ background: 'var(--accent-light)', color: 'var(--accent)' }}>
@@ -325,7 +325,7 @@ export const FlashcardsTab: React.FC<FlashcardsTabProps> = ({
         <button
           id="btn-show-flashcard-answer"
           onClick={handleFlip}
-          className="w-full h-14 rounded-[18px] bg-[#1C1B19] text-white font-bold text-base flex items-center justify-center gap-2.5 transition-all active:scale-98"
+          className="w-full h-14 rounded-[18px] bg-[var(--btn-ink)] text-white font-bold text-base flex items-center justify-center gap-2.5 transition-all active:scale-98"
         >
           <span>Cevabı & Okunuşu Göster</span>
         </button>

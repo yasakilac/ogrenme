@@ -48,7 +48,7 @@ const SpeakButton: React.FC<{ text: string; lang?: string }> = ({ text, lang }) 
   ) : null;
 
 const ItemCard: React.FC<{ item: PackItem; lang?: string }> = ({ item, lang }) => (
-  <div className="rounded-[20px] bg-white p-4 space-y-1.5" style={{ border: '1px solid #E6E0D6' }}>
+  <div className="rounded-[20px] bg-[var(--card)] p-4 space-y-1.5" style={{ border: '1px solid var(--line)' }}>
     {item.image && (
       <img
         src={item.image}
@@ -69,7 +69,7 @@ const ItemCard: React.FC<{ item: PackItem; lang?: string }> = ({ item, lang }) =
       <div className="flex items-start gap-2 pt-1">
         <div className="flex-grow text-sm leading-snug">
           <p className="italic">{item.example}</p>
-          {item.exampleMeaning && <p style={{ color: '#6B665E' }}>{item.exampleMeaning}</p>}
+          {item.exampleMeaning && <p style={{ color: 'var(--muted)' }}>{item.exampleMeaning}</p>}
         </div>
         {lang && (
           <button
@@ -97,7 +97,7 @@ const UnitView: React.FC<{
   return (
     <div className="space-y-4 py-4">
       <TopicHeader icon={unit.icon} title={unit.title} eyebrow={best !== undefined ? `En iyi sonuç %${best}` : 'Ünite'} />
-      <p className="text-[15px] leading-relaxed" style={{ color: '#4A4640' }}>{unit.intro}</p>
+      <p className="text-[15px] leading-relaxed" style={{ color: 'var(--muted)' }}>{unit.intro}</p>
 
       {unit.notes?.map((n) => (
         <Card key={n.title} className="space-y-2">
@@ -109,7 +109,7 @@ const UnitView: React.FC<{
                 <li key={target} className="flex items-start gap-2 text-sm">
                   <div className="flex-grow">
                     <span className="font-semibold">{target}</span>
-                    <span style={{ color: '#6B665E' }}> · {gloss}</span>
+                    <span style={{ color: 'var(--muted)' }}> · {gloss}</span>
                   </div>
                   <SpeakButton text={target} lang={lang} />
                 </li>
@@ -154,28 +154,28 @@ const Flashcards: React.FC<{ items: PackItem[]; lang?: string }> = ({ items, lan
       <button
         type="button"
         onClick={() => setFlipped(!flipped)}
-        className="w-full min-h-64 rounded-[28px] p-6 flex flex-col items-center justify-center gap-3 text-center bg-white"
-        style={{ border: '1px solid #E6E0D6' }}
+        className="w-full min-h-64 rounded-[28px] p-6 flex flex-col items-center justify-center gap-3 text-center bg-[var(--card)]"
+        style={{ border: '1px solid var(--line)' }}
       >
         {flipped ? (
           <>
             <p className="font-display text-2xl font-extrabold" style={{ color: 'var(--accent)' }}>{item.meaning}</p>
             {item.example && <p className="italic text-[15px]">{item.example}</p>}
-            {item.exampleMeaning && <p className="text-sm" style={{ color: '#6B665E' }}>{item.exampleMeaning}</p>}
+            {item.exampleMeaning && <p className="text-sm" style={{ color: 'var(--muted)' }}>{item.exampleMeaning}</p>}
           </>
         ) : (
           <>
             <p className="font-display text-3xl font-extrabold">{item.term}</p>
-            <p className="text-xs font-bold uppercase tracking-wider" style={{ color: '#77716A' }}>Çevirmek için dokun</p>
+            <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>Çevirmek için dokun</p>
           </>
         )}
       </button>
       <div className="flex items-center gap-2.5">
-        <button type="button" onClick={() => go(-1)} aria-label="Önceki" className="w-14 h-14 rounded-[18px] bg-white flex items-center justify-center" style={{ border: '1px solid #E6E0D6' }}>
+        <button type="button" onClick={() => go(-1)} aria-label="Önceki" className="w-14 h-14 rounded-[18px] bg-[var(--card)] flex items-center justify-center" style={{ border: '1px solid var(--line)' }}>
           <ChevronLeft className="w-6 h-6" />
         </button>
         <div className="flex-grow flex justify-center"><SpeakButton text={item.term} lang={lang} /></div>
-        <button type="button" onClick={() => go(1)} aria-label="Sonraki" className="w-14 h-14 rounded-[18px] flex items-center justify-center" style={{ background: '#1C1B19', color: '#FFFFFF' }}>
+        <button type="button" onClick={() => go(1)} aria-label="Sonraki" className="w-14 h-14 rounded-[18px] flex items-center justify-center" style={{ background: 'var(--btn-ink)', color: '#FFFFFF' }}>
           <ChevronRight className="w-6 h-6" />
         </button>
       </div>

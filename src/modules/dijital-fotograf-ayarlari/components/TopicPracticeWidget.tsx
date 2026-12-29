@@ -89,9 +89,9 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
   };
 
   return (
-    <div className="bg-white border-2 border-[#E6E0D6] rounded-[24px] p-6 sm:p-8 shadow-xs space-y-6">
+    <div className="bg-[var(--card)] border-2 border-[var(--line)] rounded-[24px] p-6 sm:p-8 shadow-xs space-y-6">
       {/* Başlık ve Sekme Seçimi */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F2EEE7] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-[20px] bg-[var(--accent-light)] border border-[var(--accent)]/30 text-[var(--accent)] flex items-center justify-center shrink-0">
             <Award className="w-7 h-7" />
@@ -101,22 +101,22 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent-light)]/70 px-2 py-0.5 rounded-md ">
                 Deneme & Ezberleme Kartı
               </span>
-              <span className="text-xs text-stone-500 ">{topicCategory} Pratiği</span>
+              <span className="text-xs text-[var(--muted)] ">{topicCategory} Pratiği</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black text-[#1C1B19] mt-0.5">
+            <h3 className="text-xl sm:text-2xl font-black text-[var(--fg)] mt-0.5">
               {topicCategory} Ezber ve Deneme Etkinliği
             </h3>
           </div>
         </div>
 
         {/* İki Mod Arası Geçiş */}
-        <div className="flex items-center gap-1 bg-[#FAF8F5] p-1 rounded-[20px] border border-[#E6E0D6]">
+        <div className="flex items-center gap-1 bg-[var(--surface)] p-1 rounded-[20px] border border-[var(--line)]">
           <button
             onClick={() => setActiveSubTab('flashcards')}
             className={`px-3.5 py-1.5 rounded-[16px] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               activeSubTab === 'flashcards'
-                ? 'bg-stone-900 text-white shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-[var(--btn-ink)] text-white shadow-xs'
+                : 'text-[var(--muted)] hover:text-[var(--fg)]'
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
@@ -126,8 +126,8 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
             onClick={() => setActiveSubTab('quickTest')}
             className={`px-3.5 py-1.5 rounded-[16px] text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               activeSubTab === 'quickTest'
-                ? 'bg-stone-900 text-white shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-[var(--btn-ink)] text-white shadow-xs'
+                : 'text-[var(--muted)] hover:text-[var(--fg)]'
             }`}
           >
             <Award className="w-3.5 h-3.5" />
@@ -139,7 +139,7 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
       {/* 1. MOD: FLASHCARD EZBERLEME */}
       {activeSubTab === 'flashcards' && card && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between text-xs text-stone-500 ">
+          <div className="flex items-center justify-between text-xs text-[var(--muted)] ">
             <span>
               Kart {currentCardIdx + 1} / {topicCards.length}
             </span>
@@ -149,14 +149,14 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
           {/* Çevrilebilir Flashcard */}
           <div
             onClick={handleFlip}
-            className="group relative min-h-[220px] sm:min-h-[200px] p-6 rounded-[24px] border-2 border-[#E6E0D6] hover:border-[var(--accent)] bg-gradient-to-br from-[#FAF8F5] to-[var(--accent-light)]/30 cursor-pointer transition-all duration-200 shadow-sm flex flex-col justify-between"
+            className="group relative min-h-[220px] sm:min-h-[200px] p-6 rounded-[24px] border-2 border-[var(--line)] hover:border-[var(--accent)] bg-gradient-to-br from-[var(--surface)] to-[var(--accent-light)]/30 cursor-pointer transition-all duration-200 shadow-sm flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-bold text-[var(--accent)] bg-[var(--accent-light)]/60 px-2.5 py-0.5 rounded-lg">
                   {card.category} Kuralı
                 </span>
-                <span className="text-[11px] font-bold text-stone-400 flex items-center gap-1 group-hover:text-stone-700 transition-colors">
+                <span className="text-[11px] font-bold text-[var(--muted-2)] flex items-center gap-1 group-hover:text-[var(--muted)] transition-colors">
                   <RotateCw className="w-3.5 h-3.5" />
                   {isFlipped ? 'Ön Yüze Dön' : 'Açıklamayı Görmek İçin Tıkla'}
                 </span>
@@ -165,8 +165,8 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
               {!isFlipped ? (
                 /* Ön Yüz */
                 <div className="space-y-3 pt-2">
-                  <h4 className="text-lg sm:text-xl font-black text-stone-900">{card.title}</h4>
-                  <p className="text-sm text-stone-700 leading-relaxed">{card.summary}</p>
+                  <h4 className="text-lg sm:text-xl font-black text-[var(--fg)]">{card.title}</h4>
+                  <p className="text-sm text-[var(--muted)] leading-relaxed">{card.summary}</p>
                   <div className="pt-2">
                     <span className="inline-block text-xs font-bold text-[var(--accent)] bg-[var(--accent-light)]/50 px-3 py-1 rounded-[16px]">
                       Önemli Formül: {card.formulaOrRule}
@@ -179,15 +179,15 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
                   <div className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
                     Detaylı Optik Açıklama & Ezber İpucu
                   </div>
-                  <p className="text-sm text-stone-800 leading-relaxed">{card.details}</p>
-                  <div className="p-3 bg-white border border-[var(--accent)]/30 rounded-[20px] text-xs text-[var(--accent)] font-medium">
+                  <p className="text-sm text-[var(--fg)] leading-relaxed">{card.details}</p>
+                  <div className="p-3 bg-[var(--card)] border border-[var(--accent)]/30 rounded-[20px] text-xs text-[var(--accent)] font-medium">
                     🎯 <strong>Görsel Sonuç:</strong> {card.visualEffect}
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="pt-3 border-t border-[#F2EEE7] flex items-center justify-between text-xs text-stone-500">
+            <div className="pt-3 border-t border-[var(--line)] flex items-center justify-between text-xs text-[var(--muted)]">
               <span className="italic font-sans">
                 {isFlipped ? 'Kartı kapatmak için tekrar dokunun' : 'Kartın arkasını çevirip ezberleyin'}
               </span>
@@ -200,14 +200,14 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePrevCard}
-                className="p-2.5 rounded-[16px] border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 transition-colors cursor-pointer"
+                className="p-2.5 rounded-[16px] border border-[var(--line)] bg-[var(--card)] hover:bg-[var(--surface)] text-[var(--muted)] transition-colors cursor-pointer"
                 title="Önceki Kart"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={handleNextCard}
-                className="p-2.5 rounded-[16px] border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 transition-colors cursor-pointer"
+                className="p-2.5 rounded-[16px] border border-[var(--line)] bg-[var(--card)] hover:bg-[var(--surface)] text-[var(--muted)] transition-colors cursor-pointer"
                 title="Sonraki Kart"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -219,7 +219,7 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
               className={`px-4 py-2.5 rounded-[16px] text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 isCardMastered
                   ? 'bg-[var(--accent)] text-white shadow-xs'
-                  : 'bg-stone-900 hover:bg-black text-white'
+                  : 'bg-[var(--btn-ink)] hover:bg-black text-white'
               }`}
             >
               <Check className="w-4 h-4" />
@@ -232,7 +232,7 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
       {/* 2. MOD: HIZLI DENEME TESTİ */}
       {activeSubTab === 'quickTest' && (
         <div className="space-y-4">
-          <p className="text-xs text-stone-600">
+          <p className="text-xs text-[var(--muted)]">
             {topicCategory} ile ilgili aşağıdaki önermeleri değerlendirerek ezberinizi test edin:
           </p>
 
@@ -248,16 +248,16 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
                   className="p-4 sm:p-5 rounded-[20px] border transition-all"
                   style={
                     isAnswered
-                      ? { background: `${isCorrect ? CORRECT.bg : WRONG.bg}99`, borderColor: isCorrect ? CORRECT.border : WRONG.border }
-                      : { background: '#FAF8F5', borderColor: '#E6E0D6' }
+                      ? { background: isCorrect ? CORRECT.bg : WRONG.bg, borderColor: isCorrect ? CORRECT.border : WRONG.border }
+                      : { background: 'var(--surface)', borderColor: 'var(--line)' }
                   }
                 >
                   <div className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-stone-200 text-stone-800 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-[var(--surface-2)] text-[var(--fg)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                       {idx + 1}
                     </span>
                     <div className="flex-1 space-y-3">
-                      <p className="text-sm font-extrabold text-stone-900 leading-snug">
+                      <p className="text-sm font-extrabold text-[var(--fg)] leading-snug">
                         {q.statement}
                       </p>
 
@@ -266,7 +266,7 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
                         <div className="flex items-center gap-3">
                           <button
                             onClick={() => handleSelectAnswer(q.id, true, q.isTrue)}
-                            className="px-4 py-2 rounded-[16px] text-xs font-bold bg-white border border-stone-300 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                            className="px-4 py-2 rounded-[16px] text-xs font-bold bg-[var(--card)] border border-[var(--line)] transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
                             style={{ color: CORRECT.border }}
                           >
                             <CheckCircle2 className="w-4 h-4" style={{ color: CORRECT.border }} />
@@ -274,7 +274,7 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
                           </button>
                           <button
                             onClick={() => handleSelectAnswer(q.id, false, q.isTrue)}
-                            className="px-4 py-2 rounded-[16px] text-xs font-bold bg-white border border-stone-300 transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                            className="px-4 py-2 rounded-[16px] text-xs font-bold bg-[var(--card)] border border-[var(--line)] transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
                             style={{ color: WRONG.border }}
                           >
                             <XCircle className="w-4 h-4" style={{ color: WRONG.border }} />
@@ -296,7 +296,7 @@ export const TopicPracticeWidget: React.FC<TopicPracticeWidgetProps> = ({
                               </span>
                             )}
                           </div>
-                          <div className="p-3 rounded-[16px] bg-white border border-stone-200 text-xs text-stone-700 leading-relaxed">
+                          <div className="p-3 rounded-[16px] bg-[var(--card)] border border-[var(--line)] text-xs text-[var(--muted)] leading-relaxed">
                             💡 <strong>Öğrenme Notu:</strong> {q.explanation}
                           </div>
                         </div>

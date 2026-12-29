@@ -8,7 +8,7 @@ interface ScenarioActivityProps {
   onScoreUpdate?: (points: number) => void;
 }
 
-const IDLE = { bg: '#FFFFFF', border: '#E6E0D6', fg: '#1C1B19' };
+const IDLE = { bg: '#FFFFFF', border: 'var(--line)', fg: '#1C1B19' };
 
 export const ScenarioActivity: React.FC<ScenarioActivityProps> = ({ onScoreUpdate }) => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -44,7 +44,7 @@ export const ScenarioActivity: React.FC<ScenarioActivityProps> = ({ onScoreUpdat
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold" style={{ color: '#6B665E' }}>
+        <span className="text-sm font-bold" style={{ color: 'var(--muted)' }}>
           Görev {currentIndex + 1} / {SCENARIO_ITEMS.length}
         </span>
         <span className="text-sm font-bold" style={{ color: 'var(--accent)' }}>
@@ -59,12 +59,12 @@ export const ScenarioActivity: React.FC<ScenarioActivityProps> = ({ onScoreUpdat
             Saha Senaryosu
           </span>
         </div>
-        <p className="text-sm font-semibold leading-relaxed" style={{ color: '#1C1B19' }}>
+        <p className="text-sm font-semibold leading-relaxed" style={{ color: 'var(--fg)' }}>
           {scenario.story}
         </p>
         <div
           className="flex items-center gap-2 rounded-[14px] px-3 py-2 text-xs font-bold"
-          style={{ background: '#FFFFFF', color: 'var(--accent)' }}
+          style={{ background: 'var(--card)', color: 'var(--accent)' }}
         >
           <Target className="w-4 h-4 shrink-0" />
           <span>Hedef: {scenario.goal}</span>
@@ -98,7 +98,7 @@ export const ScenarioActivity: React.FC<ScenarioActivityProps> = ({ onScoreUpdat
                   <span
                     key={vi}
                     className="h-10 rounded-xl flex items-center justify-center font-extrabold text-[13px]"
-                    style={{ background: '#F7F4EE', color: '#1C1B19' }}
+                    style={{ background: 'var(--app-bg)', color: 'var(--fg)' }}
                   >
                     {v}
                   </span>

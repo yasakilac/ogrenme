@@ -205,10 +205,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-white border border-[#E6E0D6] rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
+        className="bg-[var(--card)] border border-[var(--line)] rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
       >
         {/* --- MODAL HEADER --- */}
-        <div className="p-4 sm:p-5 bg-[#1C1B19] text-white flex items-center justify-between">
+        <div className="p-4 sm:p-5 bg-[var(--btn-ink)] text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-rose-600 flex items-center justify-center">
               <ShieldCheck className="w-5 h-5 text-white" />
@@ -234,13 +234,13 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
         </div>
 
         {/* --- NAVIGATION TABS --- */}
-        <div className="flex border-b border-[#E6E0D6] bg-[#FAF8F5] px-4 overflow-x-auto no-scrollbar">
+        <div className="flex border-b border-[var(--line)] bg-[var(--surface)] px-4 overflow-x-auto no-scrollbar">
           <button
             onClick={() => setActiveTab('words')}
             className={`px-4 py-3 text-xs sm:text-sm font-bold border-b-2 flex items-center gap-2 transition-all shrink-0 ${
               activeTab === 'words'
-                ? 'border-rose-600 text-rose-700 bg-white'
-                : 'border-transparent text-[#5C574F] hover:text-[#1C1B19]'
+                ? 'border-rose-600 text-rose-700 bg-[var(--card)]'
+                : 'border-transparent text-[var(--muted)] hover:text-[var(--fg)]'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -251,8 +251,8 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
             onClick={() => setActiveTab('users')}
             className={`px-4 py-3 text-xs sm:text-sm font-bold border-b-2 flex items-center gap-2 transition-all shrink-0 ${
               activeTab === 'users'
-                ? 'border-rose-600 text-rose-700 bg-white'
-                : 'border-transparent text-[#5C574F] hover:text-[#1C1B19]'
+                ? 'border-rose-600 text-rose-700 bg-[var(--card)]'
+                : 'border-transparent text-[var(--muted)] hover:text-[var(--fg)]'
             }`}
           >
             <Users className="w-4 h-4" />
@@ -263,8 +263,8 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
             onClick={() => setActiveTab('audio')}
             className={`px-4 py-3 text-xs sm:text-sm font-bold border-b-2 flex items-center gap-2 transition-all shrink-0 ${
               activeTab === 'audio'
-                ? 'border-rose-600 text-rose-700 bg-white'
-                : 'border-transparent text-[#5C574F] hover:text-[#1C1B19]'
+                ? 'border-rose-600 text-rose-700 bg-[var(--card)]'
+                : 'border-transparent text-[var(--muted)] hover:text-[var(--fg)]'
             }`}
           >
             <Volume2 className="w-4 h-4" />
@@ -275,8 +275,8 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
             onClick={() => setActiveTab('backup')}
             className={`px-4 py-3 text-xs sm:text-sm font-bold border-b-2 flex items-center gap-2 transition-all shrink-0 ${
               activeTab === 'backup'
-                ? 'border-rose-600 text-rose-700 bg-white'
-                : 'border-transparent text-[#5C574F] hover:text-[#1C1B19]'
+                ? 'border-rose-600 text-rose-700 bg-[var(--card)]'
+                : 'border-transparent text-[var(--muted)] hover:text-[var(--fg)]'
             }`}
           >
             <Download className="w-4 h-4" />
@@ -303,10 +303,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-bold text-base text-[#1C1B19]">
+                  <h3 className="font-bold text-base text-[var(--fg)]">
                     Resimli Kelimeler & Kırmızı Harf Alıştırmaları
                   </h3>
-                  <p className="text-xs text-[#6B665E]">
+                  <p className="text-xs text-[var(--muted)]">
                     Buradan yeni kelimeler ekleyebilir, görsel ve kırmızı renkli harf belirleyebilirsiniz.
                   </p>
                 </div>
@@ -327,11 +327,11 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
                     onSubmit={handleSaveWord}
-                    className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] space-y-3"
+                    className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--line)] space-y-3"
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="text-xs font-bold text-[#5C574F] block mb-1">
+                        <label className="text-xs font-bold text-[var(--muted)] block mb-1">
                           Japonca Kelime *
                         </label>
                         <input
@@ -340,7 +340,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           value={newWord.kana}
                           onChange={(e) => setNewWord({ ...newWord, kana: e.target.value })}
                           placeholder="örn: ねこ"
-                          className="w-full px-3 py-2 rounded-xl bg-white border border-[#E6E0D6] text-sm text-[#1C1B19]"
+                          className="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] text-sm text-[var(--fg)]"
                         />
                       </div>
 
@@ -353,12 +353,12 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           value={newWord.targetKana}
                           onChange={(e) => setNewWord({ ...newWord, targetKana: e.target.value })}
                           placeholder="örn: ね"
-                          className="w-full px-3 py-2 rounded-xl bg-white border border-rose-300 text-sm font-bold text-rose-700"
+                          className="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-rose-300 text-sm font-bold text-rose-700"
                         />
                       </div>
 
                       <div>
-                        <label className="text-xs font-bold text-[#5C574F] block mb-1">
+                        <label className="text-xs font-bold text-[var(--muted)] block mb-1">
                           Romaji (Okunuş) *
                         </label>
                         <input
@@ -367,14 +367,14 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           value={newWord.romaji}
                           onChange={(e) => setNewWord({ ...newWord, romaji: e.target.value })}
                           placeholder="örn: neko"
-                          className="w-full px-3 py-2 rounded-xl bg-white border border-[#E6E0D6] text-sm font-mono text-[#1C1B19]"
+                          className="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] text-sm font-mono text-[var(--fg)]"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="text-xs font-bold text-[#5C574F] block mb-1">
+                        <label className="text-xs font-bold text-[var(--muted)] block mb-1">
                           Türkçe Anlam *
                         </label>
                         <input
@@ -383,12 +383,12 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           value={newWord.meaningTr}
                           onChange={(e) => setNewWord({ ...newWord, meaningTr: e.target.value })}
                           placeholder="örn: Kedi"
-                          className="w-full px-3 py-2 rounded-xl bg-white border border-[#E6E0D6] text-sm text-[#1C1B19]"
+                          className="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] text-sm text-[var(--fg)]"
                         />
                       </div>
 
                       <div>
-                        <label className="text-xs font-bold text-[#5C574F] block mb-1">
+                        <label className="text-xs font-bold text-[var(--muted)] block mb-1">
                           Kategori
                         </label>
                         <input
@@ -396,18 +396,18 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           value={newWord.category}
                           onChange={(e) => setNewWord({ ...newWord, category: e.target.value })}
                           placeholder="Hayvanlar, Doğa, Yiyecek..."
-                          className="w-full px-3 py-2 rounded-xl bg-white border border-[#E6E0D6] text-sm text-[#1C1B19]"
+                          className="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] text-sm text-[var(--fg)]"
                         />
                       </div>
 
                       <div>
-                        <label className="text-xs font-bold text-[#5C574F] block mb-1">
+                        <label className="text-xs font-bold text-[var(--muted)] block mb-1">
                           Alfabe
                         </label>
                         <select
                           value={newWord.alphabet}
                           onChange={(e) => setNewWord({ ...newWord, alphabet: e.target.value as AlphabetType })}
-                          className="w-full px-3 py-2 rounded-xl bg-white border border-[#E6E0D6] text-sm text-[#1C1B19]"
+                          className="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] text-sm text-[var(--fg)]"
                         >
                           <option value="hiragana">Hiragana</option>
                           <option value="katakana">Katakana</option>
@@ -416,7 +416,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-[#5C574F] block mb-1">
+                      <label className="text-xs font-bold text-[var(--muted)] block mb-1">
                         Görsel URL (Unsplash veya resim bağlantısı)
                       </label>
                       <input
@@ -424,7 +424,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                         value={newWord.imageUrl}
                         onChange={(e) => setNewWord({ ...newWord, imageUrl: e.target.value })}
                         placeholder="https://images.unsplash.com/..."
-                        className="w-full px-3 py-2 rounded-xl bg-white border border-[#E6E0D6] text-xs text-[#1C1B19]"
+                        className="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] text-xs text-[var(--fg)]"
                       />
                     </div>
 
@@ -432,7 +432,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsAddingWord(false)}
-                        className="px-3 py-1.5 rounded-xl border border-[#E6E0D6] text-xs font-semibold text-[#5C574F]"
+                        className="px-3 py-1.5 rounded-xl border border-[var(--line)] text-xs font-semibold text-[var(--muted)]"
                       >
                         İptal
                       </button>
@@ -449,12 +449,12 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
 
               {/* Custom Words List */}
               <div className="space-y-2">
-                <span className="text-xs font-bold text-[#6B665E] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider block">
                   Eklenen Özel Kelimeler ({customWords.length})
                 </span>
 
                 {customWords.length === 0 ? (
-                  <div className="p-4 rounded-xl bg-[#FAF8F5] border border-dashed border-[#E6E0D6] text-center text-xs text-[#6B665E]">
+                  <div className="p-4 rounded-xl bg-[var(--surface)] border border-dashed border-[var(--line)] text-center text-xs text-[var(--muted)]">
                     Henüz özel kelime eklenmedi. Yukarıdaki "Yeni Kelime Ekle" butonu ile alıştırma havuzunu genişletebilirsiniz.
                   </div>
                 ) : (
@@ -462,7 +462,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     {customWords.map((word) => (
                       <div
                         key={word.id}
-                        className="p-3 rounded-xl bg-white border border-[#E6E0D6] flex items-center justify-between gap-3 shadow-xs"
+                        className="p-3 rounded-xl bg-[var(--card)] border border-[var(--line)] flex items-center justify-between gap-3 shadow-xs"
                       >
                         <div className="flex items-center gap-2.5">
                           <img
@@ -471,11 +471,11 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                             className="w-10 h-10 rounded-lg object-cover"
                           />
                           <div>
-                            <span className="text-base font-bold text-[#1C1B19]">
+                            <span className="text-base font-bold text-[var(--fg)]">
                               <span className="text-rose-600 font-extrabold">{word.targetKana}</span>
                               {word.kana.slice(word.targetKana.length)}
                             </span>
-                            <span className="text-xs text-[#6B665E] font-mono ml-1.5">({word.romaji})</span>
+                            <span className="text-xs text-[var(--muted)] font-mono ml-1.5">({word.romaji})</span>
                             <div className="text-xs font-semibold text-emerald-800">
                               {word.meaningTr}
                             </div>
@@ -486,7 +486,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           <button
                             type="button"
                             onClick={() => soundManager.speak(word.kana)}
-                            className="w-7 h-7 rounded-lg hover:bg-[#F2EEE7] flex items-center justify-center text-[#5C574F]"
+                            className="w-7 h-7 rounded-lg hover:bg-[var(--surface-2)] flex items-center justify-center text-[var(--muted)]"
                           >
                             <Volume2 className="w-3.5 h-3.5" />
                           </button>
@@ -506,7 +506,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
 
               {/* Built-in Words Summary */}
               <div className="pt-2">
-                <span className="text-xs font-semibold text-[#6B665E]">
+                <span className="text-xs font-semibold text-[var(--muted)]">
                   Sistemde kayıtlı temel görsel kelime sayısı: {PRACTICE_WORDS.length} adet
                 </span>
               </div>
@@ -520,18 +520,18 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-bold text-base text-[#1C1B19]">
+                  <h3 className="font-bold text-base text-[var(--fg)]">
                     Öğrenci & Kullanıcı Profilleri
                   </h3>
-                  <p className="text-xs text-[#6B665E]">
+                  <p className="text-xs text-[var(--muted)]">
                     Birden fazla öğrenci kaydedebilir, ilerlemeleri ayrı ayrı tutabilir ve kullanıcılar arasında geçiş yapabilirsiniz.
                   </p>
                 </div>
               </div>
 
               {/* Create User Form */}
-              <form onSubmit={handleCreateUser} className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] space-y-3">
-                <span className="text-xs font-bold text-[#1C1B19] block">
+              <form onSubmit={handleCreateUser} className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--line)] space-y-3">
+                <span className="text-xs font-bold text-[var(--fg)] block">
                   Yeni Öğrenci / Profil Ekle
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
@@ -542,14 +542,14 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       value={newUserName}
                       onChange={(e) => setNewUserName(e.target.value)}
                       placeholder="Öğrenci Adı (örn: Mehmet, Elif)..."
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#E6E0D6] text-xs text-[#1C1B19]"
+                      className="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] text-xs text-[var(--fg)]"
                     />
                   </div>
                   <div>
                     <select
                       value={newUserAvatar}
                       onChange={(e) => setNewUserAvatar(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#E6E0D6] text-xs text-[#1C1B19]"
+                      className="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] text-xs text-[var(--fg)]"
                     >
                       <option value="🌸">🌸 Çiçek</option>
                       <option value="🎌">🎌 Bayrak</option>
@@ -581,14 +581,14 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 transition-all ${
                         isActive
                           ? 'bg-rose-50/60 border-rose-300 ring-2 ring-rose-200'
-                          : 'bg-white border-[#E6E0D6] hover:border-[#D1CABE]'
+                          : 'bg-[var(--card)] border-[var(--line)] hover:border-[var(--line)]'
                       }`}
                     >
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">{profile.avatar}</span>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-[#1C1B19]">
+                            <span className="font-bold text-sm text-[var(--fg)]">
                               {profile.name}
                             </span>
                             {profile.role === 'admin' && (
@@ -602,7 +602,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                               </span>
                             )}
                           </div>
-                          <span className="text-[11px] text-[#6B665E]">
+                          <span className="text-[11px] text-[var(--muted)]">
                             Kayıt: {new Date(profile.createdAt).toLocaleDateString('tr-TR')}
                           </span>
                         </div>
@@ -613,7 +613,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleSelectUser(profile.id)}
-                            className="px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-rose-600 hover:text-white border border-[#E6E0D6] text-xs font-bold transition-colors"
+                            className="px-3 py-1.5 rounded-xl bg-[var(--surface)] hover:bg-rose-600 hover:text-white border border-[var(--line)] text-xs font-bold transition-colors"
                           >
                             Seç
                           </button>
@@ -621,7 +621,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleResetUserProgress(profile.id)}
-                          className="px-2.5 py-1.5 rounded-xl text-xs text-[#6B665E] hover:text-[#1C1B19] hover:bg-[#F2EEE7]"
+                          className="px-2.5 py-1.5 rounded-xl text-xs text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)]"
                           title="İlerlemeyi sıfırla"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
@@ -650,10 +650,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
           {activeTab === 'audio' && (
             <div className="space-y-4">
               <div>
-                <h3 className="font-bold text-base text-[#1C1B19]">
+                <h3 className="font-bold text-base text-[var(--fg)]">
                   Doğal Tokyo İnsan Sesi Paketi
                 </h3>
-                <p className="text-xs text-[#6B665E]">
+                <p className="text-xs text-[var(--muted)]">
                   Uygulama, yapay robotik sesler yerine doğrudan gerçek Tokyo yerlisi insan seslendirmelerini kullanır.
                 </p>
               </div>
@@ -664,7 +664,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                     currentSpeaker === '0'
                       ? 'bg-rose-50 border-rose-500 shadow-sm'
-                      : 'bg-white border-[#E6E0D6] hover:border-[#D1CABE]'
+                      : 'bg-[var(--card)] border-[var(--line)] hover:border-[var(--line)]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
@@ -675,10 +675,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       <span className="w-2.5 h-2.5 rounded-full bg-rose-600" />
                     )}
                   </div>
-                  <h4 className="font-black text-base text-[#1C1B19]">
+                  <h4 className="font-black text-base text-[var(--fg)]">
                     Doğal Kadın Sesi (Tokyo Aksanı)
                   </h4>
-                  <p className="text-xs text-[#5C574F] mt-1">
+                  <p className="text-xs text-[var(--muted)] mt-1">
                     Net, yüksek kaliteli ve tüm harfler için gerçek insan stüdyo kaydı.
                   </p>
                   <div className="flex flex-wrap gap-2 mt-3">
@@ -688,7 +688,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                         e.stopPropagation();
                         soundManager.speakSingleLetter('あ');
                       }}
-                      className="px-2.5 py-1.5 rounded-xl bg-white border border-[#E6E0D6] text-xs font-bold flex items-center gap-1.5 hover:bg-[#F2EEE7]"
+                      className="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--line)] text-xs font-bold flex items-center gap-1.5 hover:bg-[var(--surface-2)]"
                     >
                       <Volume2 className="w-3.5 h-3.5 text-rose-600" />
                       <span>Harf: "あ"</span>
@@ -712,7 +712,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                     currentSpeaker === '1'
                       ? 'bg-rose-50 border-rose-500 shadow-sm'
-                      : 'bg-white border-[#E6E0D6] hover:border-[#D1CABE]'
+                      : 'bg-[var(--card)] border-[var(--line)] hover:border-[var(--line)]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
@@ -723,10 +723,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       <span className="w-2.5 h-2.5 rounded-full bg-rose-600" />
                     )}
                   </div>
-                  <h4 className="font-black text-base text-[#1C1B19]">
+                  <h4 className="font-black text-base text-[var(--fg)]">
                     Doğal Erkek Sesi (Tokyo Aksanı)
                   </h4>
-                  <p className="text-xs text-[#5C574F] mt-1">
+                  <p className="text-xs text-[var(--muted)] mt-1">
                     Derin, tok ve net telaffuzlu ikinci stüdyo kayıt paketi.
                   </p>
                   <div className="flex flex-wrap gap-2 mt-3">
@@ -736,7 +736,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                         e.stopPropagation();
                         soundManager.speakSingleLetter('か');
                       }}
-                      className="px-2.5 py-1.5 rounded-xl bg-white border border-[#E6E0D6] text-xs font-bold flex items-center gap-1.5 hover:bg-[#F2EEE7]"
+                      className="px-2.5 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--line)] text-xs font-bold flex items-center gap-1.5 hover:bg-[var(--surface-2)]"
                     >
                       <Volume2 className="w-3.5 h-3.5 text-rose-600" />
                       <span>Harf: "か"</span>
@@ -764,38 +764,38 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
           {activeTab === 'backup' && (
             <div className="space-y-4">
               <div>
-                <h3 className="font-bold text-base text-[#1C1B19]">
+                <h3 className="font-bold text-base text-[var(--fg)]">
                   Veri Yedekleme & Geliştirme (JSON)
                 </h3>
-                <p className="text-xs text-[#6B665E]">
+                <p className="text-xs text-[var(--muted)]">
                   Tüm özel kelimeleri, öğrenci profillerini ve ilerleme kayıtlarını tek tıkla yedekleyebilir veya başka bir cihaza aktarabilirsiniz.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div>
-                  <h4 className="font-bold text-sm text-[#1C1B19]">
+                  <h4 className="font-bold text-sm text-[var(--fg)]">
                     Tüm Verileri İndir (JSON Export)
                   </h4>
-                  <p className="text-xs text-[#6B665E]">
+                  <p className="text-xs text-[var(--muted)]">
                     Müfredat, eklediğin kelimeler ve tüm öğrenci başarı skorlarını içeren dosya.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleExportData}
-                  className="px-4 py-2 rounded-xl bg-[#1C1B19] text-white text-xs font-bold flex items-center gap-2 hover:bg-black transition-colors shrink-0"
+                  className="px-4 py-2 rounded-xl bg-[var(--btn-ink)] text-white text-xs font-bold flex items-center gap-2 hover:bg-black transition-colors shrink-0"
                 >
                   <Download className="w-4 h-4" />
                   <span>Yedeği İndir (.json)</span>
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E0D6] space-y-2.5">
-                <h4 className="font-bold text-sm text-[#1C1B19]">
+              <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--line)] space-y-2.5">
+                <h4 className="font-bold text-sm text-[var(--fg)]">
                   Yedek Yükle veya Geliştirme Kodunu Yapıştır (JSON Import)
                 </h4>
-                <p className="text-xs text-[#6B665E]">
+                <p className="text-xs text-[var(--muted)]">
                   Önceden indirdiğin bir JSON yedek metnini buraya yapıştırıp uygulamayı anında güncelleyebilirsin.
                 </p>
                 <textarea
@@ -803,7 +803,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   value={importJsonText}
                   onChange={(e) => setImportJsonText(e.target.value)}
                   placeholder="Yedek JSON metnini buraya yapıştırın..."
-                  className="w-full p-3 rounded-xl bg-white border border-[#E6E0D6] text-xs font-mono text-[#1C1B19] focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  className="w-full p-3 rounded-xl bg-[var(--card)] border border-[var(--line)] text-xs font-mono text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-rose-500"
                 />
                 <button
                   type="button"
@@ -819,11 +819,11 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
         </div>
 
         {/* --- MODAL FOOTER --- */}
-        <div className="p-3 sm:p-4 bg-[#FAF8F5] border-t border-[#E6E0D6] flex items-center justify-between text-xs text-[#6B665E]">
+        <div className="p-3 sm:p-4 bg-[var(--surface)] border-t border-[var(--line)] flex items-center justify-between text-xs text-[var(--muted)]">
           <span>Japonca Kana Platformu v2.0</span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-white border border-[#E6E0D6] font-bold text-[#1C1B19] hover:bg-[#F2EEE7]"
+            className="px-4 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--line)] font-bold text-[var(--fg)] hover:bg-[var(--surface-2)]"
           >
             Kapat
           </button>

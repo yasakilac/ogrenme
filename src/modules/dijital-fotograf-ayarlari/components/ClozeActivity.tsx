@@ -69,9 +69,9 @@ export const ClozeActivity: React.FC<ClozeActivityProps> = ({ onScoreUpdate }) =
       return { background: p.bg, color: p.fg, border: `3px solid ${p.border}` };
     }
     if (word) {
-      return { background: 'var(--accent-light)', color: '#1C1B19', border: '2px solid var(--accent)' };
+      return { background: 'var(--accent-light)', color: 'var(--fg)', border: '2px solid var(--accent)' };
     }
-    return { background: '#F7F4EE', color: '#8C857B', border: '2px dashed #C9BFAF' };
+    return { background: 'var(--app-bg)', color: 'var(--muted-2)', border: '2px dashed var(--line)' };
   };
 
   const Blank: React.FC<{ index: number }> = ({ index }) => (
@@ -90,7 +90,7 @@ export const ClozeActivity: React.FC<ClozeActivityProps> = ({ onScoreUpdate }) =
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold" style={{ color: '#6B665E' }}>
+        <span className="text-sm font-bold" style={{ color: 'var(--muted)' }}>
           Cümle {currentIndex + 1} / {CLOZE_ITEMS.length}
         </span>
         <span className="text-sm font-bold" style={{ color: 'var(--accent)' }}>
@@ -98,8 +98,8 @@ export const ClozeActivity: React.FC<ClozeActivityProps> = ({ onScoreUpdate }) =
         </span>
       </div>
 
-      <div className="rounded-[26px] bg-white p-6 flex flex-col gap-4" style={{ border: '1px solid #E6E0D6' }}>
-        <p className="font-display font-semibold text-xl leading-loose" style={{ color: '#1C1B19' }}>
+      <div className="rounded-[26px] bg-[var(--card)] p-6 flex flex-col gap-4" style={{ border: '1px solid var(--line)' }}>
+        <p className="font-display font-semibold text-xl leading-loose" style={{ color: 'var(--fg)' }}>
           {item.textBefore} <Blank index={0} /> {item.textBetween}
           {blanksCount > 1 && (
             <>
@@ -122,7 +122,7 @@ export const ClozeActivity: React.FC<ClozeActivityProps> = ({ onScoreUpdate }) =
               disabled={used || checked}
               aria-label={`"${opt}" kelimesini boşluğa yerleştir`}
               className="h-[52px] px-[18px] rounded-[16px] font-extrabold text-base transition-opacity"
-              style={{ background: '#FFFFFF', border: '1px solid #E6E0D6', color: '#1C1B19', opacity: used ? 0.3 : 1 }}
+              style={{ background: 'var(--card)', border: '1px solid var(--line)', color: 'var(--fg)', opacity: used ? 0.3 : 1 }}
             >
               {opt}
             </button>
@@ -136,10 +136,10 @@ export const ClozeActivity: React.FC<ClozeActivityProps> = ({ onScoreUpdate }) =
             type="button"
             onClick={handleReset}
             aria-label="Baştan"
-            className="w-14 h-14 rounded-[18px] bg-white flex items-center justify-center shrink-0"
-            style={{ border: '1px solid #E6E0D6' }}
+            className="w-14 h-14 rounded-[18px] bg-[var(--card)] flex items-center justify-center shrink-0"
+            style={{ border: '1px solid var(--line)' }}
           >
-            <RotateCcw className="w-[22px] h-[22px]" style={{ color: '#1C1B19' }} />
+            <RotateCcw className="w-[22px] h-[22px]" style={{ color: 'var(--fg)' }} />
           </button>
           <button
             type="button"

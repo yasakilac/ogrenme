@@ -269,7 +269,7 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
             </div>
             <h1
               className="font-display text-2xl font-extrabold"
-              style={{ color: '#1C1B19', letterSpacing: '-0.02em' }}
+              style={{ color: 'var(--fg)', letterSpacing: '-0.02em' }}
             >
               {shortTitle}
             </h1>
@@ -278,7 +278,7 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
             <button
               onClick={handleBackToCatalog}
               className="flex items-center gap-1.5 text-xs font-bold shrink-0"
-              style={{ color: '#6B665E' }}
+              style={{ color: 'var(--muted)' }}
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Kataloğa dön</span>
@@ -311,8 +311,8 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
   return (
     <div className="space-y-6">
       {/* Katalog Başlık Kartı & Sade Filtreler (Pedagojik jargonlar kaldırıldı) */}
-      <div className="bg-white border-2 border-[#E6E0D6] rounded-[24px] p-6 sm:p-7 shadow-xs space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#F2EEE7] pb-5">
+      <div className="bg-[var(--card)] border-2 border-[var(--line)] rounded-[24px] p-6 sm:p-7 shadow-xs space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-[20px] bg-[var(--accent-light)] border border-[var(--accent)]/30 text-[var(--accent)] flex items-center justify-center shrink-0">
               <Layers className="w-7 h-7" />
@@ -322,12 +322,12 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent-light)]/70 px-2 py-0.5 rounded-md ">
                   Etkinlik Kataloğu
                 </span>
-                <span className="text-xs text-stone-500 ">14 İnteraktif Pratik</span>
+                <span className="text-xs text-[var(--muted)] ">14 İnteraktif Pratik</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-0.5">
+              <h2 className="text-xl sm:text-2xl font-black text-[var(--fg)] mt-0.5">
                 Kavram Ezberleme & Pratik Kataloğu
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-xl">
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-1 max-w-xl">
                 Pozlama üçgeni kavramlarını pekiştirmek için aşağıdaki etkinliklerden birini seçin. Etkinlikler adım adım, ilerlemeli olarak açılır.
               </p>
             </div>
@@ -337,10 +337,10 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
           {onGoToHome && (
             <button
               onClick={onGoToHome}
-              className="self-start md:self-center flex items-center gap-1.5 px-3.5 py-2 rounded-[16px] bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold transition-colors cursor-pointer border border-stone-200"
+              className="self-start md:self-center flex items-center gap-1.5 px-3.5 py-2 rounded-[16px] bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--fg)] text-xs font-bold transition-colors cursor-pointer border border-[var(--line)]"
               title="Ana Sayfaya Dön"
             >
-              <Home className="w-4 h-4 text-stone-700" />
+              <Home className="w-4 h-4 text-[var(--muted)]" />
               <span>Ana Sayfa</span>
             </button>
           )}
@@ -352,8 +352,8 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
             onClick={() => setFilterCategory('all')}
             className={`px-3.5 py-1.5 rounded-[16px] text-xs font-bold transition-all cursor-pointer ${
               filterCategory === 'all'
-                ? 'bg-stone-900 text-white shadow-xs'
-                : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
+                ? 'bg-[var(--btn-ink)] text-white shadow-xs'
+                : 'bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--muted)]'
             }`}
           >
             Tüm Etkinlikler ({activityCatalog.length})
@@ -362,8 +362,8 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
             onClick={() => setFilterCategory('cards')}
             className={`px-3.5 py-1.5 rounded-[16px] text-xs font-bold transition-all cursor-pointer ${
               filterCategory === 'cards'
-                ? 'bg-stone-900 text-white shadow-xs'
-                : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
+                ? 'bg-[var(--btn-ink)] text-white shadow-xs'
+                : 'bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--muted)]'
             }`}
           >
             Kartlar & Hızlı Ezber (4)
@@ -372,8 +372,8 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
             onClick={() => setFilterCategory('media')}
             className={`px-3.5 py-1.5 rounded-[16px] text-xs font-bold transition-all cursor-pointer ${
               filterCategory === 'media'
-                ? 'bg-stone-900 text-white shadow-xs'
-                : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
+                ? 'bg-[var(--btn-ink)] text-white shadow-xs'
+                : 'bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--muted)]'
             }`}
           >
             Görsel & Ses Pratikleri (4)
@@ -382,8 +382,8 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
             onClick={() => setFilterCategory('logic')}
             className={`px-3.5 py-1.5 rounded-[16px] text-xs font-bold transition-all cursor-pointer ${
               filterCategory === 'logic'
-                ? 'bg-stone-900 text-white shadow-xs'
-                : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
+                ? 'bg-[var(--btn-ink)] text-white shadow-xs'
+                : 'bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--muted)]'
             }`}
           >
             Saha & Akıl Yürütme (6)
@@ -400,7 +400,7 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
             <div
               key={act.id}
               onClick={() => handleOpenActivity(act.id)}
-              className="group bg-white border-2 border-[#E6E0D6] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer"
+              className="group bg-[var(--card)] border-2 border-[var(--line)] hover:border-[var(--accent)] hover:shadow-md rounded-[24px] p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer"
             >
               <div className="space-y-3">
                 {/* Üst: İkon + Rozet */}
@@ -417,14 +417,14 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
                         ? 'bg-[var(--accent-light)] text-[var(--accent)] border border-[var(--accent)]/30'
                         : act.color === 'amber'
                         ? 'bg-[var(--accent-light)] text-[var(--accent)] border border-[var(--accent)]/30'
-                        : 'bg-stone-100 text-stone-700 border border-stone-200'
+                        : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--line)]'
                     }`}
                   >
                     <Icon className="w-6 h-6" />
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-bold text-stone-600 bg-stone-100 px-2 py-0.5 rounded-md ">
+                    <span className="text-[11px] font-bold text-[var(--muted)] bg-[var(--surface)] px-2 py-0.5 rounded-md ">
                       {act.countText}
                     </span>
                   </div>
@@ -435,21 +435,21 @@ export const ActivitiesHubTab: React.FC<ActivitiesHubTabProps> = ({
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)] ">
                     {act.badgeText}
                   </span>
-                  <h3 className="text-base sm:text-lg font-black text-stone-900 group-hover:text-[var(--accent)] transition-colors mt-0.5">
+                  <h3 className="text-base sm:text-lg font-black text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors mt-0.5">
                     {act.title}
                   </h3>
-                  <p className="text-xs text-stone-500 mt-1 leading-relaxed">
+                  <p className="text-xs text-[var(--muted)] mt-1 leading-relaxed">
                     {act.description}
                   </p>
                 </div>
               </div>
 
               {/* Alt Eylem: Başlat Butonu */}
-              <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-xs font-bold">
-                <span className="text-stone-400 group-hover:text-[var(--accent)] transition-colors">
+              <div className="pt-2 border-t border-[var(--line)] flex items-center justify-between text-xs font-bold">
+                <span className="text-[var(--muted-2)] group-hover:text-[var(--accent)] transition-colors">
                   İlerlemeli Pratik
                 </span>
-                <div className="flex items-center gap-1.5 text-stone-800 group-hover:text-[var(--accent)] transition-colors">
+                <div className="flex items-center gap-1.5 text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
                   <span>Etkinliği Başlat</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>

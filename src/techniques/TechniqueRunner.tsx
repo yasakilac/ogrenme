@@ -27,11 +27,11 @@ const toneStyle = (tone: Tone): React.CSSProperties => {
     case 'wrong':
       return { background: WRONG.bg, border: `2px solid ${WRONG.border}`, color: WRONG.fg };
     case 'dim':
-      return { background: '#FFFFFF', border: '2px solid #F2EEE7', color: '#8C857B' };
+      return { background: 'var(--card)', border: '2px solid var(--line)', color: 'var(--muted-2)' };
     case 'picked':
-      return { background: 'var(--accent-light)', border: '2px solid var(--accent)', color: '#1C1B19' };
+      return { background: 'var(--accent-light)', border: '2px solid var(--accent)', color: 'var(--fg)' };
     default:
-      return { background: '#FFFFFF', border: '2px solid #E6E0D6', color: '#1C1B19' };
+      return { background: 'var(--card)', border: '2px solid var(--line)', color: 'var(--fg)' };
   }
 };
 
@@ -57,7 +57,7 @@ export const TechniqueRunner: React.FC<TechniqueRunnerProps> = ({
   };
 
   const header = (
-    <div className="rounded-[24px] bg-white border border-[#E6E0D6] p-5">
+    <div className="rounded-[24px] bg-[var(--card)] border border-[var(--line)] p-5">
       <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
         {TECHNIQUE_LABEL[technique.kind]}
       </span>
@@ -186,7 +186,7 @@ const ClozeBody: React.FC<BodyProps<'cloze'>> = ({ technique, finished, onFinish
   const filled = finished ? (picked && picked === technique.answer ? picked : technique.answer) : picked;
   return (
     <>
-      <div className="rounded-[20px] bg-white border border-[#E6E0D6] p-4 text-[15px] leading-relaxed">
+      <div className="rounded-[20px] bg-[var(--card)] border border-[var(--line)] p-4 text-[15px] leading-relaxed">
         {technique.before}{' '}
         <span
           className="inline-block min-w-20 px-2 rounded-[10px] font-bold text-center"
@@ -254,9 +254,9 @@ const OrderBody: React.FC<BodyProps<'order'>> = ({ technique, finished, onFinish
             <li
               key={i}
               className="min-h-12 px-3 rounded-[16px] flex items-center gap-3 text-sm font-semibold"
-              style={value ? toneStyle(tone) : { border: '2px dashed #E6E0D6', color: '#8C857B' }}
+              style={value ? toneStyle(tone) : { border: '2px dashed var(--line)', color: 'var(--muted-2)' }}
             >
-              <span className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0" style={{ background: '#F2EEE7', color: '#1C1B19' }}>
+              <span className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0" style={{ background: 'var(--surface-2)', color: 'var(--fg)' }}>
                 {i + 1}
               </span>
               <span className="flex-grow">{value ?? 'Sıradakini aşağıdan seç'}</span>
@@ -286,7 +286,7 @@ const OrderBody: React.FC<BodyProps<'order'>> = ({ technique, finished, onFinish
               onClick={() => setChosen([])}
               aria-label="Sıralamayı sıfırla"
               className="h-12 w-12 rounded-[14px] flex items-center justify-center"
-              style={{ background: '#F2EEE7', color: '#5C574F' }}
+              style={{ background: 'var(--surface-2)', color: 'var(--muted)' }}
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -363,7 +363,7 @@ const MatchBody: React.FC<BodyProps<'match'>> = ({ technique, finished, onFinish
         </div>
       </div>
       {!finished && (
-        <p className="text-xs font-semibold text-center" style={{ color: '#6B665E' }}>
+        <p className="text-xs font-semibold text-center" style={{ color: 'var(--muted)' }}>
           {activeLeft === null ? 'Soldan bir öğe seç, sonra sağdaki eşini.' : 'Şimdi sağdan eşini seç.'}
           {mistakes > 0 ? ` Hatalı deneme: ${mistakes}` : ''}
         </p>

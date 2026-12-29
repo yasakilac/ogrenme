@@ -49,20 +49,20 @@ export const WrittenResponseActivity: React.FC<WrittenResponseActivityProps> = (
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between text-xs font-bold" style={{ color: '#6B665E' }}>
+      <div className="flex items-center justify-between text-xs font-bold" style={{ color: 'var(--muted)' }}>
         <span>Soru {currentIndex + 1} / {WRITTEN_PROMPTS.length}</span>
         <span className="px-2.5 py-0.5 rounded-full font-bold" style={{ background: 'var(--accent-light)', color: 'var(--accent)' }}>
           Serbest Yazı
         </span>
       </div>
 
-      <div className="rounded-[24px] bg-white p-4.5 flex items-center gap-3.5" style={{ border: '1px solid #E6E0D6' }}>
+      <div className="rounded-[24px] bg-[var(--card)] p-4.5 flex items-center gap-3.5" style={{ border: '1px solid var(--line)' }}>
         <div className="w-14 h-14 rounded-[18px] flex items-center justify-center shrink-0" style={{ background: DARK }}>
           <HelpCircle className="w-[30px] h-[30px]" style={{ color: '#FCD34D' }} />
         </div>
         <div>
           <p className="font-display font-extrabold text-lg leading-snug">{item.question}</p>
-          <p className="text-xs mt-1" style={{ color: '#6B665E' }}>İpucu: {item.context}</p>
+          <p className="text-xs mt-1" style={{ color: 'var(--muted)' }}>İpucu: {item.context}</p>
         </div>
       </div>
 
@@ -76,7 +76,7 @@ export const WrittenResponseActivity: React.FC<WrittenResponseActivityProps> = (
           rows={6}
           placeholder="Örn: f/1.8 daha geniştir, daha fazla ışık alarak arka planı bulanıklaştırır..."
           className="w-full box-border rounded-[24px] p-4.5 text-base leading-relaxed"
-          style={{ border: '2px solid #E6E0D6', color: '#1C1B19', resize: 'none' }}
+          style={{ border: '2px solid var(--line)', color: 'var(--fg)', resize: 'none' }}
         />
 
         <div className="flex flex-wrap gap-2">
@@ -105,7 +105,7 @@ export const WrittenResponseActivity: React.FC<WrittenResponseActivityProps> = (
             disabled={!userText.trim()}
             aria-label="Cevabı değerlendir"
             className="w-full h-14 rounded-[18px] border-none flex items-center justify-center gap-2 font-bold text-sm disabled:opacity-40 transition-all"
-            style={{ background: '#1C1B19', color: '#FFFFFF' }}
+            style={{ background: 'var(--btn-ink)', color: '#FFFFFF' }}
           >
             <Send className="w-4 h-4" />
             Cevabı Değerlendir
@@ -115,7 +115,7 @@ export const WrittenResponseActivity: React.FC<WrittenResponseActivityProps> = (
             type="button"
             onClick={handleNext}
             className="w-full h-14 rounded-[18px] border-none font-bold text-sm"
-            style={{ background: '#1C1B19', color: '#FFFFFF' }}
+            style={{ background: 'var(--btn-ink)', color: '#FFFFFF' }}
           >
             Sonraki Soruya Geç →
           </button>
@@ -124,7 +124,7 @@ export const WrittenResponseActivity: React.FC<WrittenResponseActivityProps> = (
 
       {feedback && (
         <div className="space-y-3 pt-1">
-          <div className="flex items-center justify-between rounded-[16px] p-3" style={{ background: '#FAF8F5', border: '1px solid #E6E0D6' }}>
+          <div className="flex items-center justify-between rounded-[16px] p-3" style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
             <span className="text-xs font-bold">Kavramsal Başarı Puanı</span>
             <span className="text-sm font-extrabold" style={{ color: feedback.score >= 60 ? CORRECT.border : WRONG.border }}>
               %{feedback.score}

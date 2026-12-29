@@ -5,6 +5,7 @@ import type { DailyItem } from '../modules/types';
 import { soundManager } from '../utils/sound';
 import { addStars } from '../lib/rewards';
 import { TechniqueRunner } from '../techniques/TechniqueRunner';
+import { themedAccent } from '../lib/theme';
 import {
   completeDailyItem,
   getDailyStreak,
@@ -119,23 +120,23 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
 
   if (finished && isRandom) {
     return (
-      <div className="min-h-screen px-4 pb-10" style={{ background: '#F7F4EE' }}>
+      <div className="min-h-screen px-4 pb-10" style={{ background: 'var(--app-bg)' }}>
         <nav className="h-16 flex items-center">
           <button
             type="button"
             onClick={onExit}
             aria-label="Ana sayfa"
-            className="w-11 h-11 rounded-[14px] bg-white border border-[#E6E0D6] flex items-center justify-center active:scale-95 transition-transform"
+            className="w-11 h-11 rounded-[14px] bg-[var(--card)] border border-[var(--line)] flex items-center justify-center active:scale-95 transition-transform"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
         </nav>
-        <div className="rounded-[28px] p-6 bg-white border border-[#E6E0D6] text-center flex flex-col items-center gap-3">
-          <div className="w-16 h-16 rounded-[20px] flex items-center justify-center" style={{ background: '#1C1B19' }}>
+        <div className="rounded-[28px] p-6 bg-[var(--card)] border border-[var(--line)] text-center flex flex-col items-center gap-3">
+          <div className="w-16 h-16 rounded-[20px] flex items-center justify-center" style={{ background: 'var(--btn-ink)' }}>
             <Shuffle className="w-8 h-8 text-white" strokeWidth={1.8} />
           </div>
           <h1 className="font-display text-[26px] leading-tight">Karışık tur bitti</h1>
-          <p className="text-sm font-semibold" style={{ color: '#5C574F' }}>
+          <p className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>
             {queue.length} karttan {correctNow} tanesini doğru bildin{earned > 0 ? `, +${earned} yıldız kazandın` : ''}.
           </p>
         </div>
@@ -144,7 +145,7 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
             type="button"
             onClick={restartRandom}
             className="w-full h-14 rounded-[18px] font-bold text-sm text-white flex items-center justify-center gap-2"
-            style={{ background: '#1C1B19' }}
+            style={{ background: 'var(--btn-ink)' }}
           >
             <Shuffle className="w-5 h-5" />
             5 kart daha
@@ -152,7 +153,7 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
           <button
             type="button"
             onClick={onExit}
-            className="w-full h-14 rounded-[18px] font-bold text-sm bg-white border border-[#E6E0D6]"
+            className="w-full h-14 rounded-[18px] font-bold text-sm bg-[var(--card)] border border-[var(--line)]"
           >
             Ana sayfaya dön
           </button>
@@ -167,13 +168,13 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
     const streak = getDailyStreak(progress);
     const allDone = doneCount === today.length && today.length > 0;
     return (
-      <div className="min-h-screen px-4 pb-10" style={{ background: '#F7F4EE' }}>
+      <div className="min-h-screen px-4 pb-10" style={{ background: 'var(--app-bg)' }}>
         <nav className="h-16 flex items-center">
           <button
             type="button"
             onClick={onExit}
             aria-label="Ana sayfa"
-            className="w-11 h-11 rounded-[14px] bg-white border border-[#E6E0D6] flex items-center justify-center active:scale-95 transition-transform"
+            className="w-11 h-11 rounded-[14px] bg-[var(--card)] border border-[var(--line)] flex items-center justify-center active:scale-95 transition-transform"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -185,22 +186,22 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
           <h1 className="font-display text-[26px] leading-tight">
             {allDone ? 'Bugünün kavramları tamam' : learnedNow > 0 ? 'Güzel ilerleme' : 'Bugün için hazırsın'}
           </h1>
-          <p className="text-sm font-semibold" style={{ color: '#5C574F' }}>
+          <p className="text-sm font-semibold" style={{ color: 'var(--muted)' }}>
             {learnedNow > 0
               ? `Bu oturumda ${learnedNow} kavram öğrendin. Bugün ${doneCount}/${today.length} kart bitti.`
               : `Bugün ${doneCount}/${today.length} kart bitti.`}
             {allDone ? ' Yarın her alandan yeni bir kavram seni bekliyor.' : ''}
           </p>
           <div className="grid grid-cols-2 gap-2.5 w-full mt-2">
-            <div className="rounded-[18px] bg-white border border-[#E6E0D6] p-3 flex flex-col items-center gap-1">
+            <div className="rounded-[18px] bg-[var(--card)] border border-[var(--line)] p-3 flex flex-col items-center gap-1">
               <Flame className="w-6 h-6" fill="#C2410C" stroke="#C2410C" strokeWidth={1.5} />
               <span className="font-display font-extrabold text-xl">{streak} gün</span>
-              <span className="text-xs font-semibold" style={{ color: '#6B665E' }}>günlük seri</span>
+              <span className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>günlük seri</span>
             </div>
-            <div className="rounded-[18px] bg-white border border-[#E6E0D6] p-3 flex flex-col items-center gap-1">
+            <div className="rounded-[18px] bg-[var(--card)] border border-[var(--line)] p-3 flex flex-col items-center gap-1">
               <Star className="w-6 h-6" fill="#B45309" stroke="#B45309" strokeWidth={1.5} />
               <span className="font-display font-extrabold text-xl">+{earned}</span>
-              <span className="text-xs font-semibold" style={{ color: '#6B665E' }}>yıldız</span>
+              <span className="text-xs font-semibold" style={{ color: 'var(--muted)' }}>yıldız</span>
             </div>
           </div>
         </div>
@@ -208,7 +209,7 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
           type="button"
           onClick={onExit}
           className="mt-4 w-full h-14 rounded-[18px] font-bold text-sm text-white"
-          style={{ background: '#1C1B19' }}
+          style={{ background: 'var(--btn-ink)' }}
         >
           Ana sayfaya dön
         </button>
@@ -217,7 +218,7 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
   }
 
   const { item, module, done: alreadyDone } = entry;
-  const accent = module.meta.accent ?? { color: '#1C1B19', light: '#EFEBE4' };
+  const accent = themedAccent(module.meta.accent);
   const reward = isRandom ? RANDOM_STAR_REWARD : DAILY_STAR_REWARD;
 
   const handleAnswer = (ok: boolean) => {
@@ -249,24 +250,24 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
   return (
     <div
       className="min-h-screen px-4 pb-12"
-      style={{ background: '#F7F4EE', ['--accent' as string]: accent.color, ['--accent-light' as string]: accent.light }}
+      style={{ background: 'var(--app-bg)', ['--accent' as string]: accent.color, ['--accent-light' as string]: accent.light }}
     >
       <nav className="h-16 flex items-center gap-2.5">
         <button
           type="button"
           onClick={onExit}
           aria-label="Kapat"
-          className="w-11 h-11 rounded-[14px] bg-white border border-[#E6E0D6] flex items-center justify-center shrink-0 active:scale-95 transition-transform"
+          className="w-11 h-11 rounded-[14px] bg-[var(--card)] border border-[var(--line)] flex items-center justify-center shrink-0 active:scale-95 transition-transform"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <div className="flex-grow h-2.5 rounded-full" style={{ background: '#EDE6DB' }}>
+        <div className="flex-grow h-2.5 rounded-full" style={{ background: 'var(--surface-2)' }}>
           <div
             className="h-2.5 rounded-full transition-all duration-300"
-            style={{ width: `${Math.round((stepsDone / stepsTotal) * 100)}%`, background: isRandom ? '#1C1B19' : 'var(--color-daily)' }}
+            style={{ width: `${Math.round((stepsDone / stepsTotal) * 100)}%`, background: isRandom ? 'var(--btn-ink)' : 'var(--color-daily)' }}
           />
         </div>
-        <span className="text-sm font-bold shrink-0" style={{ color: '#5C574F' }}>
+        <span className="text-sm font-bold shrink-0" style={{ color: 'var(--muted)' }}>
           {index + 1}/{queue.length}
         </span>
       </nav>
@@ -279,14 +280,14 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
           {module.meta.icon ? <module.meta.icon className="w-4 h-4" /> : <span>{module.meta.glyph}</span>}
           {module.meta.shortTitle ?? module.meta.title}
         </span>
-        <span className="text-xs font-bold" style={{ color: '#6B665E' }}>
+        <span className="text-xs font-bold" style={{ color: 'var(--muted)' }}>
           {isRandom ? 'Karışık tur' : entry.review ? 'Tekrar günü' : `Kavram ${entry.position}/${entry.total}`}
         </span>
       </div>
 
       {step === 'learn' ? (
         <div className="flex flex-col gap-3">
-          <div className="rounded-[24px] bg-white border border-[#E6E0D6] p-4 flex flex-col gap-4">
+          <div className="rounded-[24px] bg-[var(--card)] border border-[var(--line)] p-4 flex flex-col gap-4">
             <ItemVisual key={item.id} entry={entry} />
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -309,14 +310,14 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
                 </button>
               )}
             </div>
-            <p className="text-[15px] leading-relaxed" style={{ color: '#2B2925' }}>
+            <p className="text-[15px] leading-relaxed" style={{ color: 'var(--fg)' }}>
               {item.body}
             </p>
             {item.facts && item.facts.length > 0 && (
               <dl className="flex flex-col gap-2">
                 {item.facts.slice(0, 3).map((f) => (
-                  <div key={f.label} className="rounded-[14px] px-3 py-2.5" style={{ background: '#F2EEE7' }}>
-                    <dt className="text-[11px] font-bold uppercase tracking-wider" style={{ color: '#6B665E' }}>
+                  <div key={f.label} className="rounded-[14px] px-3 py-2.5" style={{ background: 'var(--surface-2)' }}>
+                    <dt className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>
                       {f.label}
                     </dt>
                     <dd className="text-sm font-semibold mt-0.5">{f.value}</dd>
@@ -327,9 +328,9 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
           </div>
 
           {item.tip && (
-            <div className="rounded-[20px] p-4 flex gap-3" style={{ background: 'var(--color-daily-light)' }}>
-              <Lightbulb className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--color-daily-deep)' }} />
-              <p className="text-sm font-semibold leading-snug" style={{ color: '#2E2560' }}>
+            <div className="rounded-[20px] p-4 flex gap-3" style={{ background: 'var(--daily-top)' }}>
+              <Lightbulb className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--daily-accent)' }} />
+              <p className="text-sm font-semibold leading-snug" style={{ color: 'var(--daily-fg)' }}>
                 {item.tip}
               </p>
             </div>
@@ -339,7 +340,7 @@ export const DailyLesson: React.FC<DailyLessonProps> = ({
             type="button"
             onClick={() => setStep('check')}
             className="h-14 rounded-[18px] font-bold text-sm text-white flex items-center justify-center gap-2 active:scale-[0.99] transition-transform"
-            style={{ background: '#1C1B19' }}
+            style={{ background: 'var(--btn-ink)' }}
           >
             <Sparkles className="w-5 h-5" />
             {alreadyDone ? 'Soruya bak' : 'Anladım, soruya geç'}
